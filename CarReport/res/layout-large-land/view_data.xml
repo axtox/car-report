@@ -15,27 +15,29 @@
   limitations under the License.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="800dp"
+    android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_gravity="center_horizontal"
+    android:baselineAligned="false"
     android:orientation="horizontal" >
 
-    <View
-        android:layout_width="10dp"
-        android:layout_height="match_parent"
-        android:background="@drawable/gradient_border_left" />
-
-    <LinearLayout
-        android:id="@+id/fragment_holder"
+    <FrameLayout
+        android:id="@+id/list"
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:background="@android:color/background_dark" >
-    </LinearLayout>
+        android:layout_weight="0.4" />
 
-    <View
-        android:layout_width="10dp"
+    <FrameLayout
+        android:id="@+id/edit"
+        android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:background="@drawable/gradient_border_right" />
+        android:layout_weight="0.6"
+        android:background="?android:attr/detailsElementBackground" >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Hallo" />
+    </FrameLayout>
 
 </LinearLayout>
