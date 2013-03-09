@@ -41,7 +41,7 @@ public class CarTable {
 			+ " VALUES(1, 'Default Car', " + Color.BLUE + ");";
 	
 	// Add suspended column.
-	private static final String STMT_UPGRADE_3TO4 =
+	private static final String STMT_UPGRADE_4 =
 			"ALTER TABLE " + NAME + " ADD COLUMN " + COL_SUSPENDED + " INTEGER DEFAULT NULL;";
 	
 	public static void onCreate(SQLiteDatabase db) {
@@ -51,8 +51,8 @@ public class CarTable {
 
 	public static void onUpgrade(SQLiteDatabase db, int oldVersion,
 			int newVersion) {
-		if(oldVersion <= 3) {
-			db.execSQL(STMT_UPGRADE_3TO4);
+		if (oldVersion < 4) {
+			db.execSQL(STMT_UPGRADE_4);
 		}
 	}
 }

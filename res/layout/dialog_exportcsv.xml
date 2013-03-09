@@ -20,12 +20,12 @@
     android:orientation="vertical"
     android:padding="4dp" >
     <Spinner
-        android:id="@+id/spnSingleMultipleFile"
+        android:id="@+id/spn_single_multiple_file"
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:entries="@array/exportcsv_singlemultiplefile" />
     <CheckBox
-        android:id="@+id/chkOverwrite"
+        android:id="@+id/chk_overwrite"
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:text="@string/label_overwrite" />
