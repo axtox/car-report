@@ -234364,8 +234364,8 @@ Constant Pool (count = 529):
   + Class [me/kuehle/carreport/db/Car]
   + Class [me/kuehle/carreport/db/OtherCost]
   + Class [me/kuehle/carreport/db/Refueling]
+  + Class [me/kuehle/carreport/util/e]
   + Class [me/kuehle/carreport/util/f]
-  + Class [me/kuehle/carreport/util/g]
   + Class [me/kuehle/chartlib/a/a]
   + Class [me/kuehle/chartlib/b/a]
   + Class [me/kuehle/chartlib/b/b]
@@ -234400,15 +234400,15 @@ Constant Pool (count = 529):
   + Fieldref [me/kuehle/carreport/db/OtherCost.endDate Ljava/util/Date;]
   + Fieldref [me/kuehle/carreport/db/OtherCost.mileage I]
   + Fieldref [me/kuehle/carreport/db/OtherCost.price F]
-  + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
   + Fieldref [me/kuehle/carreport/db/Refueling.date Ljava/util/Date;]
   + Fieldref [me/kuehle/carreport/db/Refueling.mileage I]
   + Fieldref [me/kuehle/carreport/db/Refueling.price F]
-  + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.b Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.c Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.d Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.e Lme/kuehle/carreport/util/g;]
+  + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/util/f.b Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/util/f.c Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/util/f.d Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/util/f.e Lme/kuehle/carreport/util/f;]
   + Fieldref [me/kuehle/chartlib/a/a.e Z]
   + Fieldref [me/kuehle/chartlib/a/a.f Z]
   + Fieldref [me/kuehle/chartlib/b/a.h Lme/kuehle/chartlib/a/a;]
@@ -234474,12 +234474,12 @@ Constant Pool (count = 529):
   + Methodref [me/kuehle/carreport/db/Car.isSuspended ()Z]
   + Methodref [me/kuehle/carreport/db/Car.otherCosts ()Ljava/util/List;]
   + Methodref [me/kuehle/carreport/db/Car.refuelings ()Ljava/util/List;]
-  + Methodref [me/kuehle/carreport/util/f.a ()Lme/kuehle/carreport/util/g;]
-  + Methodref [me/kuehle/carreport/util/f.a (Ljava/util/Date;)I]
-  + Methodref [me/kuehle/carreport/util/f.a (Ljava/util/Date;Ljava/util/Date;)I]
-  + Methodref [me/kuehle/carreport/util/f.b ()I]
-  + Methodref [me/kuehle/carreport/util/g.ordinal ()I]
-  + Methodref [me/kuehle/carreport/util/g.values ()[Lme/kuehle/carreport/util/g;]
+  + Methodref [me/kuehle/carreport/util/e.a ()Lme/kuehle/carreport/util/f;]
+  + Methodref [me/kuehle/carreport/util/e.a (Ljava/util/Date;)I]
+  + Methodref [me/kuehle/carreport/util/e.a (Ljava/util/Date;Ljava/util/Date;)I]
+  + Methodref [me/kuehle/carreport/util/e.b ()I]
+  + Methodref [me/kuehle/carreport/util/f.ordinal ()I]
+  + Methodref [me/kuehle/carreport/util/f.values ()[Lme/kuehle/carreport/util/f;]
   + Methodref [me/kuehle/chartlib/a/a.a (D)V]
   + Methodref [me/kuehle/chartlib/a/a.a (Lme/kuehle/chartlib/a/b;)V]
   + Methodref [me/kuehle/chartlib/a/a.a ([D)V]
@@ -234523,7 +234523,7 @@ Constant Pool (count = 529):
   + NameAndType [<init> (Lme/kuehle/carreport/data/report/CostsReport;)V]
   + NameAndType [<init> (Lme/kuehle/carreport/data/report/CostsReport;Landroid/content/Context;Lme/kuehle/carreport/db/Car;I)V]
   + NameAndType [SEC_PER_PERIOD [J]
-  + NameAndType [a ()Lme/kuehle/carreport/util/g;]
+  + NameAndType [a ()Lme/kuehle/carreport/util/f;]
   + NameAndType [a ()Lorg/joda/time/b;]
   + NameAndType [a (D)V]
   + NameAndType [a (I)Lme/kuehle/chartlib/c/c;]
@@ -234540,7 +234540,7 @@ Constant Pool (count = 529):
   + NameAndType [a ([D)V]
   + NameAndType [a D]
   + NameAndType [a Ljava/util/ArrayList;]
-  + NameAndType [a Lme/kuehle/carreport/util/g;]
+  + NameAndType [a Lme/kuehle/carreport/util/f;]
   + NameAndType [add (Ljava/lang/Object;)Z]
   + NameAndType [add (Lorg/joda/time/b;D)V]
   + NameAndType [addDataSection (Ljava/lang/String;I)Lme/kuehle/carreport/data/report/AbstractReport$Section;]
@@ -234556,12 +234556,12 @@ Constant Pool (count = 529):
   + NameAndType [b (Lorg/joda/time/y;)Z]
   + NameAndType [b Landroid/util/SparseArray;]
   + NameAndType [b Ljava/util/ArrayList;]
-  + NameAndType [b Lme/kuehle/carreport/util/g;]
+  + NameAndType [b Lme/kuehle/carreport/util/f;]
   + NameAndType [c ()D]
   + NameAndType [c ()I]
   + NameAndType [c ()Ljava/lang/String;]
   + NameAndType [c (I)Lorg/joda/time/b;]
-  + NameAndType [c Lme/kuehle/carreport/util/g;]
+  + NameAndType [c Lme/kuehle/carreport/util/f;]
   + NameAndType [color I]
   + NameAndType [contains (Ljava/lang/Object;)Z]
   + NameAndType [context Landroid/content/Context;]
@@ -234569,10 +234569,10 @@ Constant Pool (count = 529):
   + NameAndType [costsPerYear Landroid/util/SparseArray;]
   + NameAndType [createRegressionData ()Lme/kuehle/carreport/data/report/AbstractReportGraphData;]
   + NameAndType [d ()Ljava/lang/String;]
-  + NameAndType [d Lme/kuehle/carreport/util/g;]
+  + NameAndType [d Lme/kuehle/carreport/util/f;]
   + NameAndType [date Ljava/util/Date;]
   + NameAndType [doubleValue ()D]
-  + NameAndType [e Lme/kuehle/carreport/util/g;]
+  + NameAndType [e Lme/kuehle/carreport/util/f;]
   + NameAndType [e Z]
   + NameAndType [endDate Ljava/util/Date;]
   + NameAndType [f ()Z]
@@ -234611,7 +234611,7 @@ Constant Pool (count = 529):
   + NameAndType [otherCosts ()Ljava/util/List;]
   + NameAndType [price F]
   + NameAndType [put (ILjava/lang/Object;)V]
-  + NameAndType [recurrence Lme/kuehle/carreport/util/f;]
+  + NameAndType [recurrence Lme/kuehle/carreport/util/e;]
   + NameAndType [refuelings ()Ljava/util/List;]
   + NameAndType [showLegend Z]
   + NameAndType [size ()I]
@@ -234621,7 +234621,7 @@ Constant Pool (count = 529):
   + NameAndType [toString ()Ljava/lang/String;]
   + NameAndType [unit Ljava/lang/String;]
   + NameAndType [valueOf (D)Ljava/lang/Double;]
-  + NameAndType [values ()[Lme/kuehle/carreport/util/g;]
+  + NameAndType [values ()[Lme/kuehle/carreport/util/f;]
   + NameAndType [visibleBarCount I]
   + NameAndType [xLabelFormat [Ljava/lang/String;]
   + Utf8 []
@@ -234640,13 +234640,13 @@ Constant Pool (count = 529):
   + Utf8 [()Ljava/util/Iterator;]
   + Utf8 [()Ljava/util/List;]
   + Utf8 [()Lme/kuehle/carreport/data/report/AbstractReportGraphData;]
-  + Utf8 [()Lme/kuehle/carreport/util/g;]
+  + Utf8 [()Lme/kuehle/carreport/util/f;]
   + Utf8 [()Lme/kuehle/chartlib/c/d;]
   + Utf8 [()Lorg/joda/time/b;]
   + Utf8 [()V]
   + Utf8 [()Z]
   + Utf8 [()[I]
-  + Utf8 [()[Lme/kuehle/carreport/util/g;]
+  + Utf8 [()[Lme/kuehle/carreport/util/f;]
   + Utf8 [(D)Ljava/lang/Double;]
   + Utf8 [(D)V]
   + Utf8 [(I)Ljava/lang/Object;]
@@ -234705,8 +234705,8 @@ Constant Pool (count = 529):
   + Utf8 [Ljava/lang/String;]
   + Utf8 [Ljava/util/ArrayList;]
   + Utf8 [Ljava/util/Date;]
+  + Utf8 [Lme/kuehle/carreport/util/e;]
   + Utf8 [Lme/kuehle/carreport/util/f;]
-  + Utf8 [Lme/kuehle/carreport/util/g;]
   + Utf8 [Lme/kuehle/chartlib/a/a;]
   + Utf8 [Lme/kuehle/chartlib/b/b;]
   + Utf8 [MMM, yyyy]
@@ -234796,8 +234796,8 @@ Constant Pool (count = 529):
   + Utf8 [me/kuehle/carreport/db/Car]
   + Utf8 [me/kuehle/carreport/db/OtherCost]
   + Utf8 [me/kuehle/carreport/db/Refueling]
+  + Utf8 [me/kuehle/carreport/util/e]
   + Utf8 [me/kuehle/carreport/util/f]
-  + Utf8 [me/kuehle/carreport/util/g]
   + Utf8 [me/kuehle/chartlib/a/a]
   + Utf8 [me/kuehle/chartlib/b/a]
   + Utf8 [me/kuehle/chartlib/b/b]
@@ -235751,17 +235751,17 @@ Methods (count = 9):
       [563] ifnonnull +21 (target=584)
       [566] aload v9
       [568] getfield #95
-        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
       [571] aload v9
       [573] getfield #91
         + Fieldref [me/kuehle/carreport/db/OtherCost.date Ljava/util/Date;]
       [576] invokevirtual #170
-        + Methodref [me/kuehle/carreport/util/f.a (Ljava/util/Date;)I]
+        + Methodref [me/kuehle/carreport/util/e.a (Ljava/util/Date;)I]
       [579] istore v15
       [581] goto +23 (target=604)
       [584] aload v9
       [586] getfield #95
-        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
       [589] aload v9
       [591] getfield #91
         + Fieldref [me/kuehle/carreport/db/OtherCost.date Ljava/util/Date;]
@@ -235769,7 +235769,7 @@ Methods (count = 9):
       [596] getfield #92
         + Fieldref [me/kuehle/carreport/db/OtherCost.endDate Ljava/util/Date;]
       [599] invokevirtual #171
-        + Methodref [me/kuehle/carreport/util/f.a (Ljava/util/Date;Ljava/util/Date;)I]
+        + Methodref [me/kuehle/carreport/util/e.a (Ljava/util/Date;Ljava/util/Date;)I]
       [602] istore v15
       [604] dload v10
       [606] aload v9
@@ -235783,7 +235783,7 @@ Methods (count = 9):
       [617] dstore v10
       [619] aload v9
       [621] getfield #95
-        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
       [624] astore v15
       [626] new #65
         + Class [org/joda/time/b]
@@ -235862,9 +235862,9 @@ Methods (count = 9):
         + Methodref [me/kuehle/carreport/data/report/CostsReport.$SWITCH_TABLE$me$kuehle$carreport$util$RecurrenceInterval ()[I]
       [747] aload v15
       [749] invokevirtual #169
-        + Methodref [me/kuehle/carreport/util/f.a ()Lme/kuehle/carreport/util/g;]
+        + Methodref [me/kuehle/carreport/util/e.a ()Lme/kuehle/carreport/util/f;]
       [752] invokevirtual #173
-        + Methodref [me/kuehle/carreport/util/g.ordinal ()I]
+        + Methodref [me/kuehle/carreport/util/f.ordinal ()I]
       [755] iaload
       [756] tableswitch (5 offsets, default=107) (target=863)
         1: offset = 36, target = 792
@@ -235883,7 +235883,7 @@ Methods (count = 9):
       [804] aload v12
       [806] aload v15
       [808] invokevirtual #172
-        + Methodref [me/kuehle/carreport/util/f.b ()I]
+        + Methodref [me/kuehle/carreport/util/e.b ()I]
       [811] invokevirtual #200
         + Methodref [org/joda/time/b.c (I)Lorg/joda/time/b;]
       [814] astore v12
@@ -235891,7 +235891,7 @@ Methods (count = 9):
       [819] aload v12
       [821] aload v15
       [823] invokevirtual #172
-        + Methodref [me/kuehle/carreport/util/f.b ()I]
+        + Methodref [me/kuehle/carreport/util/e.b ()I]
       [826] invokevirtual #197
         + Methodref [org/joda/time/b.b (I)Lorg/joda/time/b;]
       [829] astore v12
@@ -235899,7 +235899,7 @@ Methods (count = 9):
       [834] aload v12
       [836] aload v15
       [838] invokevirtual #172
-        + Methodref [me/kuehle/carreport/util/f.b ()I]
+        + Methodref [me/kuehle/carreport/util/e.b ()I]
       [841] iconst_3
       [842] imul
       [843] invokevirtual #200
@@ -235909,7 +235909,7 @@ Methods (count = 9):
       [851] aload v12
       [853] aload v15
       [855] invokevirtual #172
-        + Methodref [me/kuehle/carreport/util/f.b ()I]
+        + Methodref [me/kuehle/carreport/util/e.b ()I]
       [858] invokevirtual #195
         + Methodref [org/joda/time/b.a (I)Lorg/joda/time/b;]
       [861] astore v12
@@ -236242,7 +236242,7 @@ Methods (count = 9):
         - [584] Var: ..., Stack: (empty)
         - [604] Var: ...[i], Stack: (empty)
         - [619] Var: -1, Stack: (empty)
-        - [681] Var: ...[a:me/kuehle/carreport/util/f][a:org/joda/time/b], Stack: (empty)
+        - [681] Var: ...[a:me/kuehle/carreport/util/e][a:org/joda/time/b], Stack: (empty)
         - [685] Var: ...[a:org/joda/time/b], Stack: (empty)
         - [688] Var: ..., Stack: (empty)
         - [792] Var: ..., Stack: (empty)
@@ -236278,51 +236278,51 @@ Methods (count = 9):
       [7] areturn
       [8] pop
       [9] invokestatic #174
-        + Methodref [me/kuehle/carreport/util/g.values ()[Lme/kuehle/carreport/util/g;]
+        + Methodref [me/kuehle/carreport/util/f.values ()[Lme/kuehle/carreport/util/f;]
       [12] arraylength
       [13] newarray 10
       [15] astore_0 v0
       [16] aload_0 v0
       [17] getstatic #100
-        + Fieldref [me/kuehle/carreport/util/g.b Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.b Lme/kuehle/carreport/util/f;]
       [20] invokevirtual #173
-        + Methodref [me/kuehle/carreport/util/g.ordinal ()I]
+        + Methodref [me/kuehle/carreport/util/f.ordinal ()I]
       [23] iconst_2
       [24] iastore
       [25] goto +4 (target=29)
       [28] pop
       [29] aload_0 v0
       [30] getstatic #101
-        + Fieldref [me/kuehle/carreport/util/g.c Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.c Lme/kuehle/carreport/util/f;]
       [33] invokevirtual #173
-        + Methodref [me/kuehle/carreport/util/g.ordinal ()I]
+        + Methodref [me/kuehle/carreport/util/f.ordinal ()I]
       [36] iconst_3
       [37] iastore
       [38] goto +4 (target=42)
       [41] pop
       [42] aload_0 v0
       [43] getstatic #99
-        + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/f;]
       [46] invokevirtual #173
-        + Methodref [me/kuehle/carreport/util/g.ordinal ()I]
+        + Methodref [me/kuehle/carreport/util/f.ordinal ()I]
       [49] iconst_1
       [50] iastore
       [51] goto +4 (target=55)
       [54] pop
       [55] aload_0 v0
       [56] getstatic #102
-        + Fieldref [me/kuehle/carreport/util/g.d Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.d Lme/kuehle/carreport/util/f;]
       [59] invokevirtual #173
-        + Methodref [me/kuehle/carreport/util/g.ordinal ()I]
+        + Methodref [me/kuehle/carreport/util/f.ordinal ()I]
       [62] iconst_4
       [63] iastore
       [64] goto +4 (target=68)
       [67] pop
       [68] aload_0 v0
       [69] getstatic #103
-        + Fieldref [me/kuehle/carreport/util/g.e Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.e Lme/kuehle/carreport/util/f;]
       [72] invokevirtual #173
-        + Methodref [me/kuehle/carreport/util/g.ordinal ()I]
+        + Methodref [me/kuehle/carreport/util/f.ordinal ()I]
       [75] iconst_5
       [76] iastore
       [77] goto +4 (target=81)
@@ -236842,7 +236842,7 @@ Constant Pool (count = 338):
   + Class [me/kuehle/carreport/db/FuelType]
   + Class [me/kuehle/carreport/db/Refueling]
   + Class [me/kuehle/carreport/util/c]
-  + Class [me/kuehle/carreport/util/h]
+  + Class [me/kuehle/carreport/util/g]
   + Class [me/kuehle/chartlib/a/a]
   + Class [me/kuehle/chartlib/a/c]
   + Class [me/kuehle/chartlib/b/a]
@@ -236913,7 +236913,7 @@ Constant Pool (count = 338):
   + Methodref [me/kuehle/carreport/db/FuelTank.refuelings ()Ljava/util/List;]
   + Methodref [me/kuehle/carreport/util/c.b (Ljava/util/Vector;)Ljava/lang/Number;]
   + Methodref [me/kuehle/carreport/util/c.c (Ljava/util/Vector;)Ljava/lang/Number;]
-  + Methodref [me/kuehle/carreport/util/h.a (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;]
+  + Methodref [me/kuehle/carreport/util/g.a (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;]
   + Methodref [me/kuehle/chartlib/a/a.a (D)V]
   + Methodref [me/kuehle/chartlib/a/a.a (Lme/kuehle/chartlib/a/b;)V]
   + Methodref [me/kuehle/chartlib/a/c.<init> (I)V]
@@ -237119,7 +237119,7 @@ Constant Pool (count = 338):
   + Utf8 [me/kuehle/carreport/db/FuelType]
   + Utf8 [me/kuehle/carreport/db/Refueling]
   + Utf8 [me/kuehle/carreport/util/c]
-  + Utf8 [me/kuehle/carreport/util/h]
+  + Utf8 [me/kuehle/carreport/util/g]
   + Utf8 [me/kuehle/chartlib/a/a]
   + Utf8 [me/kuehle/chartlib/a/c]
   + Utf8 [me/kuehle/chartlib/b/a]
@@ -237386,7 +237386,7 @@ Methods (count = 10):
         + String [, ]
       [48] aload_2 v2
       [49] invokestatic #108
-        + Methodref [me/kuehle/carreport/util/h.a (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;]
+        + Methodref [me/kuehle/carreport/util/g.a (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;]
       [52] areturn
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 1):
@@ -242596,7 +242596,7 @@ Constant Pool (count = 123):
   + Fieldref [me/kuehle/carreport/db/OtherCost.mileage I]
   + Fieldref [me/kuehle/carreport/db/OtherCost.note Ljava/lang/String;]
   + Fieldref [me/kuehle/carreport/db/OtherCost.price F]
-  + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
   + Fieldref [me/kuehle/carreport/db/OtherCost.title Ljava/lang/String;]
   + Methodref [android/database/sqlite/SQLiteDatabase.rawQuery (Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;]
   + Methodref [com/activeandroid/Cache.openDatabase ()Landroid/database/sqlite/SQLiteDatabase;]
@@ -242630,7 +242630,7 @@ Constant Pool (count = 123):
   + NameAndType [orderBy (Ljava/lang/String;)Lcom/activeandroid/query/From;]
   + NameAndType [price F]
   + NameAndType [rawQuery (Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;]
-  + NameAndType [recurrence Lme/kuehle/carreport/util/f;]
+  + NameAndType [recurrence Lme/kuehle/carreport/util/e;]
   + NameAndType [title Ljava/lang/String;]
   + NameAndType [toSql ()Ljava/lang/String;]
   + Utf8 [()Landroid/database/sqlite/SQLiteDatabase;]
@@ -242644,7 +242644,7 @@ Constant Pool (count = 123):
   + Utf8 [(Ljava/lang/Class;)Lcom/activeandroid/query/From;]
   + Utf8 [(Ljava/lang/Object;)Z]
   + Utf8 [(Ljava/lang/String;)Lcom/activeandroid/query/From;]
-  + Utf8 [(Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V]
+  + Utf8 [(Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/e;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V]
   + Utf8 [(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;]
   + Utf8 [([Ljava/lang/String;)V]
   + Utf8 [<init>]
@@ -242658,7 +242658,7 @@ Constant Pool (count = 123):
   + Utf8 [Ljava/lang/String;]
   + Utf8 [Ljava/util/Date;]
   + Utf8 [Lme/kuehle/carreport/db/Car;]
-  + Utf8 [Lme/kuehle/carreport/util/f;]
+  + Utf8 [Lme/kuehle/carreport/util/e;]
   + Utf8 [RuntimeVisibleAnnotations]
   + Utf8 [Signature]
   + Utf8 [StackMapTable]
@@ -242747,9 +242747,9 @@ Fields (count = 8):
           + Utf8 [price]
         - Constant element value [notNull '90']
           + Integer [1]
-  + Field:        recurrence Lme/kuehle/carreport/util/f;
+  + Field:        recurrence Lme/kuehle/carreport/util/e;
     Access flags: 0x1
-      = public me.kuehle.carreport.util.f recurrence
+      = public me.kuehle.carreport.util.e recurrence
     Class member attributes (count = 1):
     + Runtime visible annotations attribute:
       - Annotation [Lcom/activeandroid/annotation/Column;]:
@@ -242792,9 +242792,9 @@ Methods (count = 3):
       [4] return
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
-  - Method:       <init>(Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V
+  - Method:       <init>(Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/e;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V
     Access flags: 0x1
-      = public OtherCost(java.lang.String,java.util.Date,java.util.Date,int,float,me.kuehle.carreport.util.f,java.lang.String,me.kuehle.carreport.db.Car)
+      = public OtherCost(java.lang.String,java.util.Date,java.util.Date,int,float,me.kuehle.carreport.util.e,java.lang.String,me.kuehle.carreport.db.Car)
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 50, locals = 9, stack = 2):
       [0] aload_0 v0
@@ -242823,7 +242823,7 @@ Methods (count = 3):
       [31] aload_0 v0
       [32] aload v6
       [34] putfield #20
-        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
       [37] aload_0 v0
       [38] aload v7
       [40] putfield #18
@@ -243652,8 +243652,8 @@ Constant Pool (count = 79):
   + Class [java/lang/String]
   + Class [java/lang/StringBuilder]
   + Class [me/kuehle/carreport/db/serializer/RecurrenceSerializer]
+  + Class [me/kuehle/carreport/util/e]
   + Class [me/kuehle/carreport/util/f]
-  + Class [me/kuehle/carreport/util/g]
   + Methodref [com/activeandroid/serializer/TypeSerializer.<init> ()V]
   + Methodref [java/lang/Integer.parseInt (Ljava/lang/String;)I]
   + Methodref [java/lang/String.split (Ljava/lang/String;)[Ljava/lang/String;]
@@ -243662,44 +243662,44 @@ Constant Pool (count = 79):
   + Methodref [java/lang/StringBuilder.append (I)Ljava/lang/StringBuilder;]
   + Methodref [java/lang/StringBuilder.append (Ljava/lang/String;)Ljava/lang/StringBuilder;]
   + Methodref [java/lang/StringBuilder.toString ()Ljava/lang/String;]
-  + Methodref [me/kuehle/carreport/db/serializer/RecurrenceSerializer.deserialize (Ljava/lang/Object;)Lme/kuehle/carreport/util/f;]
+  + Methodref [me/kuehle/carreport/db/serializer/RecurrenceSerializer.deserialize (Ljava/lang/Object;)Lme/kuehle/carreport/util/e;]
   + Methodref [me/kuehle/carreport/db/serializer/RecurrenceSerializer.serialize (Ljava/lang/Object;)Ljava/lang/String;]
-  + Methodref [me/kuehle/carreport/util/f.<init> (Lme/kuehle/carreport/util/g;I)V]
-  + Methodref [me/kuehle/carreport/util/f.a ()Lme/kuehle/carreport/util/g;]
-  + Methodref [me/kuehle/carreport/util/f.b ()I]
-  + Methodref [me/kuehle/carreport/util/g.toString ()Ljava/lang/String;]
-  + Methodref [me/kuehle/carreport/util/g.valueOf (Ljava/lang/String;)Lme/kuehle/carreport/util/g;]
+  + Methodref [me/kuehle/carreport/util/e.<init> (Lme/kuehle/carreport/util/f;I)V]
+  + Methodref [me/kuehle/carreport/util/e.a ()Lme/kuehle/carreport/util/f;]
+  + Methodref [me/kuehle/carreport/util/e.b ()I]
+  + Methodref [me/kuehle/carreport/util/f.toString ()Ljava/lang/String;]
+  + Methodref [me/kuehle/carreport/util/f.valueOf (Ljava/lang/String;)Lme/kuehle/carreport/util/f;]
   + NameAndType [<init> ()V]
   + NameAndType [<init> (Ljava/lang/String;)V]
-  + NameAndType [<init> (Lme/kuehle/carreport/util/g;I)V]
-  + NameAndType [a ()Lme/kuehle/carreport/util/g;]
+  + NameAndType [<init> (Lme/kuehle/carreport/util/f;I)V]
+  + NameAndType [a ()Lme/kuehle/carreport/util/f;]
   + NameAndType [append (I)Ljava/lang/StringBuilder;]
   + NameAndType [append (Ljava/lang/String;)Ljava/lang/StringBuilder;]
   + NameAndType [b ()I]
-  + NameAndType [deserialize (Ljava/lang/Object;)Lme/kuehle/carreport/util/f;]
+  + NameAndType [deserialize (Ljava/lang/Object;)Lme/kuehle/carreport/util/e;]
   + NameAndType [parseInt (Ljava/lang/String;)I]
   + NameAndType [serialize (Ljava/lang/Object;)Ljava/lang/String;]
   + NameAndType [split (Ljava/lang/String;)[Ljava/lang/String;]
   + NameAndType [toString ()Ljava/lang/String;]
   + NameAndType [valueOf (Ljava/lang/Object;)Ljava/lang/String;]
-  + NameAndType [valueOf (Ljava/lang/String;)Lme/kuehle/carreport/util/g;]
+  + NameAndType [valueOf (Ljava/lang/String;)Lme/kuehle/carreport/util/f;]
   + Utf8 [ ]
   + Utf8 [()I]
   + Utf8 [()Ljava/lang/Class;]
   + Utf8 [()Ljava/lang/Class<*>;]
   + Utf8 [()Ljava/lang/String;]
-  + Utf8 [()Lme/kuehle/carreport/util/g;]
+  + Utf8 [()Lme/kuehle/carreport/util/f;]
   + Utf8 [()V]
   + Utf8 [(I)Ljava/lang/StringBuilder;]
   + Utf8 [(Ljava/lang/Object;)Ljava/lang/Object;]
   + Utf8 [(Ljava/lang/Object;)Ljava/lang/String;]
-  + Utf8 [(Ljava/lang/Object;)Lme/kuehle/carreport/util/f;]
+  + Utf8 [(Ljava/lang/Object;)Lme/kuehle/carreport/util/e;]
   + Utf8 [(Ljava/lang/String;)I]
   + Utf8 [(Ljava/lang/String;)Ljava/lang/StringBuilder;]
-  + Utf8 [(Ljava/lang/String;)Lme/kuehle/carreport/util/g;]
+  + Utf8 [(Ljava/lang/String;)Lme/kuehle/carreport/util/f;]
   + Utf8 [(Ljava/lang/String;)V]
   + Utf8 [(Ljava/lang/String;)[Ljava/lang/String;]
-  + Utf8 [(Lme/kuehle/carreport/util/g;I)V]
+  + Utf8 [(Lme/kuehle/carreport/util/f;I)V]
   + Utf8 [<init>]
   + Utf8 [Code]
   + Utf8 [Signature]
@@ -243716,8 +243716,8 @@ Constant Pool (count = 79):
   + Utf8 [java/lang/String]
   + Utf8 [java/lang/StringBuilder]
   + Utf8 [me/kuehle/carreport/db/serializer/RecurrenceSerializer]
+  + Utf8 [me/kuehle/carreport/util/e]
   + Utf8 [me/kuehle/carreport/util/f]
-  + Utf8 [me/kuehle/carreport/util/g]
   + Utf8 [parseInt]
   + Utf8 [serialize]
   + Utf8 [split]
@@ -243744,7 +243744,7 @@ Methods (count = 7):
     Class member attributes (count = 2):
     + Code attribute instructions (code length = 3, locals = 1, stack = 1):
       [0] ldc #8
-        + Class [me/kuehle/carreport/util/f]
+        + Class [me/kuehle/carreport/util/e]
       [2] areturn
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
@@ -243773,17 +243773,17 @@ Methods (count = 7):
       [5] areturn
       [6] aload_1 v1
       [7] checkcast #8
-        + Class [me/kuehle/carreport/util/f]
+        + Class [me/kuehle/carreport/util/e]
       [10] dup
       [11] astore_1 v1
       [12] invokevirtual #21
-        + Methodref [me/kuehle/carreport/util/f.a ()Lme/kuehle/carreport/util/g;]
+        + Methodref [me/kuehle/carreport/util/e.a ()Lme/kuehle/carreport/util/f;]
       [15] invokevirtual #23
-        + Methodref [me/kuehle/carreport/util/g.toString ()Ljava/lang/String;]
+        + Methodref [me/kuehle/carreport/util/f.toString ()Ljava/lang/String;]
       [18] astore_2 v2
       [19] aload_1 v1
       [20] invokevirtual #22
-        + Methodref [me/kuehle/carreport/util/f.b ()I]
+        + Methodref [me/kuehle/carreport/util/e.b ()I]
       [23] istore_1 v1
       [24] new #6
         + Class [java/lang/StringBuilder]
@@ -243807,9 +243807,9 @@ Methods (count = 7):
       Code attribute attributes (attribute count = 1):
       + Stack map table attribute (count = 1):
         - [6] Var: ..., Stack: (empty)
-  + Method:       deserialize(Ljava/lang/Object;)Lme/kuehle/carreport/util/f;
+  + Method:       deserialize(Ljava/lang/Object;)Lme/kuehle/carreport/util/e;
     Access flags: 0x1
-      = public me.kuehle.carreport.util.f deserialize(java.lang.Object)
+      = public me.kuehle.carreport.util.e deserialize(java.lang.Object)
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 43, locals = 3, stack = 4):
       [0] aload_1 v1
@@ -243835,14 +243835,14 @@ Methods (count = 7):
         + Methodref [java/lang/Integer.parseInt (Ljava/lang/String;)I]
       [26] istore_1 v1
       [27] new #8
-        + Class [me/kuehle/carreport/util/f]
+        + Class [me/kuehle/carreport/util/e]
       [30] dup
       [31] aload_2 v2
       [32] invokestatic #24
-        + Methodref [me/kuehle/carreport/util/g.valueOf (Ljava/lang/String;)Lme/kuehle/carreport/util/g;]
+        + Methodref [me/kuehle/carreport/util/f.valueOf (Ljava/lang/String;)Lme/kuehle/carreport/util/f;]
       [35] iload_1 v1
       [36] invokespecial #20
-        + Methodref [me/kuehle/carreport/util/f.<init> (Lme/kuehle/carreport/util/g;I)V]
+        + Methodref [me/kuehle/carreport/util/e.<init> (Lme/kuehle/carreport/util/f;I)V]
       [39] areturn
       [40] pop
       [41] aconst_null
@@ -243862,7 +243862,7 @@ Methods (count = 7):
       [0] aload_0 v0
       [1] aload_1 v1
       [2] invokevirtual #18
-        + Methodref [me/kuehle/carreport/db/serializer/RecurrenceSerializer.deserialize (Ljava/lang/Object;)Lme/kuehle/carreport/util/f;]
+        + Methodref [me/kuehle/carreport/db/serializer/RecurrenceSerializer.deserialize (Ljava/lang/Object;)Lme/kuehle/carreport/util/e;]
       [5] areturn
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
@@ -248273,7 +248273,7 @@ Constant Pool (count = 652):
   + Class [me/kuehle/carreport/gui/q]
   + Class [me/kuehle/carreport/gui/r]
   + Class [me/kuehle/carreport/gui/t]
-  + Class [me/kuehle/carreport/util/h]
+  + Class [me/kuehle/carreport/util/g]
   + Fieldref [android/graphics/PorterDuff$Mode.SRC Landroid/graphics/PorterDuff$Mode;]
   + Fieldref [android/support/v4/app/Fragment.B Landroid/support/v4/app/y;]
   + Fieldref [android/support/v4/app/Fragment.C Landroid/support/v4/app/q;]
@@ -248420,7 +248420,7 @@ Constant Pool (count = 652):
   + Methodref [me/kuehle/carreport/gui/q.<init> (Lme/kuehle/carreport/gui/k;B)V]
   + Methodref [me/kuehle/carreport/gui/r.<init> (Lme/kuehle/carreport/gui/k;Lme/kuehle/carreport/gui/q;)V]
   + Methodref [me/kuehle/carreport/gui/t.<init> (Lme/kuehle/carreport/gui/k;Lme/kuehle/carreport/gui/q;)V]
-  + Methodref [me/kuehle/carreport/util/h.a (Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;]
+  + Methodref [me/kuehle/carreport/util/g.a (Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;]
   + InterfaceMethodref [android/text/Editable.toString ()Ljava/lang/String;]
   + InterfaceMethodref [android/view/Menu.removeItem (I)V]
   + InterfaceMethodref [java/util/Iterator.hasNext ()Z]
@@ -248802,7 +248802,7 @@ Constant Pool (count = 652):
   + Utf8 [me/kuehle/carreport/gui/q]
   + Utf8 [me/kuehle/carreport/gui/r]
   + Utf8 [me/kuehle/carreport/gui/t]
-  + Utf8 [me/kuehle/carreport/util/h]
+  + Utf8 [me/kuehle/carreport/util/g]
   + Utf8 [name]
   + Utf8 [next]
   + Utf8 [parse]
@@ -249192,7 +249192,7 @@ Methods (count = 30):
         + String [,]
       [202] aload v7
       [204] invokestatic #240
-        + Methodref [me/kuehle/carreport/util/h.a (Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;]
+        + Methodref [me/kuehle/carreport/util/g.a (Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;]
       [207] aastore
       [208] iinc v5, 1
       [211] iload v5
@@ -252486,8 +252486,8 @@ Constant Pool (count = 433):
   + Class [me/kuehle/carreport/gui/x]
   + Class [me/kuehle/carreport/gui/y]
   + Class [me/kuehle/carreport/gui/z]
+  + Class [me/kuehle/carreport/util/e]
   + Class [me/kuehle/carreport/util/f]
-  + Class [me/kuehle/carreport/util/g]
   + Fieldref [android/support/v4/app/Fragment.C Landroid/support/v4/app/q;]
   + Fieldref [android/support/v4/app/Fragment.q Landroid/os/Bundle;]
   + Fieldref [android/view/ViewGroup$LayoutParams.height I]
@@ -252498,7 +252498,7 @@ Constant Pool (count = 433):
   + Fieldref [me/kuehle/carreport/db/OtherCost.mileage I]
   + Fieldref [me/kuehle/carreport/db/OtherCost.note Ljava/lang/String;]
   + Fieldref [me/kuehle/carreport/db/OtherCost.price F]
-  + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
   + Fieldref [me/kuehle/carreport/db/OtherCost.title Ljava/lang/String;]
   + Fieldref [me/kuehle/carreport/gui/b/j.a Lme/kuehle/carreport/gui/b/j;]
   + Fieldref [me/kuehle/carreport/gui/v.Y Lme/kuehle/carreport/gui/b/e;]
@@ -252517,7 +252517,7 @@ Constant Pool (count = 433):
   + Fieldref [me/kuehle/carreport/gui/v.g Landroid/widget/EditText;]
   + Fieldref [me/kuehle/carreport/gui/v.h Landroid/widget/Spinner;]
   + Fieldref [me/kuehle/carreport/gui/v.i Landroid/widget/CheckBox;]
-  + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
+  + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/f;]
   + Methodref [android/os/Bundle.getLong (Ljava/lang/String;)J]
   + Methodref [android/text/format/DateFormat.getDateFormat (Landroid/content/Context;)Ljava/text/DateFormat;]
   + Methodref [android/text/format/DateFormat.getTimeFormat (Landroid/content/Context;)Ljava/text/DateFormat;]
@@ -252557,7 +252557,7 @@ Constant Pool (count = 433):
   + Methodref [me/kuehle/carreport/c.d ()Ljava/lang/String;]
   + Methodref [me/kuehle/carreport/db/Car.getAll ()Ljava/util/List;]
   + Methodref [me/kuehle/carreport/db/Car.getId ()Ljava/lang/Long;]
-  + Methodref [me/kuehle/carreport/db/OtherCost.<init> (Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V]
+  + Methodref [me/kuehle/carreport/db/OtherCost.<init> (Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/e;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V]
   + Methodref [me/kuehle/carreport/db/OtherCost.getAllTitles ()Ljava/util/List;]
   + Methodref [me/kuehle/carreport/db/OtherCost.load (Ljava/lang/Class;J)Lcom/activeandroid/Model;]
   + Methodref [me/kuehle/carreport/db/OtherCost.save ()V]
@@ -252579,10 +252579,10 @@ Constant Pool (count = 433):
   + Methodref [me/kuehle/carreport/gui/x.<init> (Lme/kuehle/carreport/gui/v;)V]
   + Methodref [me/kuehle/carreport/gui/y.<init> (Lme/kuehle/carreport/gui/v;)V]
   + Methodref [me/kuehle/carreport/gui/z.<init> (Lme/kuehle/carreport/gui/v;)V]
-  + Methodref [me/kuehle/carreport/util/f.<init> (Lme/kuehle/carreport/util/g;)V]
-  + Methodref [me/kuehle/carreport/util/f.a ()Lme/kuehle/carreport/util/g;]
-  + Methodref [me/kuehle/carreport/util/g.a ()I]
-  + Methodref [me/kuehle/carreport/util/g.a (I)Lme/kuehle/carreport/util/g;]
+  + Methodref [me/kuehle/carreport/util/e.<init> (Lme/kuehle/carreport/util/f;)V]
+  + Methodref [me/kuehle/carreport/util/e.a ()Lme/kuehle/carreport/util/f;]
+  + Methodref [me/kuehle/carreport/util/f.a ()I]
+  + Methodref [me/kuehle/carreport/util/f.a (I)Lme/kuehle/carreport/util/f;]
   + InterfaceMethodref [android/text/Editable.toString ()Ljava/lang/String;]
   + InterfaceMethodref [java/util/Iterator.hasNext ()Z]
   + InterfaceMethodref [java/util/Iterator.next ()Ljava/lang/Object;]
@@ -252595,24 +252595,24 @@ Constant Pool (count = 433):
   + NameAndType [<init> (Landroid/content/Context;ILjava/util/List;)V]
   + NameAndType [<init> (Landroid/content/Context;Landroid/view/View;Lme/kuehle/carreport/gui/b/j;)V]
   + NameAndType [<init> (Landroid/widget/TextView;)V]
-  + NameAndType [<init> (Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V]
+  + NameAndType [<init> (Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/e;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V]
   + NameAndType [<init> (Lme/kuehle/carreport/gui/v;)V]
-  + NameAndType [<init> (Lme/kuehle/carreport/util/g;)V]
+  + NameAndType [<init> (Lme/kuehle/carreport/util/f;)V]
   + NameAndType [C Landroid/support/v4/app/q;]
   + NameAndType [K ()Z]
   + NameAndType [Y Lme/kuehle/carreport/gui/b/e;]
   + NameAndType [Z Landroid/view/View;]
   + NameAndType [a ()I]
   + NameAndType [a ()J]
-  + NameAndType [a ()Lme/kuehle/carreport/util/g;]
+  + NameAndType [a ()Lme/kuehle/carreport/util/f;]
   + NameAndType [a ()Z]
-  + NameAndType [a (I)Lme/kuehle/carreport/util/g;]
+  + NameAndType [a (I)Lme/kuehle/carreport/util/f;]
   + NameAndType [a (Landroid/widget/EditText;)Ljava/util/Date;]
   + NameAndType [a (Landroid/widget/EditText;I)I]
   + NameAndType [a (Ljava/util/Date;Ljava/util/Date;)Ljava/util/Date;]
   + NameAndType [a (Lme/kuehle/carreport/gui/b/a;)V]
   + NameAndType [a Lme/kuehle/carreport/gui/b/j;]
-  + NameAndType [a Lme/kuehle/carreport/util/g;]
+  + NameAndType [a Lme/kuehle/carreport/util/f;]
   + NameAndType [aa Lme/kuehle/carreport/gui/b/e;]
   + NameAndType [ab Landroid/widget/EditText;]
   + NameAndType [ac Landroid/widget/EditText;]
@@ -252659,7 +252659,7 @@ Constant Pool (count = 433):
   + NameAndType [note Ljava/lang/String;]
   + NameAndType [price F]
   + NameAndType [q Landroid/os/Bundle;]
-  + NameAndType [recurrence Lme/kuehle/carreport/util/f;]
+  + NameAndType [recurrence Lme/kuehle/carreport/util/e;]
   + NameAndType [save ()V]
   + NameAndType [setAdapter (Landroid/widget/ListAdapter;)V]
   + NameAndType [setAdapter (Landroid/widget/SpinnerAdapter;)V]
@@ -252687,7 +252687,7 @@ Constant Pool (count = 433):
   + Utf8 [()Ljava/lang/String;]
   + Utf8 [()Ljava/util/Iterator;]
   + Utf8 [()Ljava/util/List;]
-  + Utf8 [()Lme/kuehle/carreport/util/g;]
+  + Utf8 [()Lme/kuehle/carreport/util/f;]
   + Utf8 [()V]
   + Utf8 [()Z]
   + Utf8 [(F)Ljava/lang/String;]
@@ -252695,7 +252695,7 @@ Constant Pool (count = 433):
   + Utf8 [(I)Landroid/view/View;]
   + Utf8 [(I)Ljava/lang/Object;]
   + Utf8 [(I)Ljava/lang/String;]
-  + Utf8 [(I)Lme/kuehle/carreport/util/g;]
+  + Utf8 [(I)Lme/kuehle/carreport/util/f;]
   + Utf8 [(I)V]
   + Utf8 [(ILjava/util/Date;)V]
   + Utf8 [(J)Lcom/activeandroid/Model;]
@@ -252720,7 +252720,7 @@ Constant Pool (count = 433):
   + Utf8 [(Ljava/lang/Object;)Ljava/lang/String;]
   + Utf8 [(Ljava/lang/Object;)V]
   + Utf8 [(Ljava/lang/String;)J]
-  + Utf8 [(Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V]
+  + Utf8 [(Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/e;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V]
   + Utf8 [(Ljava/util/Date;)Ljava/lang/String;]
   + Utf8 [(Ljava/util/Date;Ljava/util/Date;)Ljava/util/Date;]
   + Utf8 [(Lme/kuehle/carreport/gui/b/a;)V]
@@ -252728,7 +252728,7 @@ Constant Pool (count = 433):
   + Utf8 [(Lme/kuehle/carreport/gui/v;)Landroid/widget/EditText;]
   + Utf8 [(Lme/kuehle/carreport/gui/v;)Lme/kuehle/carreport/gui/b/e;]
   + Utf8 [(Lme/kuehle/carreport/gui/v;)V]
-  + Utf8 [(Lme/kuehle/carreport/util/g;)V]
+  + Utf8 [(Lme/kuehle/carreport/util/f;)V]
   + Utf8 [(Z)V]
   + Utf8 [<init>]
   + Utf8 [C]
@@ -252756,8 +252756,8 @@ Constant Pool (count = 433):
   + Utf8 [Lme/kuehle/carreport/db/Car;]
   + Utf8 [Lme/kuehle/carreport/gui/b/e;]
   + Utf8 [Lme/kuehle/carreport/gui/b/j;]
+  + Utf8 [Lme/kuehle/carreport/util/e;]
   + Utf8 [Lme/kuehle/carreport/util/f;]
-  + Utf8 [Lme/kuehle/carreport/util/g;]
   + Utf8 [M]
   + Utf8 [Signature]
   + Utf8 [StackMapTable]
@@ -252836,8 +252836,8 @@ Constant Pool (count = 433):
   + Utf8 [me/kuehle/carreport/gui/x]
   + Utf8 [me/kuehle/carreport/gui/y]
   + Utf8 [me/kuehle/carreport/gui/z]
+  + Utf8 [me/kuehle/carreport/util/e]
   + Utf8 [me/kuehle/carreport/util/f]
-  + Utf8 [me/kuehle/carreport/util/g]
   + Utf8 [mileage]
   + Utf8 [name]
   + Utf8 [next]
@@ -253209,20 +253209,20 @@ Methods (count = 20):
         + Fieldref [me/kuehle/carreport/gui/v.h Landroid/widget/Spinner;]
       [295] aload_1 v1
       [296] getfield #71
-        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
       [299] invokevirtual #153
-        + Methodref [me/kuehle/carreport/util/f.a ()Lme/kuehle/carreport/util/g;]
+        + Methodref [me/kuehle/carreport/util/e.a ()Lme/kuehle/carreport/util/f;]
       [302] invokevirtual #154
-        + Methodref [me/kuehle/carreport/util/g.a ()I]
+        + Methodref [me/kuehle/carreport/util/f.a ()I]
       [305] invokevirtual #115
         + Methodref [android/widget/Spinner.setSelection (I)V]
       [308] aload_1 v1
       [309] getfield #71
-        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
       [312] invokevirtual #153
-        + Methodref [me/kuehle/carreport/util/f.a ()Lme/kuehle/carreport/util/g;]
+        + Methodref [me/kuehle/carreport/util/e.a ()Lme/kuehle/carreport/util/f;]
       [315] getstatic #90
-        + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/f;]
       [318] ifacmpeq +26 (target=344)
       [321] aload_0 v0
       [322] getfield #89
@@ -253839,20 +253839,20 @@ Methods (count = 20):
       [59] invokevirtual #112
         + Methodref [android/widget/Spinner.getSelectedItemPosition ()I]
       [62] invokestatic #155
-        + Methodref [me/kuehle/carreport/util/g.a (I)Lme/kuehle/carreport/util/g;]
+        + Methodref [me/kuehle/carreport/util/f.a (I)Lme/kuehle/carreport/util/f;]
       [65] astore v5
       [67] new #59
-        + Class [me/kuehle/carreport/util/f]
+        + Class [me/kuehle/carreport/util/e]
       [70] dup
       [71] aload v5
       [73] invokespecial #152
-        + Methodref [me/kuehle/carreport/util/f.<init> (Lme/kuehle/carreport/util/g;)V]
+        + Methodref [me/kuehle/carreport/util/e.<init> (Lme/kuehle/carreport/util/f;)V]
       [76] astore v6
       [78] aconst_null
       [79] astore v7
       [81] aload v5
       [83] getstatic #90
-        + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/f;]
       [86] ifacmpeq +34 (target=120)
       [89] aload_0 v0
       [90] getfield #89
@@ -253914,7 +253914,7 @@ Methods (count = 20):
       [178] aload v5
       [180] aload v8
       [182] invokespecial #130
-        + Methodref [me/kuehle/carreport/db/OtherCost.<init> (Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V]
+        + Methodref [me/kuehle/carreport/db/OtherCost.<init> (Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/e;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V]
       [185] invokevirtual #133
         + Methodref [me/kuehle/carreport/db/OtherCost.save ()V]
       [188] return
@@ -253947,7 +253947,7 @@ Methods (count = 20):
       [229] aload v9
       [231] aload v6
       [233] putfield #71
-        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
       [236] aload v9
       [238] aload v5
       [240] putfield #69
@@ -253963,7 +253963,7 @@ Methods (count = 20):
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 1):
       + Stack map table attribute (count = 3):
-        - [120] Var: [a:me/kuehle/carreport/gui/v][a:java/lang/String][a:java/util/Date][i][f][a:me/kuehle/carreport/util/g][a:me/kuehle/carreport/util/f][a:java/util/Date], Stack: 
+        - [120] Var: [a:me/kuehle/carreport/gui/v][a:java/lang/String][a:java/util/Date][i][f][a:me/kuehle/carreport/util/f][a:me/kuehle/carreport/util/e][a:java/util/Date], Stack: 
         - [189] Var: ...[a:java/lang/String][a:me/kuehle/carreport/db/Car], Stack: (empty)
         - [255] Var: ..., Stack: (empty)
   + Method:       M()Z
@@ -258694,17 +258694,17 @@ Constant Pool (count = 170):
   + Class [me/kuehle/carreport/db/OtherCost]
   + Class [me/kuehle/carreport/gui/an]
   + Class [me/kuehle/carreport/gui/c]
+  + Class [me/kuehle/carreport/util/e]
   + Class [me/kuehle/carreport/util/f]
-  + Class [me/kuehle/carreport/util/g]
   + Fieldref [android/support/v4/app/Fragment.C Landroid/support/v4/app/q;]
   + Fieldref [me/kuehle/carreport/db/OtherCost.date Ljava/util/Date;]
   + Fieldref [me/kuehle/carreport/db/OtherCost.endDate Ljava/util/Date;]
   + Fieldref [me/kuehle/carreport/db/OtherCost.mileage I]
   + Fieldref [me/kuehle/carreport/db/OtherCost.price F]
-  + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
   + Fieldref [me/kuehle/carreport/db/OtherCost.title Ljava/lang/String;]
   + Fieldref [me/kuehle/carreport/gui/an.i Lme/kuehle/carreport/db/Car;]
-  + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
+  + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/f;]
   + Methodref [android/content/res/Resources.getStringArray (I)[Ljava/lang/String;]
   + Methodref [android/text/format/DateFormat.getDateFormat (Landroid/content/Context;)Ljava/text/DateFormat;]
   + Methodref [android/util/SparseArray.<init> ()V]
@@ -258720,20 +258720,20 @@ Constant Pool (count = 170):
   + Methodref [me/kuehle/carreport/db/Car.otherCosts ()Ljava/util/List;]
   + Methodref [me/kuehle/carreport/gui/an.i ()Landroid/content/res/Resources;]
   + Methodref [me/kuehle/carreport/gui/c.<init> ()V]
-  + Methodref [me/kuehle/carreport/util/f.a ()Lme/kuehle/carreport/util/g;]
-  + Methodref [me/kuehle/carreport/util/f.a (Ljava/util/Date;)I]
-  + Methodref [me/kuehle/carreport/util/f.a (Ljava/util/Date;Ljava/util/Date;)I]
-  + Methodref [me/kuehle/carreport/util/g.a ()I]
-  + Methodref [me/kuehle/carreport/util/g.equals (Ljava/lang/Object;)Z]
+  + Methodref [me/kuehle/carreport/util/e.a ()Lme/kuehle/carreport/util/f;]
+  + Methodref [me/kuehle/carreport/util/e.a (Ljava/util/Date;)I]
+  + Methodref [me/kuehle/carreport/util/e.a (Ljava/util/Date;Ljava/util/Date;)I]
+  + Methodref [me/kuehle/carreport/util/f.a ()I]
+  + Methodref [me/kuehle/carreport/util/f.equals (Ljava/lang/Object;)Z]
   + InterfaceMethodref [java/util/List.get (I)Ljava/lang/Object;]
   + NameAndType [<init> ()V]
   + NameAndType [<init> (Landroid/content/Context;)V]
   + NameAndType [C Landroid/support/v4/app/q;]
   + NameAndType [a ()I]
-  + NameAndType [a ()Lme/kuehle/carreport/util/g;]
+  + NameAndType [a ()Lme/kuehle/carreport/util/f;]
   + NameAndType [a (Ljava/util/Date;)I]
   + NameAndType [a (Ljava/util/Date;Ljava/util/Date;)I]
-  + NameAndType [a Lme/kuehle/carreport/util/g;]
+  + NameAndType [a Lme/kuehle/carreport/util/f;]
   + NameAndType [c ()Ljava/lang/String;]
   + NameAndType [d ()Ljava/lang/String;]
   + NameAndType [date Ljava/util/Date;]
@@ -258750,7 +258750,7 @@ Constant Pool (count = 170):
   + NameAndType [otherCosts ()Ljava/util/List;]
   + NameAndType [price F]
   + NameAndType [put (ILjava/lang/Object;)V]
-  + NameAndType [recurrence Lme/kuehle/carreport/util/f;]
+  + NameAndType [recurrence Lme/kuehle/carreport/util/e;]
   + NameAndType [reverse (Ljava/util/List;)V]
   + NameAndType [title Ljava/lang/String;]
   + NameAndType [valueOf (F)Ljava/lang/Float;]
@@ -258762,7 +258762,7 @@ Constant Pool (count = 170):
   + Utf8 [()Ljava/lang/String;]
   + Utf8 [()Ljava/util/List;]
   + Utf8 [()Ljava/util/List<Lme/kuehle/carreport/db/OtherCost;>;]
-  + Utf8 [()Lme/kuehle/carreport/util/g;]
+  + Utf8 [()Lme/kuehle/carreport/util/f;]
   + Utf8 [()V]
   + Utf8 [(F)Ljava/lang/Float;]
   + Utf8 [(I)Ljava/lang/Integer;]
@@ -258791,8 +258791,8 @@ Constant Pool (count = 170):
   + Utf8 [Ljava/util/Date;]
   + Utf8 [Lme/kuehle/carreport/db/Car;]
   + Utf8 [Lme/kuehle/carreport/gui/c<Lme/kuehle/carreport/db/OtherCost;>;]
+  + Utf8 [Lme/kuehle/carreport/util/e;]
   + Utf8 [Lme/kuehle/carreport/util/f;]
-  + Utf8 [Lme/kuehle/carreport/util/g;]
   + Utf8 [Signature]
   + Utf8 [StackMapTable]
   + Utf8 [[Ljava/lang/String;]
@@ -258823,8 +258823,8 @@ Constant Pool (count = 170):
   + Utf8 [me/kuehle/carreport/db/OtherCost]
   + Utf8 [me/kuehle/carreport/gui/an]
   + Utf8 [me/kuehle/carreport/gui/c]
+  + Utf8 [me/kuehle/carreport/util/e]
   + Utf8 [me/kuehle/carreport/util/f]
-  + Utf8 [me/kuehle/carreport/util/g]
   + Utf8 [mileage]
   + Utf8 [otherCosts]
   + Utf8 [price]
@@ -258990,23 +258990,23 @@ Methods (count = 5):
       [150] aload v5
       [152] aload_1 v1
       [153] getfield #37
-        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
       [156] invokevirtual #56
-        + Methodref [me/kuehle/carreport/util/f.a ()Lme/kuehle/carreport/util/g;]
+        + Methodref [me/kuehle/carreport/util/e.a ()Lme/kuehle/carreport/util/f;]
       [159] invokevirtual #59
-        + Methodref [me/kuehle/carreport/util/g.a ()I]
+        + Methodref [me/kuehle/carreport/util/f.a ()I]
       [162] aaload
       [163] invokevirtual #44
         + Methodref [android/util/SparseArray.put (ILjava/lang/Object;)V]
       [166] aload_1 v1
       [167] getfield #37
-        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
       [170] invokevirtual #56
-        + Methodref [me/kuehle/carreport/util/f.a ()Lme/kuehle/carreport/util/g;]
+        + Methodref [me/kuehle/carreport/util/e.a ()Lme/kuehle/carreport/util/f;]
       [173] getstatic #40
-        + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/f;]
       [176] invokevirtual #60
-        + Methodref [me/kuehle/carreport/util/g.equals (Ljava/lang/Object;)Z]
+        + Methodref [me/kuehle/carreport/util/f.equals (Ljava/lang/Object;)Z]
       [179] ifne +102 (target=281)
       [182] aload_1 v1
       [183] getfield #34
@@ -259014,17 +259014,17 @@ Methods (count = 5):
       [186] ifnonnull +19 (target=205)
       [189] aload_1 v1
       [190] getfield #37
-        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
       [193] aload_1 v1
       [194] getfield #33
         + Fieldref [me/kuehle/carreport/db/OtherCost.date Ljava/util/Date;]
       [197] invokevirtual #57
-        + Methodref [me/kuehle/carreport/util/f.a (Ljava/util/Date;)I]
+        + Methodref [me/kuehle/carreport/util/e.a (Ljava/util/Date;)I]
       [200] istore v4
       [202] goto +20 (target=222)
       [205] aload_1 v1
       [206] getfield #37
-        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/f;]
+        + Fieldref [me/kuehle/carreport/db/OtherCost.recurrence Lme/kuehle/carreport/util/e;]
       [209] aload_1 v1
       [210] getfield #33
         + Fieldref [me/kuehle/carreport/db/OtherCost.date Ljava/util/Date;]
@@ -259032,7 +259032,7 @@ Methods (count = 5):
       [214] getfield #34
         + Fieldref [me/kuehle/carreport/db/OtherCost.endDate Ljava/util/Date;]
       [217] invokevirtual #58
-        + Methodref [me/kuehle/carreport/util/f.a (Ljava/util/Date;Ljava/util/Date;)I]
+        + Methodref [me/kuehle/carreport/util/e.a (Ljava/util/Date;Ljava/util/Date;)I]
       [220] istore v4
       [222] aload_2 v2
       [223] ldc #3
@@ -260593,7 +260593,7 @@ _____________________________________________________________________
 Interfaces (count = 1):
   + Class [me/kuehle/carreport/util/backup/c]
 
-Constant Pool (count = 448):
+Constant Pool (count = 435):
   + Integer [2130903040]
   + Integer [2130903043]
   + Integer [2130903060]
@@ -260606,7 +260606,6 @@ Constant Pool (count = 448):
   + Integer [2131230828]
   + Integer [2131361792]
   + Integer [2131492869]
-  + String [Add Demo Data]
   + String [behavior_show_car_menu]
   + String [car_id]
   + String [edit]
@@ -260632,7 +260631,6 @@ Constant Pool (count = 448):
   + Class [android/widget/ListView]
   + Class [android/widget/Toast]
   + Class [java/lang/Long]
-  + Class [java/lang/Object]
   + Class [java/util/Iterator]
   + Class [java/util/List]
   + Class [me/kuehle/carreport/c]
@@ -260651,7 +260649,6 @@ Constant Pool (count = 448):
   + Class [me/kuehle/carreport/gui/g]
   + Class [me/kuehle/carreport/util/backup/a]
   + Class [me/kuehle/carreport/util/backup/c]
-  + Class [me/kuehle/carreport/util/d]
   + Fieldref [android/support/v4/app/q.b Landroid/support/v4/app/y;]
   + Fieldref [me/kuehle/carreport/c.a Landroid/content/SharedPreferences;]
   + Fieldref [me/kuehle/carreport/db/Car.name Ljava/lang/String;]
@@ -260703,7 +260700,6 @@ Constant Pool (count = 448):
   + Methodref [android/widget/Toast.makeText (Landroid/content/Context;II)Landroid/widget/Toast;]
   + Methodref [android/widget/Toast.show ()V]
   + Methodref [java/lang/Long.longValue ()J]
-  + Methodref [java/lang/Object.equals (Ljava/lang/Object;)Z]
   + Methodref [me/kuehle/carreport/c.<init> (Landroid/content/Context;)V]
   + Methodref [me/kuehle/carreport/c.a ()J]
   + Methodref [me/kuehle/carreport/db/Car.getAll ()Ljava/util/List;]
@@ -260733,14 +260729,11 @@ Constant Pool (count = 448):
   + Methodref [me/kuehle/carreport/util/backup/a.b (Landroid/content/Context;)Lme/kuehle/carreport/util/backup/a;]
   + Methodref [me/kuehle/carreport/util/backup/a.e ()Z]
   + Methodref [me/kuehle/carreport/util/backup/a.f ()V]
-  + Methodref [me/kuehle/carreport/util/d.a ()V]
   + InterfaceMethodref [android/content/SharedPreferences.getBoolean (Ljava/lang/String;Z)Z]
-  + InterfaceMethodref [android/view/Menu.add (Ljava/lang/CharSequence;)Landroid/view/MenuItem;]
   + InterfaceMethodref [android/view/Menu.findItem (I)Landroid/view/MenuItem;]
   + InterfaceMethodref [android/view/MenuItem.getIntent ()Landroid/content/Intent;]
   + InterfaceMethodref [android/view/MenuItem.getItemId ()I]
   + InterfaceMethodref [android/view/MenuItem.getSubMenu ()Landroid/view/SubMenu;]
-  + InterfaceMethodref [android/view/MenuItem.getTitle ()Ljava/lang/CharSequence;]
   + InterfaceMethodref [android/view/MenuItem.setActionView (I)Landroid/view/MenuItem;]
   + InterfaceMethodref [android/view/MenuItem.setActionView (Landroid/view/View;)Landroid/view/MenuItem;]
   + InterfaceMethodref [android/view/MenuItem.setIntent (Landroid/content/Intent;)Landroid/view/MenuItem;]
@@ -260782,7 +260775,6 @@ Constant Pool (count = 448):
   + NameAndType [d ()I]
   + NameAndType [d (Landroid/view/View;)V]
   + NameAndType [e ()Z]
-  + NameAndType [equals (Ljava/lang/Object;)Z]
   + NameAndType [f ()V]
   + NameAndType [findItem (I)Landroid/view/MenuItem;]
   + NameAndType [findViewById (I)Landroid/view/View;]
@@ -260894,7 +260886,6 @@ Constant Pool (count = 448):
   + Utf8 [(Landroid/widget/ListAdapter;)V]
   + Utf8 [(Ljava/lang/CharSequence;)Landroid/view/MenuItem;]
   + Utf8 [(Ljava/lang/CharSequence;)V]
-  + Utf8 [(Ljava/lang/Object;)Z]
   + Utf8 [(Ljava/lang/String;I)Landroid/content/Intent;]
   + Utf8 [(Ljava/lang/String;J)Landroid/content/Intent;]
   + Utf8 [(Ljava/lang/String;Ljava/lang/CharSequence;)Ljava/lang/CharSequence;]
@@ -260909,7 +260900,6 @@ Constant Pool (count = 448):
   + Utf8 [(Z)Landroid/view/MenuItem;]
   + Utf8 [(Z)V]
   + Utf8 [<init>]
-  + Utf8 [Add Demo Data]
   + Utf8 [Code]
   + Utf8 [D]
   + Utf8 [Landroid/content/SharedPreferences;]
@@ -260953,7 +260943,6 @@ Constant Pool (count = 448):
   + Utf8 [d]
   + Utf8 [e]
   + Utf8 [edit]
-  + Utf8 [equals]
   + Utf8 [f]
   + Utf8 [findItem]
   + Utf8 [findViewById]
@@ -260978,7 +260967,6 @@ Constant Pool (count = 448):
   + Utf8 [isSuspended]
   + Utf8 [iterator]
   + Utf8 [java/lang/Long]
-  + Utf8 [java/lang/Object]
   + Utf8 [java/util/Iterator]
   + Utf8 [java/util/List]
   + Utf8 [k]
@@ -261000,7 +260988,6 @@ Constant Pool (count = 448):
   + Utf8 [me/kuehle/carreport/gui/g]
   + Utf8 [me/kuehle/carreport/util/backup/a]
   + Utf8 [me/kuehle/carreport/util/backup/c]
-  + Utf8 [me/kuehle/carreport/util/d]
   + Utf8 [n]
   + Utf8 [name]
   + Utf8 [next]
@@ -261075,7 +261062,7 @@ Methods (count = 21):
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 5, locals = 1, stack = 1):
       [0] aload_0 v0
-      [1] invokespecial #85
+      [1] invokespecial #82
         + Methodref [android/support/v4/app/q.<init> ()V]
       [4] return
       Code attribute exceptions (count = 0):
@@ -261090,27 +261077,27 @@ Methods (count = 21):
       [4] iload_2 v2
       [5] ifne +8 (target=13)
       [8] aload_0 v0
-      [9] invokevirtual #120
+      [9] invokevirtual #116
         + Methodref [me/kuehle/carreport/gui/MainActivity.finish ()V]
       [12] return
       [13] iload_1 v1
       [14] iconst_2
       [15] ificmpne +7 (target=22)
       [18] aload_0 v0
-      [19] invokevirtual #125
+      [19] invokevirtual #121
         + Methodref [me/kuehle/carreport/gui/MainActivity.invalidateOptionsMenu ()V]
       [22] aload_0 v0
-      [23] getfield #68
+      [23] getfield #65
         + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
-      [26] instanceof #52
+      [26] instanceof #50
         + Class [me/kuehle/carreport/gui/ar]
       [29] ifeq +15 (target=44)
       [32] aload_0 v0
-      [33] getfield #68
+      [33] getfield #65
         + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
-      [36] checkcast #52
+      [36] checkcast #50
         + Class [me/kuehle/carreport/gui/ar]
-      [39] invokeinterface #161
+      [39] invokeinterface #154
         + InterfaceMethodref [me/kuehle/carreport/gui/ar.D ()V]
       [44] return
       Code attribute exceptions (count = 0):
@@ -261125,46 +261112,46 @@ Methods (count = 21):
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 69, locals = 1, stack = 1):
       [0] aload_0 v0
-      [1] getfield #68
+      [1] getfield #65
         + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
       [4] ifnull +29 (target=33)
       [7] aload_0 v0
-      [8] getfield #68
+      [8] getfield #65
         + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
-      [11] instanceof #51
+      [11] instanceof #49
         + Class [me/kuehle/carreport/gui/aq]
       [14] ifeq +19 (target=33)
       [17] aload_0 v0
-      [18] getfield #68
+      [18] getfield #65
         + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
-      [21] checkcast #51
+      [21] checkcast #49
         + Class [me/kuehle/carreport/gui/aq]
-      [24] invokeinterface #160
+      [24] invokeinterface #153
         + InterfaceMethodref [me/kuehle/carreport/gui/aq.a ()Z]
       [29] ifeq +4 (target=33)
       [32] return
       [33] aload_0 v0
-      [34] getfield #68
+      [34] getfield #65
         + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
       [37] ifnull +27 (target=64)
       [40] aload_0 v0
-      [41] getfield #68
+      [41] getfield #65
         + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
-      [44] invokevirtual #79
+      [44] invokevirtual #76
         + Methodref [android/support/v4/app/Fragment.k ()Landroid/support/v4/app/w;]
-      [47] invokevirtual #98
+      [47] invokevirtual #95
         + Methodref [android/support/v4/app/w.d ()I]
       [50] ifle +14 (target=64)
       [53] aload_0 v0
-      [54] getfield #68
+      [54] getfield #65
         + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
-      [57] invokevirtual #79
+      [57] invokevirtual #76
         + Methodref [android/support/v4/app/Fragment.k ()Landroid/support/v4/app/w;]
-      [60] invokevirtual #97
+      [60] invokevirtual #94
         + Methodref [android/support/v4/app/w.c ()V]
       [63] return
       [64] aload_0 v0
-      [65] invokespecial #86
+      [65] invokespecial #83
         + Methodref [android/support/v4/app/q.onBackPressed ()V]
       [68] return
       Code attribute exceptions (count = 0):
@@ -261180,12 +261167,12 @@ Methods (count = 21):
     + Code attribute instructions (code length = 13, locals = 2, stack = 2):
       [0] aload_0 v0
       [1] aload_1 v1
-      [2] invokespecial #87
+      [2] invokespecial #84
         + Methodref [android/support/v4/app/q.onConfigurationChanged (Landroid/content/res/Configuration;)V]
       [5] aload_0 v0
-      [6] getfield #64
+      [6] getfield #61
         + Fieldref [me/kuehle/carreport/gui/MainActivity.p Landroid/support/v4/app/a;]
-      [9] invokevirtual #82
+      [9] invokevirtual #79
         + Methodref [android/support/v4/app/a.b ()V]
       [12] return
       Code attribute exceptions (count = 0):
@@ -261197,154 +261184,154 @@ Methods (count = 21):
     + Code attribute instructions (code length = 202, locals = 2, stack = 6):
       [0] aload_0 v0
       [1] aload_1 v1
-      [2] invokespecial #88
+      [2] invokespecial #85
         + Methodref [android/support/v4/app/q.onCreate (Landroid/os/Bundle;)V]
       [5] aload_0 v0
       [6] ldc #2
         + Integer [2130903043]
-      [8] invokevirtual #126
+      [8] invokevirtual #122
         + Methodref [me/kuehle/carreport/gui/MainActivity.setContentView (I)V]
       [11] aload_0 v0
       [12] aload_0 v0
       [13] aload_0 v0
-      [14] invokevirtual #124
+      [14] invokevirtual #120
         + Methodref [me/kuehle/carreport/gui/MainActivity.getTitle ()Ljava/lang/CharSequence;]
       [17] dup_x1
-      [18] putfield #66
+      [18] putfield #63
         + Fieldref [me/kuehle/carreport/gui/MainActivity.r Ljava/lang/CharSequence;]
-      [21] putfield #67
+      [21] putfield #64
         + Fieldref [me/kuehle/carreport/gui/MainActivity.s Ljava/lang/CharSequence;]
       [24] aload_1 v1
       [25] ifnull +17 (target=42)
       [28] aload_0 v0
       [29] aload_1 v1
-      [30] ldc #17
+      [30] ldc #16
         + String [title]
       [32] aload_0 v0
-      [33] getfield #67
+      [33] getfield #64
         + Fieldref [me/kuehle/carreport/gui/MainActivity.s Ljava/lang/CharSequence;]
-      [36] invokevirtual #77
+      [36] invokevirtual #74
         + Methodref [android/os/Bundle.getCharSequence (Ljava/lang/String;Ljava/lang/CharSequence;)Ljava/lang/CharSequence;]
-      [39] invokevirtual #127
+      [39] invokevirtual #123
         + Methodref [me/kuehle/carreport/gui/MainActivity.setTitle (Ljava/lang/CharSequence;)V]
       [42] aload_0 v0
       [43] aload_0 v0
-      [44] invokevirtual #123
+      [44] invokevirtual #119
         + Methodref [me/kuehle/carreport/gui/MainActivity.getResources ()Landroid/content/res/Resources;]
       [47] ldc #11
         + Integer [2131361792]
-      [49] invokevirtual #76
+      [49] invokevirtual #73
         + Methodref [android/content/res/Resources.getStringArray (I)[Ljava/lang/String;]
-      [52] putfield #62
+      [52] putfield #59
         + Fieldref [me/kuehle/carreport/gui/MainActivity.n [Ljava/lang/String;]
       [55] aload_0 v0
       [56] aload_0 v0
       [57] ldc #4
         + Integer [2131165205]
-      [59] invokevirtual #119
+      [59] invokevirtual #115
         + Methodref [me/kuehle/carreport/gui/MainActivity.findViewById (I)Landroid/view/View;]
-      [62] checkcast #30
+      [62] checkcast #29
         + Class [android/support/v4/widget/DrawerLayout]
-      [65] putfield #63
+      [65] putfield #60
         + Fieldref [me/kuehle/carreport/gui/MainActivity.o Landroid/support/v4/widget/DrawerLayout;]
       [68] aload_0 v0
       [69] aload_0 v0
       [70] ldc #6
         + Integer [2131165207]
-      [72] invokevirtual #119
+      [72] invokevirtual #115
         + Methodref [me/kuehle/carreport/gui/MainActivity.findViewById (I)Landroid/view/View;]
-      [75] checkcast #36
+      [75] checkcast #35
         + Class [android/widget/ListView]
-      [78] putfield #65
+      [78] putfield #62
         + Fieldref [me/kuehle/carreport/gui/MainActivity.q Landroid/widget/ListView;]
       [81] aload_0 v0
-      [82] getfield #63
+      [82] getfield #60
         + Fieldref [me/kuehle/carreport/gui/MainActivity.o Landroid/support/v4/widget/DrawerLayout;]
-      [85] invokevirtual #99
+      [85] invokevirtual #96
         + Methodref [android/support/v4/widget/DrawerLayout.a ()V]
       [88] aload_0 v0
-      [89] getfield #65
+      [89] getfield #62
         + Fieldref [me/kuehle/carreport/gui/MainActivity.q Landroid/widget/ListView;]
-      [92] new #35
+      [92] new #34
         + Class [android/widget/ArrayAdapter]
       [95] dup
       [96] aload_0 v0
       [97] ldc #3
         + Integer [2130903060]
       [99] aload_0 v0
-      [100] getfield #62
+      [100] getfield #59
         + Fieldref [me/kuehle/carreport/gui/MainActivity.n [Ljava/lang/String;]
-      [103] invokespecial #103
+      [103] invokespecial #100
         + Methodref [android/widget/ArrayAdapter.<init> (Landroid/content/Context;I[Ljava/lang/Object;)V]
-      [106] invokevirtual #104
+      [106] invokevirtual #101
         + Methodref [android/widget/ListView.setAdapter (Landroid/widget/ListAdapter;)V]
       [109] aload_0 v0
-      [110] getfield #65
+      [110] getfield #62
         + Fieldref [me/kuehle/carreport/gui/MainActivity.q Landroid/widget/ListView;]
-      [113] new #53
+      [113] new #51
         + Class [me/kuehle/carreport/gui/as]
       [116] dup
       [117] aload_0 v0
       [118] iconst_0
-      [119] invokespecial #132
+      [119] invokespecial #128
         + Methodref [me/kuehle/carreport/gui/as.<init> (Lme/kuehle/carreport/gui/MainActivity;B)V]
-      [122] invokevirtual #106
+      [122] invokevirtual #103
         + Methodref [android/widget/ListView.setOnItemClickListener (Landroid/widget/AdapterView$OnItemClickListener;)V]
       [125] aload_0 v0
-      [126] invokevirtual #121
+      [126] invokevirtual #117
         + Methodref [me/kuehle/carreport/gui/MainActivity.getActionBar ()Landroid/app/ActionBar;]
       [129] iconst_1
-      [130] invokevirtual #70
+      [130] invokevirtual #67
         + Methodref [android/app/ActionBar.setDisplayHomeAsUpEnabled (Z)V]
       [133] aload_0 v0
-      [134] invokevirtual #121
+      [134] invokevirtual #117
         + Methodref [me/kuehle/carreport/gui/MainActivity.getActionBar ()Landroid/app/ActionBar;]
       [137] iconst_1
-      [138] invokevirtual #71
+      [138] invokevirtual #68
         + Methodref [android/app/ActionBar.setHomeButtonEnabled (Z)V]
       [141] aload_0 v0
-      [142] new #50
+      [142] new #48
         + Class [me/kuehle/carreport/gui/ap]
       [145] dup
       [146] aload_0 v0
       [147] aload_0 v0
       [148] aload_0 v0
-      [149] getfield #63
+      [149] getfield #60
         + Fieldref [me/kuehle/carreport/gui/MainActivity.o Landroid/support/v4/widget/DrawerLayout;]
-      [152] invokespecial #131
+      [152] invokespecial #127
         + Methodref [me/kuehle/carreport/gui/ap.<init> (Lme/kuehle/carreport/gui/MainActivity;Landroid/app/Activity;Landroid/support/v4/widget/DrawerLayout;)V]
-      [155] putfield #64
+      [155] putfield #61
         + Fieldref [me/kuehle/carreport/gui/MainActivity.p Landroid/support/v4/app/a;]
       [158] aload_0 v0
-      [159] getfield #63
+      [159] getfield #60
         + Fieldref [me/kuehle/carreport/gui/MainActivity.o Landroid/support/v4/widget/DrawerLayout;]
       [162] aload_0 v0
-      [163] getfield #64
+      [163] getfield #61
         + Fieldref [me/kuehle/carreport/gui/MainActivity.p Landroid/support/v4/app/a;]
-      [166] invokevirtual #101
+      [166] invokevirtual #98
         + Methodref [android/support/v4/widget/DrawerLayout.setDrawerListener (Landroid/support/v4/widget/b;)V]
       [169] aload_1 v1
       [170] ifnonnull +8 (target=178)
       [173] aload_0 v0
       [174] iconst_0
-      [175] invokespecial #117
+      [175] invokespecial #113
         + Methodref [me/kuehle/carreport/gui/MainActivity.a (I)V]
-      [178] invokestatic #114
+      [178] invokestatic #110
         + Methodref [me/kuehle/carreport/db/Car.getCount ()I]
       [181] ifne +20 (target=201)
-      [184] new #21
+      [184] new #20
         + Class [android/content/Intent]
       [187] dup
       [188] aload_0 v0
-      [189] ldc #45
+      [189] ldc #43
         + Class [me/kuehle/carreport/gui/FirstStartActivity]
-      [191] invokespecial #73
+      [191] invokespecial #70
         + Methodref [android/content/Intent.<init> (Landroid/content/Context;Ljava/lang/Class;)V]
       [194] astore_1 v1
       [195] aload_0 v0
       [196] aload_1 v1
       [197] iconst_0
-      [198] invokevirtual #129
+      [198] invokevirtual #125
         + Methodref [me/kuehle/carreport/gui/MainActivity.startActivityForResult (Landroid/content/Intent;I)V]
       [201] return
       Code attribute exceptions (count = 0):
@@ -261357,68 +261344,62 @@ Methods (count = 21):
     Access flags: 0x1
       = public boolean onCreateOptionsMenu(android.view.Menu)
     Class member attributes (count = 1):
-    + Code attribute instructions (code length = 92, locals = 3, stack = 3):
+    + Code attribute instructions (code length = 83, locals = 3, stack = 3):
       [0] aload_0 v0
-      [1] invokevirtual #122
+      [1] invokevirtual #118
         + Methodref [me/kuehle/carreport/gui/MainActivity.getMenuInflater ()Landroid/view/MenuInflater;]
       [4] ldc #12
         + Integer [2131492869]
       [6] aload_1 v1
-      [7] invokevirtual #102
+      [7] invokevirtual #99
         + Methodref [android/view/MenuInflater.inflate (ILandroid/view/Menu;)V]
       [10] aload_0 v0
       [11] aload_1 v1
       [12] ldc #7
         + Integer [2131165274]
-      [14] invokeinterface #143
+      [14] invokeinterface #137
         + InterfaceMethodref [android/view/Menu.findItem (I)Landroid/view/MenuItem;]
-      [19] putfield #69
+      [19] putfield #66
         + Fieldref [me/kuehle/carreport/gui/MainActivity.u Landroid/view/MenuItem;]
       [22] aload_0 v0
-      [23] invokestatic #137
+      [23] invokestatic #133
         + Methodref [me/kuehle/carreport/util/backup/a.b (Landroid/content/Context;)Lme/kuehle/carreport/util/backup/a;]
       [26] dup
       [27] astore_2 v2
       [28] ifnonnull +17 (target=45)
       [31] aload_0 v0
-      [32] getfield #69
+      [32] getfield #66
         + Fieldref [me/kuehle/carreport/gui/MainActivity.u Landroid/view/MenuItem;]
       [35] iconst_0
-      [36] invokeinterface #151
+      [36] invokeinterface #144
         + InterfaceMethodref [android/view/MenuItem.setVisible (Z)Landroid/view/MenuItem;]
       [41] pop
       [42] goto +35 (target=77)
       [45] aload_0 v0
-      [46] getfield #69
+      [46] getfield #66
         + Fieldref [me/kuehle/carreport/gui/MainActivity.u Landroid/view/MenuItem;]
       [49] aload_2 v2
-      [50] invokevirtual #138
+      [50] invokevirtual #134
         + Methodref [me/kuehle/carreport/util/backup/a.e ()Z]
-      [53] invokeinterface #151
+      [53] invokeinterface #144
         + InterfaceMethodref [android/view/MenuItem.setVisible (Z)Landroid/view/MenuItem;]
       [58] pop
-      [59] invokestatic #135
+      [59] invokestatic #131
         + Methodref [me/kuehle/carreport/util/backup/a.a ()Z]
       [62] ifeq +15 (target=77)
       [65] aload_0 v0
-      [66] getfield #69
+      [66] getfield #66
         + Fieldref [me/kuehle/carreport/gui/MainActivity.u Landroid/view/MenuItem;]
       [69] ldc #1
         + Integer [2130903040]
-      [71] invokeinterface #148
+      [71] invokeinterface #141
         + InterfaceMethodref [android/view/MenuItem.setActionView (I)Landroid/view/MenuItem;]
       [76] pop
-      [77] aload_1 v1
-      [78] ldc #13
-        + String [Add Demo Data]
-      [80] invokeinterface #142
-        + InterfaceMethodref [android/view/Menu.add (Ljava/lang/CharSequence;)Landroid/view/MenuItem;]
-      [85] pop
-      [86] aload_0 v0
-      [87] aload_1 v1
-      [88] invokespecial #89
+      [77] aload_0 v0
+      [78] aload_1 v1
+      [79] invokespecial #86
         + Methodref [android/support/v4/app/q.onCreateOptionsMenu (Landroid/view/Menu;)Z]
-      [91] ireturn
+      [82] ireturn
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 1):
       + Stack map table attribute (count = 2):
@@ -261428,132 +261409,108 @@ Methods (count = 21):
     Access flags: 0x1
       = public boolean onOptionsItemSelected(android.view.MenuItem)
     Class member attributes (count = 1):
-    + Code attribute instructions (code length = 166, locals = 2, stack = 4):
+    + Code attribute instructions (code length = 126, locals = 2, stack = 4):
       [0] aload_0 v0
-      [1] getfield #64
+      [1] getfield #61
         + Fieldref [me/kuehle/carreport/gui/MainActivity.p Landroid/support/v4/app/a;]
       [4] aload_1 v1
-      [5] invokevirtual #81
+      [5] invokevirtual #78
         + Methodref [android/support/v4/app/a.a (Landroid/view/MenuItem;)Z]
       [8] ifeq +5 (target=13)
       [11] iconst_1
       [12] ireturn
       [13] aload_1 v1
-      [14] invokeinterface #147
-        + InterfaceMethodref [android/view/MenuItem.getTitle ()Ljava/lang/CharSequence;]
-      [19] ldc #13
-        + String [Add Demo Data]
-      [21] invokevirtual #110
-        + Methodref [java/lang/Object.equals (Ljava/lang/Object;)Z]
-      [24] ifeq +28 (target=52)
-      [27] invokestatic #140
-        + Methodref [me/kuehle/carreport/util/d.a ()V]
-      [30] aload_0 v0
-      [31] getfield #68
-        + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
-      [34] instanceof #52
-        + Class [me/kuehle/carreport/gui/ar]
-      [37] ifeq +15 (target=52)
-      [40] aload_0 v0
-      [41] getfield #68
-        + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
-      [44] checkcast #52
-        + Class [me/kuehle/carreport/gui/ar]
-      [47] invokeinterface #161
-        + InterfaceMethodref [me/kuehle/carreport/gui/ar.D ()V]
-      [52] aload_1 v1
-      [53] invokeinterface #145
+      [14] invokeinterface #139
         + InterfaceMethodref [android/view/MenuItem.getItemId ()I]
-      [58] tableswitch (5 offsets, default=80) (target=138)
-        2131165274: offset = 34, target = 92
-        2131165275: offset = 80, target = 138
-        2131165276: offset = 80, target = 138
-        2131165277: offset = 43, target = 101
-        2131165278: offset = 62, target = 120
-        default: offset = 80, target = 138
-      [92] aload_0 v0
-      [93] invokestatic #137
+      [19] tableswitch (5 offsets, default=79) (target=98)
+        2131165274: offset = 33, target = 52
+        2131165275: offset = 79, target = 98
+        2131165276: offset = 79, target = 98
+        2131165277: offset = 42, target = 61
+        2131165278: offset = 61, target = 80
+        default: offset = 79, target = 98
+      [52] aload_0 v0
+      [53] invokestatic #133
         + Methodref [me/kuehle/carreport/util/backup/a.b (Landroid/content/Context;)Lme/kuehle/carreport/util/backup/a;]
-      [96] invokevirtual #139
+      [56] invokevirtual #135
         + Methodref [me/kuehle/carreport/util/backup/a.f ()V]
-      [99] iconst_1
-      [100] ireturn
-      [101] new #21
+      [59] iconst_1
+      [60] ireturn
+      [61] new #20
         + Class [android/content/Intent]
-      [104] dup
-      [105] aload_0 v0
-      [106] ldc #48
+      [64] dup
+      [65] aload_0 v0
+      [66] ldc #46
         + Class [me/kuehle/carreport/gui/PreferencesActivity]
-      [108] invokespecial #73
+      [68] invokespecial #70
         + Methodref [android/content/Intent.<init> (Landroid/content/Context;Ljava/lang/Class;)V]
-      [111] astore_1 v1
-      [112] aload_0 v0
-      [113] aload_1 v1
-      [114] iconst_2
-      [115] invokevirtual #129
+      [71] astore_1 v1
+      [72] aload_0 v0
+      [73] aload_1 v1
+      [74] iconst_2
+      [75] invokevirtual #125
+        + Methodref [me/kuehle/carreport/gui/MainActivity.startActivityForResult (Landroid/content/Intent;I)V]
+      [78] iconst_1
+      [79] ireturn
+      [80] new #20
+        + Class [android/content/Intent]
+      [83] dup
+      [84] aload_0 v0
+      [85] ldc #44
+        + Class [me/kuehle/carreport/gui/HelpActivity]
+      [87] invokespecial #70
+        + Methodref [android/content/Intent.<init> (Landroid/content/Context;Ljava/lang/Class;)V]
+      [90] astore_1 v1
+      [91] aload_0 v0
+      [92] aload_1 v1
+      [93] invokevirtual #124
+        + Methodref [me/kuehle/carreport/gui/MainActivity.startActivity (Landroid/content/Intent;)V]
+      [96] iconst_1
+      [97] ireturn
+      [98] aload_1 v1
+      [99] invokeinterface #138
+        + InterfaceMethodref [android/view/MenuItem.getIntent ()Landroid/content/Intent;]
+      [104] ifnull +16 (target=120)
+      [107] aload_0 v0
+      [108] aload_1 v1
+      [109] invokeinterface #138
+        + InterfaceMethodref [android/view/MenuItem.getIntent ()Landroid/content/Intent;]
+      [114] iconst_1
+      [115] invokevirtual #125
         + Methodref [me/kuehle/carreport/gui/MainActivity.startActivityForResult (Landroid/content/Intent;I)V]
       [118] iconst_1
       [119] ireturn
-      [120] new #21
-        + Class [android/content/Intent]
-      [123] dup
-      [124] aload_0 v0
-      [125] ldc #46
-        + Class [me/kuehle/carreport/gui/HelpActivity]
-      [127] invokespecial #73
-        + Methodref [android/content/Intent.<init> (Landroid/content/Context;Ljava/lang/Class;)V]
-      [130] astore_1 v1
-      [131] aload_0 v0
-      [132] aload_1 v1
-      [133] invokevirtual #128
-        + Methodref [me/kuehle/carreport/gui/MainActivity.startActivity (Landroid/content/Intent;)V]
-      [136] iconst_1
-      [137] ireturn
-      [138] aload_1 v1
-      [139] invokeinterface #144
-        + InterfaceMethodref [android/view/MenuItem.getIntent ()Landroid/content/Intent;]
-      [144] ifnull +16 (target=160)
-      [147] aload_0 v0
-      [148] aload_1 v1
-      [149] invokeinterface #144
-        + InterfaceMethodref [android/view/MenuItem.getIntent ()Landroid/content/Intent;]
-      [154] iconst_1
-      [155] invokevirtual #129
-        + Methodref [me/kuehle/carreport/gui/MainActivity.startActivityForResult (Landroid/content/Intent;I)V]
-      [158] iconst_1
-      [159] ireturn
-      [160] aload_0 v0
-      [161] aload_1 v1
-      [162] invokespecial #90
+      [120] aload_0 v0
+      [121] aload_1 v1
+      [122] invokespecial #87
         + Methodref [android/support/v4/app/q.onOptionsItemSelected (Landroid/view/MenuItem;)Z]
-      [165] ireturn
+      [125] ireturn
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 1):
-      + Stack map table attribute (count = 7):
+      + Stack map table attribute (count = 6):
         - [13] Var: ..., Stack: (empty)
         - [52] Var: ..., Stack: (empty)
-        - [92] Var: ..., Stack: (empty)
-        - [101] Var: ..., Stack: (empty)
+        - [61] Var: ..., Stack: (empty)
+        - [80] Var: ..., Stack: (empty)
+        - [98] Var: ..., Stack: (empty)
         - [120] Var: ..., Stack: (empty)
-        - [138] Var: ..., Stack: (empty)
-        - [160] Var: ..., Stack: (empty)
   + Method:       onPrepareOptionsMenu(Landroid/view/Menu;)Z
     Access flags: 0x1
       = public boolean onPrepareOptionsMenu(android.view.Menu)
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 281, locals = 10, stack = 5):
-      [0] new #42
+      [0] new #40
         + Class [me/kuehle/carreport/c]
       [3] dup
       [4] aload_0 v0
-      [5] invokespecial #111
+      [5] invokespecial #107
         + Methodref [me/kuehle/carreport/c.<init> (Landroid/content/Context;)V]
       [8] astore_2 v2
-      [9] invokestatic #113
+      [9] invokestatic #109
         + Methodref [me/kuehle/carreport/db/Car.getAll ()Ljava/util/List;]
       [12] dup
       [13] astore_3 v3
-      [14] invokeinterface #159
+      [14] invokeinterface #152
         + InterfaceMethodref [java/util/List.size ()I]
       [19] iconst_1
       [20] isub
@@ -261561,30 +261518,30 @@ Methods (count = 21):
       [23] goto +32 (target=55)
       [26] aload_3 v3
       [27] iload v4
-      [29] invokeinterface #156
+      [29] invokeinterface #149
         + InterfaceMethodref [java/util/List.get (I)Ljava/lang/Object;]
-      [34] checkcast #43
+      [34] checkcast #41
         + Class [me/kuehle/carreport/db/Car]
-      [37] invokevirtual #116
+      [37] invokevirtual #112
         + Methodref [me/kuehle/carreport/db/Car.isSuspended ()Z]
       [40] ifeq +12 (target=52)
       [43] aload_3 v3
       [44] iload v4
-      [46] invokeinterface #158
+      [46] invokeinterface #151
         + InterfaceMethodref [java/util/List.remove (I)Ljava/lang/Object;]
       [51] pop
       [52] iinc v4, -1
       [55] iload v4
       [57] ifge -31 (target=26)
       [60] iconst_2
-      [61] anewarray #33
+      [61] anewarray #32
         + Class [android/view/MenuItem]
       [64] dup
       [65] iconst_0
       [66] aload_1 v1
       [67] ldc #8
         + Integer [2131165275]
-      [69] invokeinterface #143
+      [69] invokeinterface #137
         + InterfaceMethodref [android/view/Menu.findItem (I)Landroid/view/MenuItem;]
       [74] aastore
       [75] dup
@@ -261592,7 +261549,7 @@ Methods (count = 21):
       [77] aload_1 v1
       [78] ldc #9
         + Integer [2131165276]
-      [80] invokeinterface #143
+      [80] invokeinterface #137
         + InterfaceMethodref [android/view/Menu.findItem (I)Landroid/view/MenuItem;]
       [85] aastore
       [86] astore v4
@@ -261613,26 +261570,26 @@ Methods (count = 21):
       [111] aload v4
       [113] iload v6
       [115] aaload
-      [116] invokeinterface #146
+      [116] invokeinterface #140
         + InterfaceMethodref [android/view/MenuItem.getSubMenu ()Landroid/view/SubMenu;]
       [121] dup
       [122] astore v7
-      [124] invokeinterface #153
+      [124] invokeinterface #146
         + InterfaceMethodref [android/view/SubMenu.clear ()V]
       [129] aload_3 v3
-      [130] invokeinterface #159
+      [130] invokeinterface #152
         + InterfaceMethodref [java/util/List.size ()I]
       [135] iconst_1
       [136] ificmpeq +21 (target=157)
       [139] aload_2 v2
       [140] aconst_null
       [141] astore v8
-      [143] getfield #60
+      [143] getfield #57
         + Fieldref [me/kuehle/carreport/c.a Landroid/content/SharedPreferences;]
-      [146] ldc #14
+      [146] ldc #13
         + String [behavior_show_car_menu]
       [148] iconst_1
-      [149] invokeinterface #141
+      [149] invokeinterface #136
         + InterfaceMethodref [android/content/SharedPreferences.getBoolean (Ljava/lang/String;Z)Z]
       [154] ifne +30 (target=184)
       [157] aload v4
@@ -261643,11 +261600,11 @@ Methods (count = 21):
       [165] iload v6
       [167] iaload
       [168] aload_2 v2
-      [169] invokevirtual #112
+      [169] invokevirtual #108
         + Methodref [me/kuehle/carreport/c.a ()J]
-      [172] invokespecial #118
+      [172] invokespecial #114
         + Methodref [me/kuehle/carreport/gui/MainActivity.a (IJ)Landroid/content/Intent;]
-      [175] invokeinterface #150
+      [175] invokeinterface #143
         + InterfaceMethodref [android/view/MenuItem.setIntent (Landroid/content/Intent;)Landroid/view/MenuItem;]
       [180] pop
       [181] goto +83 (target=264)
@@ -261655,42 +261612,42 @@ Methods (count = 21):
       [186] iload v6
       [188] aaload
       [189] aconst_null
-      [190] invokeinterface #150
+      [190] invokeinterface #143
         + InterfaceMethodref [android/view/MenuItem.setIntent (Landroid/content/Intent;)Landroid/view/MenuItem;]
       [195] pop
       [196] aload_3 v3
-      [197] invokeinterface #157
+      [197] invokeinterface #150
         + InterfaceMethodref [java/util/List.iterator ()Ljava/util/Iterator;]
       [202] astore v9
       [204] goto +50 (target=254)
       [207] aload v9
-      [209] invokeinterface #155
+      [209] invokeinterface #148
         + InterfaceMethodref [java/util/Iterator.next ()Ljava/lang/Object;]
-      [214] checkcast #43
+      [214] checkcast #41
         + Class [me/kuehle/carreport/db/Car]
       [217] astore v8
       [219] aload v7
       [221] aload v8
-      [223] getfield #61
+      [223] getfield #58
         + Fieldref [me/kuehle/carreport/db/Car.name Ljava/lang/String;]
-      [226] invokeinterface #152
+      [226] invokeinterface #145
         + InterfaceMethodref [android/view/SubMenu.add (Ljava/lang/CharSequence;)Landroid/view/MenuItem;]
       [231] aload_0 v0
       [232] aload v5
       [234] iload v6
       [236] iaload
       [237] aload v8
-      [239] invokevirtual #115
+      [239] invokevirtual #111
         + Methodref [me/kuehle/carreport/db/Car.getId ()Ljava/lang/Long;]
-      [242] invokevirtual #109
+      [242] invokevirtual #106
         + Methodref [java/lang/Long.longValue ()J]
-      [245] invokespecial #118
+      [245] invokespecial #114
         + Methodref [me/kuehle/carreport/gui/MainActivity.a (IJ)Landroid/content/Intent;]
-      [248] invokeinterface #150
+      [248] invokeinterface #143
         + InterfaceMethodref [android/view/MenuItem.setIntent (Landroid/content/Intent;)Landroid/view/MenuItem;]
       [253] pop
       [254] aload v9
-      [256] invokeinterface #154
+      [256] invokeinterface #147
         + InterfaceMethodref [java/util/Iterator.hasNext ()Z]
       [261] ifne -54 (target=207)
       [264] iinc v6, 1
@@ -261700,7 +261657,7 @@ Methods (count = 21):
       [272] ificmplt -169 (target=103)
       [275] aload_0 v0
       [276] aload_1 v1
-      [277] invokespecial #93
+      [277] invokespecial #90
         + Methodref [android/support/v4/app/q.onPrepareOptionsMenu (Landroid/view/Menu;)Z]
       [280] ireturn
       Code attribute exceptions (count = 0):
@@ -261723,39 +261680,39 @@ Methods (count = 21):
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 56, locals = 2, stack = 3):
       [0] aload_0 v0
-      [1] getfield #69
+      [1] getfield #66
         + Fieldref [me/kuehle/carreport/gui/MainActivity.u Landroid/view/MenuItem;]
       [4] ifnull +14 (target=18)
       [7] aload_0 v0
-      [8] getfield #69
+      [8] getfield #66
         + Fieldref [me/kuehle/carreport/gui/MainActivity.u Landroid/view/MenuItem;]
       [11] aconst_null
-      [12] invokeinterface #149
+      [12] invokeinterface #142
         + InterfaceMethodref [android/view/MenuItem.setActionView (Landroid/view/View;)Landroid/view/MenuItem;]
       [17] pop
       [18] iload_1 v1
       [19] ifeq +26 (target=45)
       [22] aload_0 v0
-      [23] getfield #68
+      [23] getfield #65
         + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
-      [26] instanceof #52
+      [26] instanceof #50
         + Class [me/kuehle/carreport/gui/ar]
       [29] ifeq +26 (target=55)
       [32] aload_0 v0
-      [33] getfield #68
+      [33] getfield #65
         + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
-      [36] checkcast #52
+      [36] checkcast #50
         + Class [me/kuehle/carreport/gui/ar]
-      [39] invokeinterface #161
+      [39] invokeinterface #154
         + InterfaceMethodref [me/kuehle/carreport/gui/ar.D ()V]
       [44] return
       [45] aload_0 v0
       [46] ldc #10
         + Integer [2131230828]
       [48] iconst_0
-      [49] invokestatic #107
+      [49] invokestatic #104
         + Methodref [android/widget/Toast.makeText (Landroid/content/Context;II)Landroid/widget/Toast;]
-      [52] invokevirtual #108
+      [52] invokevirtual #105
         + Methodref [android/widget/Toast.show ()V]
       [55] return
       Code attribute exceptions (count = 0):
@@ -261771,15 +261728,15 @@ Methods (count = 21):
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 20, locals = 1, stack = 2):
       [0] aload_0 v0
-      [1] getfield #69
+      [1] getfield #66
         + Fieldref [me/kuehle/carreport/gui/MainActivity.u Landroid/view/MenuItem;]
       [4] ifnull +15 (target=19)
       [7] aload_0 v0
-      [8] getfield #69
+      [8] getfield #66
         + Fieldref [me/kuehle/carreport/gui/MainActivity.u Landroid/view/MenuItem;]
       [11] ldc #1
         + Integer [2130903040]
-      [13] invokeinterface #148
+      [13] invokeinterface #141
         + InterfaceMethodref [android/view/MenuItem.setActionView (I)Landroid/view/MenuItem;]
       [18] pop
       [19] return
@@ -261794,15 +261751,15 @@ Methods (count = 21):
     + Code attribute instructions (code length = 17, locals = 2, stack = 2):
       [0] aload_0 v0
       [1] aload_1 v1
-      [2] putfield #67
+      [2] putfield #64
         + Fieldref [me/kuehle/carreport/gui/MainActivity.s Ljava/lang/CharSequence;]
       [5] aload_0 v0
-      [6] invokevirtual #121
+      [6] invokevirtual #117
         + Methodref [me/kuehle/carreport/gui/MainActivity.getActionBar ()Landroid/app/ActionBar;]
       [9] aload_0 v0
-      [10] getfield #67
+      [10] getfield #64
         + Fieldref [me/kuehle/carreport/gui/MainActivity.s Ljava/lang/CharSequence;]
-      [13] invokevirtual #72
+      [13] invokevirtual #69
         + Methodref [android/app/ActionBar.setTitle (Ljava/lang/CharSequence;)V]
       [16] return
       Code attribute exceptions (count = 0):
@@ -261812,27 +261769,27 @@ Methods (count = 21):
       = private android.content.Intent a(int,long)
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 32, locals = 5, stack = 4):
-      [0] new #21
+      [0] new #20
         + Class [android/content/Intent]
       [3] dup
       [4] aload_0 v0
-      [5] ldc #44
+      [5] ldc #42
         + Class [me/kuehle/carreport/gui/DataDetailActivity]
-      [7] invokespecial #73
+      [7] invokespecial #70
         + Methodref [android/content/Intent.<init> (Landroid/content/Context;Ljava/lang/Class;)V]
       [10] dup
       [11] astore v4
-      [13] ldc #16
+      [13] ldc #15
         + String [edit]
       [15] iload_1 v1
-      [16] invokevirtual #74
+      [16] invokevirtual #71
         + Methodref [android/content/Intent.putExtra (Ljava/lang/String;I)Landroid/content/Intent;]
       [19] pop
       [20] aload v4
-      [22] ldc #15
+      [22] ldc #14
         + String [car_id]
       [24] lload_2 v2
-      [25] invokevirtual #75
+      [25] invokevirtual #72
         + Methodref [android/content/Intent.putExtra (Ljava/lang/String;J)Landroid/content/Intent;]
       [28] pop
       [29] aload v4
@@ -261847,81 +261804,81 @@ Methods (count = 21):
       [0] iload_1 v1
       [1] ifne +17 (target=18)
       [4] aload_0 v0
-      [5] new #54
+      [5] new #52
         + Class [me/kuehle/carreport/gui/at]
       [8] dup
-      [9] invokespecial #133
+      [9] invokespecial #129
         + Methodref [me/kuehle/carreport/gui/at.<init> ()V]
-      [12] putfield #68
+      [12] putfield #65
         + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
       [15] goto +42 (target=57)
       [18] iload_1 v1
       [19] iconst_1
       [20] ificmpne +17 (target=37)
       [23] aload_0 v0
-      [24] new #49
+      [24] new #47
         + Class [me/kuehle/carreport/gui/ah]
       [27] dup
-      [28] invokespecial #130
+      [28] invokespecial #126
         + Methodref [me/kuehle/carreport/gui/ah.<init> ()V]
-      [31] putfield #68
+      [31] putfield #65
         + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
       [34] goto +23 (target=57)
       [37] iload_1 v1
       [38] iconst_2
       [39] ificmpne +17 (target=56)
       [42] aload_0 v0
-      [43] new #55
+      [43] new #53
         + Class [me/kuehle/carreport/gui/g]
       [46] dup
-      [47] invokespecial #134
+      [47] invokespecial #130
         + Methodref [me/kuehle/carreport/gui/g.<init> ()V]
-      [50] putfield #68
+      [50] putfield #65
         + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
       [53] goto +4 (target=57)
       [56] return
       [57] aload_0 v0
-      [58] getfield #59
+      [58] getfield #56
         + Fieldref [android/support/v4/app/q.b Landroid/support/v4/app/y;]
       [61] dup
       [62] astore_2 v2
-      [63] invokevirtual #97
+      [63] invokevirtual #94
         + Methodref [android/support/v4/app/w.c ()V]
       [66] aload_2 v2
-      [67] invokevirtual #96
+      [67] invokevirtual #93
         + Methodref [android/support/v4/app/w.a ()Landroid/support/v4/app/aj;]
       [70] ldc #5
         + Integer [2131165206]
       [72] aload_0 v0
-      [73] getfield #68
+      [73] getfield #65
         + Fieldref [me/kuehle/carreport/gui/MainActivity.t Landroid/support/v4/app/Fragment;]
-      [76] invokevirtual #83
+      [76] invokevirtual #80
         + Methodref [android/support/v4/app/aj.a (ILandroid/support/v4/app/Fragment;)Landroid/support/v4/app/aj;]
-      [79] invokevirtual #84
+      [79] invokevirtual #81
         + Methodref [android/support/v4/app/aj.b ()I]
       [82] pop
       [83] aload_0 v0
-      [84] getfield #65
+      [84] getfield #62
         + Fieldref [me/kuehle/carreport/gui/MainActivity.q Landroid/widget/ListView;]
       [87] iload_1 v1
       [88] iconst_1
-      [89] invokevirtual #105
+      [89] invokevirtual #102
         + Methodref [android/widget/ListView.setItemChecked (IZ)V]
       [92] aload_0 v0
       [93] aload_0 v0
-      [94] getfield #62
+      [94] getfield #59
         + Fieldref [me/kuehle/carreport/gui/MainActivity.n [Ljava/lang/String;]
       [97] iload_1 v1
       [98] aaload
-      [99] invokevirtual #127
+      [99] invokevirtual #123
         + Methodref [me/kuehle/carreport/gui/MainActivity.setTitle (Ljava/lang/CharSequence;)V]
       [102] aload_0 v0
-      [103] getfield #63
+      [103] getfield #60
         + Fieldref [me/kuehle/carreport/gui/MainActivity.o Landroid/support/v4/widget/DrawerLayout;]
       [106] aload_0 v0
-      [107] getfield #65
+      [107] getfield #62
         + Fieldref [me/kuehle/carreport/gui/MainActivity.q Landroid/widget/ListView;]
-      [110] invokevirtual #100
+      [110] invokevirtual #97
         + Methodref [android/support/v4/widget/DrawerLayout.d (Landroid/view/View;)V]
       [113] return
       Code attribute exceptions (count = 0):
@@ -261937,10 +261894,10 @@ Methods (count = 21):
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 9, locals = 1, stack = 1):
       [0] aload_0 v0
-      [1] invokespecial #91
+      [1] invokespecial #88
         + Methodref [android/support/v4/app/q.onPause ()V]
       [4] aconst_null
-      [5] invokestatic #136
+      [5] invokestatic #132
         + Methodref [me/kuehle/carreport/util/backup/a.a (Lme/kuehle/carreport/util/backup/c;)V]
       [8] return
       Code attribute exceptions (count = 0):
@@ -261952,12 +261909,12 @@ Methods (count = 21):
     + Code attribute instructions (code length = 13, locals = 2, stack = 2):
       [0] aload_0 v0
       [1] aload_1 v1
-      [2] invokespecial #92
+      [2] invokespecial #89
         + Methodref [android/support/v4/app/q.onPostCreate (Landroid/os/Bundle;)V]
       [5] aload_0 v0
-      [6] getfield #64
+      [6] getfield #61
         + Fieldref [me/kuehle/carreport/gui/MainActivity.p Landroid/support/v4/app/a;]
-      [9] invokevirtual #80
+      [9] invokevirtual #77
         + Methodref [android/support/v4/app/a.a ()V]
       [12] return
       Code attribute exceptions (count = 0):
@@ -261968,33 +261925,33 @@ Methods (count = 21):
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 47, locals = 2, stack = 2):
       [0] aload_0 v0
-      [1] invokespecial #94
+      [1] invokespecial #91
         + Methodref [android/support/v4/app/q.onResume ()V]
       [4] aload_0 v0
-      [5] invokestatic #137
+      [5] invokestatic #133
         + Methodref [me/kuehle/carreport/util/backup/a.b (Landroid/content/Context;)Lme/kuehle/carreport/util/backup/a;]
       [8] astore_1 v1
       [9] aload_0 v0
-      [10] getfield #69
+      [10] getfield #66
         + Fieldref [me/kuehle/carreport/gui/MainActivity.u Landroid/view/MenuItem;]
       [13] ifnull +29 (target=42)
       [16] aload_0 v0
-      [17] getfield #69
+      [17] getfield #66
         + Fieldref [me/kuehle/carreport/gui/MainActivity.u Landroid/view/MenuItem;]
       [20] aload_1 v1
       [21] ifnull +14 (target=35)
       [24] aload_1 v1
-      [25] invokevirtual #138
+      [25] invokevirtual #134
         + Methodref [me/kuehle/carreport/util/backup/a.e ()Z]
       [28] ifeq +7 (target=35)
       [31] iconst_1
       [32] goto +4 (target=36)
       [35] iconst_0
-      [36] invokeinterface #151
+      [36] invokeinterface #144
         + InterfaceMethodref [android/view/MenuItem.setVisible (Z)Landroid/view/MenuItem;]
       [41] pop
       [42] aload_0 v0
-      [43] invokestatic #136
+      [43] invokestatic #132
         + Methodref [me/kuehle/carreport/util/backup/a.a (Lme/kuehle/carreport/util/backup/c;)V]
       [46] return
       Code attribute exceptions (count = 0):
@@ -262009,16 +261966,16 @@ Methods (count = 21):
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 16, locals = 2, stack = 3):
       [0] aload_1 v1
-      [1] ldc #17
+      [1] ldc #16
         + String [title]
       [3] aload_0 v0
-      [4] getfield #67
+      [4] getfield #64
         + Fieldref [me/kuehle/carreport/gui/MainActivity.s Ljava/lang/CharSequence;]
-      [7] invokevirtual #78
+      [7] invokevirtual #75
         + Methodref [android/os/Bundle.putCharSequence (Ljava/lang/String;Ljava/lang/CharSequence;)V]
       [10] aload_0 v0
       [11] aload_1 v1
-      [12] invokespecial #95
+      [12] invokespecial #92
         + Methodref [android/support/v4/app/q.onSaveInstanceState (Landroid/os/Bundle;)V]
       [15] return
       Code attribute exceptions (count = 0):
@@ -262030,7 +261987,7 @@ Methods (count = 21):
     + Code attribute instructions (code length = 6, locals = 2, stack = 2):
       [0] aload_0 v0
       [1] iload_1 v1
-      [2] invokespecial #117
+      [2] invokespecial #113
         + Methodref [me/kuehle/carreport/gui/MainActivity.a (I)V]
       [5] return
       Code attribute exceptions (count = 0):
@@ -262041,7 +261998,7 @@ Methods (count = 21):
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 5, locals = 1, stack = 1):
       [0] aload_0 v0
-      [1] getfield #67
+      [1] getfield #64
         + Fieldref [me/kuehle/carreport/gui/MainActivity.s Ljava/lang/CharSequence;]
       [4] areturn
       Code attribute exceptions (count = 0):
@@ -262053,7 +262010,7 @@ Methods (count = 21):
     + Code attribute instructions (code length = 6, locals = 2, stack = 2):
       [0] aload_0 v0
       [1] aload_1 v1
-      [2] putfield #67
+      [2] putfield #64
         + Fieldref [me/kuehle/carreport/gui/MainActivity.s Ljava/lang/CharSequence;]
       [5] return
       Code attribute exceptions (count = 0):
@@ -262064,7 +262021,7 @@ Methods (count = 21):
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 5, locals = 1, stack = 1):
       [0] aload_0 v0
-      [1] getfield #66
+      [1] getfield #63
         + Fieldref [me/kuehle/carreport/gui/MainActivity.r Ljava/lang/CharSequence;]
       [4] areturn
       Code attribute exceptions (count = 0):
@@ -265436,7 +265393,7 @@ Constant Pool (count = 155):
   + Methodref [me/kuehle/carreport/gui/PreferencesCarsFragment$CarAdapter.<init> (Lme/kuehle/carreport/gui/PreferencesCarsFragment;B)V]
   + Methodref [me/kuehle/carreport/gui/PreferencesCarsFragment$CarMultiChoiceModeListener.<init> (Lme/kuehle/carreport/gui/PreferencesCarsFragment;B)V]
   + Methodref [me/kuehle/carreport/gui/PreferencesCarsFragment$CarMultiChoiceModeListener.a ()V]
-  + Methodref [me/kuehle/carreport/gui/PreferencesCarsFragment$CarMultiChoiceModeListener.a (Lme/kuehle/carreport/util/e;)V]
+  + Methodref [me/kuehle/carreport/gui/PreferencesCarsFragment$CarMultiChoiceModeListener.a (Lme/kuehle/carreport/util/d;)V]
   + InterfaceMethodref [android/view/MenuItem.getItemId ()I]
   + NameAndType [<init> ()V]
   + NameAndType [<init> (Landroid/content/Context;Ljava/lang/Class;)V]
@@ -265444,7 +265401,7 @@ Constant Pool (count = 155):
   + NameAndType [<init> (Lme/kuehle/carreport/gui/PreferencesCarsFragment;B)V]
   + NameAndType [a ()V]
   + NameAndType [a (J)V]
-  + NameAndType [a (Lme/kuehle/carreport/util/e;)V]
+  + NameAndType [a (Lme/kuehle/carreport/util/d;)V]
   + NameAndType [a Ljava/util/List;]
   + NameAndType [addFlags (I)Landroid/content/Intent;]
   + NameAndType [b Z]
@@ -265491,7 +265448,7 @@ Constant Pool (count = 155):
   + Utf8 [(Lme/kuehle/carreport/gui/PreferencesCarsFragment;)V]
   + Utf8 [(Lme/kuehle/carreport/gui/PreferencesCarsFragment;B)V]
   + Utf8 [(Lme/kuehle/carreport/gui/PreferencesCarsFragment;J)V]
-  + Utf8 [(Lme/kuehle/carreport/util/e;)V]
+  + Utf8 [(Lme/kuehle/carreport/util/d;)V]
   + Utf8 [(Z)V]
   + Utf8 [<init>]
   + Utf8 [Code]
@@ -265686,7 +265643,7 @@ Methods (count = 14):
       [14] invokespecial #47
         + Methodref [me/kuehle/carreport/gui/PreferencesCarsFragment$2.<init> (Lme/kuehle/carreport/gui/PreferencesCarsFragment;)V]
       [17] invokevirtual #51
-        + Methodref [me/kuehle/carreport/gui/PreferencesCarsFragment$CarMultiChoiceModeListener.a (Lme/kuehle/carreport/util/e;)V]
+        + Methodref [me/kuehle/carreport/gui/PreferencesCarsFragment$CarMultiChoiceModeListener.a (Lme/kuehle/carreport/util/d;)V]
       [20] return
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 1):
@@ -265992,13 +265949,13 @@ _____________________________________________________________________
     = class me.kuehle.carreport.gui.PreferencesCarsFragment$2 extends java.lang.Object
 
 Interfaces (count = 1):
-  + Class [me/kuehle/carreport/util/e]
+  + Class [me/kuehle/carreport/util/d]
 
 Constant Pool (count = 25):
   + Class [java/lang/Object]
   + Class [me/kuehle/carreport/db/Car]
   + Class [me/kuehle/carreport/gui/PreferencesCarsFragment$2]
-  + Class [me/kuehle/carreport/util/e]
+  + Class [me/kuehle/carreport/util/d]
   + Fieldref [me/kuehle/carreport/gui/PreferencesCarsFragment$2.a Lme/kuehle/carreport/gui/PreferencesCarsFragment;]
   + Methodref [java/lang/Object.<init> ()V]
   + Methodref [me/kuehle/carreport/db/Car.delete ()V]
@@ -266010,7 +265967,7 @@ Constant Pool (count = 25):
   + Utf8 [(Lme/kuehle/carreport/gui/PreferencesCarsFragment;)V]
   + Utf8 [<init>]
   + Utf8 [Code]
-  + Utf8 [Ljava/lang/Object;Lme/kuehle/carreport/util/e<Lme/kuehle/carreport/db/Car;>;]
+  + Utf8 [Ljava/lang/Object;Lme/kuehle/carreport/util/d<Lme/kuehle/carreport/db/Car;>;]
   + Utf8 [Lme/kuehle/carreport/gui/PreferencesCarsFragment;]
   + Utf8 [Signature]
   + Utf8 [a]
@@ -266018,7 +265975,7 @@ Constant Pool (count = 25):
   + Utf8 [java/lang/Object]
   + Utf8 [me/kuehle/carreport/db/Car]
   + Utf8 [me/kuehle/carreport/gui/PreferencesCarsFragment$2]
-  + Utf8 [me/kuehle/carreport/util/e]
+  + Utf8 [me/kuehle/carreport/util/d]
 
 Fields (count = 1):
   + Field:        a Lme/kuehle/carreport/gui/PreferencesCarsFragment;
@@ -266057,7 +266014,7 @@ Methods (count = 2):
 
 Class file attributes (count = 1):
   + Signature attribute:
-    + Utf8 [Ljava/lang/Object;Lme/kuehle/carreport/util/e<Lme/kuehle/carreport/db/Car;>;]
+    + Utf8 [Ljava/lang/Object;Lme/kuehle/carreport/util/d<Lme/kuehle/carreport/db/Car;>;]
 
 _____________________________________________________________________
 + Program class: me/kuehle/carreport/gui/PreferencesCarsFragment$CarAdapter
@@ -266516,7 +266473,7 @@ Constant Pool (count = 143):
   + Class [me/kuehle/carreport/gui/PreferencesCarsFragment]
   + Class [me/kuehle/carreport/gui/PreferencesCarsFragment$CarMultiChoiceModeListener]
   + Class [me/kuehle/carreport/gui/a/q]
-  + Class [me/kuehle/carreport/util/e]
+  + Class [me/kuehle/carreport/util/d]
   + Fieldref [me/kuehle/carreport/gui/PreferencesCarsFragment$CarMultiChoiceModeListener.a Lme/kuehle/carreport/gui/PreferencesCarsFragment;]
   + Fieldref [me/kuehle/carreport/gui/PreferencesCarsFragment$CarMultiChoiceModeListener.b Landroid/view/ActionMode;]
   + Methodref [android/util/SparseBooleanArray.get (I)Z]
@@ -266541,7 +266498,7 @@ Constant Pool (count = 143):
   + InterfaceMethodref [android/view/MenuItem.getItemId ()I]
   + InterfaceMethodref [java/util/List.get (I)Ljava/lang/Object;]
   + InterfaceMethodref [java/util/List.size ()I]
-  + InterfaceMethodref [me/kuehle/carreport/util/e.a (Ljava/lang/Object;)V]
+  + InterfaceMethodref [me/kuehle/carreport/util/d.a (Ljava/lang/Object;)V]
   + NameAndType [<init> ()V]
   + NameAndType [<init> (Lme/kuehle/carreport/gui/PreferencesCarsFragment;)V]
   + NameAndType [a (Landroid/app/Fragment;ILjava/lang/Integer;Ljava/lang/String;ILjava/lang/Integer;)Lme/kuehle/carreport/gui/a/q;]
@@ -266591,8 +266548,8 @@ Constant Pool (count = 143):
   + Utf8 [(Lme/kuehle/carreport/gui/PreferencesCarsFragment;)Ljava/util/List;]
   + Utf8 [(Lme/kuehle/carreport/gui/PreferencesCarsFragment;)V]
   + Utf8 [(Lme/kuehle/carreport/gui/PreferencesCarsFragment;B)V]
-  + Utf8 [(Lme/kuehle/carreport/util/e;)V]
-  + Utf8 [(Lme/kuehle/carreport/util/e<Lme/kuehle/carreport/db/Car;>;)V]
+  + Utf8 [(Lme/kuehle/carreport/util/d;)V]
+  + Utf8 [(Lme/kuehle/carreport/util/d<Lme/kuehle/carreport/db/Car;>;)V]
   + Utf8 [<init>]
   + Utf8 [Code]
   + Utf8 [Landroid/view/ActionMode;]
@@ -266626,7 +266583,7 @@ Constant Pool (count = 143):
   + Utf8 [me/kuehle/carreport/gui/PreferencesCarsFragment]
   + Utf8 [me/kuehle/carreport/gui/PreferencesCarsFragment$CarMultiChoiceModeListener]
   + Utf8 [me/kuehle/carreport/gui/a/q]
-  + Utf8 [me/kuehle/carreport/util/e]
+  + Utf8 [me/kuehle/carreport/util/d]
   + Utf8 [onActionItemClicked]
   + Utf8 [onCreateActionMode]
   + Utf8 [onDestroyActionMode]
@@ -266661,9 +266618,9 @@ Methods (count = 9):
       [9] return
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
-  + Method:       a(Lme/kuehle/carreport/util/e;)V
+  + Method:       a(Lme/kuehle/carreport/util/d;)V
     Access flags: 0x11
-      = public final void a(me.kuehle.carreport.util.e)
+      = public final void a(me.kuehle.carreport.util.d)
     Class member attributes (count = 2):
     + Code attribute instructions (code length = 80, locals = 4, stack = 3):
       [0] aload_0 v0
@@ -266694,7 +266651,7 @@ Methods (count = 9):
       [38] checkcast #19
         + Class [me/kuehle/carreport/db/Car]
       [41] invokeinterface #48
-        + InterfaceMethodref [me/kuehle/carreport/util/e.a (Ljava/lang/Object;)V]
+        + InterfaceMethodref [me/kuehle/carreport/util/d.a (Ljava/lang/Object;)V]
       [46] iinc v3, 1
       [49] iload_3 v3
       [50] aload_0 v0
@@ -266723,7 +266680,7 @@ Methods (count = 9):
         - [46] Var: ..., Stack: (empty)
         - [49] Var: ..., Stack: (empty)
     + Signature attribute:
-      + Utf8 [(Lme/kuehle/carreport/util/e<Lme/kuehle/carreport/db/Car;>;)V]
+      + Utf8 [(Lme/kuehle/carreport/util/d<Lme/kuehle/carreport/db/Car;>;)V]
   + Method:       a()V
     Access flags: 0x11
       = public final void a()
@@ -268417,7 +268374,7 @@ Constant Pool (count = 195):
   + Class [me/kuehle/carreport/db/Car]
   + Class [me/kuehle/carreport/gui/PreferencesGeneralFragment]
   + Class [me/kuehle/carreport/gui/PreferencesGeneralFragment$PreferenceChangeListener]
-  + Class [me/kuehle/carreport/util/h]
+  + Class [me/kuehle/carreport/util/g]
   + Fieldref [me/kuehle/carreport/db/Car.name Ljava/lang/String;]
   + Fieldref [me/kuehle/carreport/gui/PreferencesGeneralFragment.a Lme/kuehle/carreport/gui/PreferencesGeneralFragment$PreferenceChangeListener;]
   + Methodref [android/preference/CheckBoxPreference.setOnPreferenceChangeListener (Landroid/preference/Preference$OnPreferenceChangeListener;)V]
@@ -268452,7 +268409,7 @@ Constant Pool (count = 195):
   + Methodref [me/kuehle/carreport/gui/PreferencesGeneralFragment.getActivity ()Landroid/app/Activity;]
   + Methodref [me/kuehle/carreport/gui/PreferencesGeneralFragment$PreferenceChangeListener.<init> (Lme/kuehle/carreport/gui/PreferencesGeneralFragment;B)V]
   + Methodref [me/kuehle/carreport/gui/PreferencesGeneralFragment$PreferenceChangeListener.a (Lme/kuehle/carreport/a;)Landroid/preference/ListPreference;]
-  + Methodref [me/kuehle/carreport/util/h.a (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;]
+  + Methodref [me/kuehle/carreport/util/g.a (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;]
   + InterfaceMethodref [java/util/Iterator.hasNext ()Z]
   + InterfaceMethodref [java/util/Iterator.next ()Ljava/lang/Object;]
   + InterfaceMethodref [java/util/List.add (Ljava/lang/Object;)Z]
@@ -268566,7 +268523,7 @@ Constant Pool (count = 195):
   + Utf8 [me/kuehle/carreport/db/Car]
   + Utf8 [me/kuehle/carreport/gui/PreferencesGeneralFragment]
   + Utf8 [me/kuehle/carreport/gui/PreferencesGeneralFragment$PreferenceChangeListener]
-  + Utf8 [me/kuehle/carreport/util/h]
+  + Utf8 [me/kuehle/carreport/util/g]
   + Utf8 [name]
   + Utf8 [newInstance]
   + Utf8 [next]
@@ -268926,7 +268883,7 @@ Methods (count = 4):
         + String [, ]
       [81] aload_2 v2
       [82] invokestatic #65
-        + Methodref [me/kuehle/carreport/util/h.a (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;]
+        + Methodref [me/kuehle/carreport/util/g.a (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;]
       [85] invokevirtual #44
         + Methodref [android/preference/PreferenceScreen.setSummary (Ljava/lang/CharSequence;)V]
       [88] return
@@ -269639,7 +269596,7 @@ Constant Pool (count = 119):
   + Class [me/kuehle/carreport/c]
   + Class [me/kuehle/carreport/gui/PreferencesReportOrderFragment]
   + Class [me/kuehle/carreport/gui/PreferencesReportOrderFragment$ReportDropListener]
-  + Class [me/kuehle/carreport/util/h]
+  + Class [me/kuehle/carreport/util/g]
   + Fieldref [me/kuehle/carreport/c.a Landroid/content/SharedPreferences;]
   + Fieldref [me/kuehle/carreport/gui/PreferencesReportOrderFragment$ReportDropListener.a Lme/kuehle/carreport/gui/PreferencesReportOrderFragment;]
   + Methodref [android/widget/ArrayAdapter.getItem (I)Ljava/lang/Object;]
@@ -269654,7 +269611,7 @@ Constant Pool (count = 119):
   + Methodref [me/kuehle/carreport/gui/PreferencesReportOrderFragment.b (Lme/kuehle/carreport/gui/PreferencesReportOrderFragment;)Ljava/util/List;]
   + Methodref [me/kuehle/carreport/gui/PreferencesReportOrderFragment.getActivity ()Landroid/app/Activity;]
   + Methodref [me/kuehle/carreport/gui/PreferencesReportOrderFragment$ReportDropListener.<init> (Lme/kuehle/carreport/gui/PreferencesReportOrderFragment;)V]
-  + Methodref [me/kuehle/carreport/util/h.a (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;]
+  + Methodref [me/kuehle/carreport/util/g.a (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;]
   + InterfaceMethodref [android/content/SharedPreferences.edit ()Landroid/content/SharedPreferences$Editor;]
   + InterfaceMethodref [android/content/SharedPreferences$Editor.apply ()V]
   + InterfaceMethodref [android/content/SharedPreferences$Editor.putString (Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;]
@@ -269737,7 +269694,7 @@ Constant Pool (count = 119):
   + Utf8 [me/kuehle/carreport/c]
   + Utf8 [me/kuehle/carreport/gui/PreferencesReportOrderFragment]
   + Utf8 [me/kuehle/carreport/gui/PreferencesReportOrderFragment$ReportDropListener]
-  + Utf8 [me/kuehle/carreport/util/h]
+  + Utf8 [me/kuehle/carreport/util/g]
   + Utf8 [next]
   + Utf8 [notifyDataSetChanged]
   + Utf8 [putString]
@@ -269882,7 +269839,7 @@ Methods (count = 3):
         + String [,]
       [168] aload_3 v3
       [169] invokestatic #31
-        + Methodref [me/kuehle/carreport/util/h.a (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;]
+        + Methodref [me/kuehle/carreport/util/g.a (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;]
       [172] invokeinterface #34
         + InterfaceMethodref [android/content/SharedPreferences$Editor.putString (Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;]
       [177] pop
@@ -279716,7 +279673,7 @@ Constant Pool (count = 265):
   + Methodref [java/util/Locale.getDefault ()Ljava/util/Locale;]
   + Methodref [java/util/Locale.getLanguage ()Ljava/lang/String;]
   + Methodref [me/kuehle/carreport/db/serializer/RecurrenceSerializer.<init> ()V]
-  + Methodref [me/kuehle/carreport/db/serializer/RecurrenceSerializer.deserialize (Ljava/lang/Object;)Lme/kuehle/carreport/util/f;]
+  + Methodref [me/kuehle/carreport/db/serializer/RecurrenceSerializer.deserialize (Ljava/lang/Object;)Lme/kuehle/carreport/util/e;]
   + Methodref [me/kuehle/carreport/util/a.<init> (Ljava/lang/String;)V]
   + Methodref [me/kuehle/carreport/util/a.a (ILjava/lang/String;)Ljava/lang/String;]
   + Methodref [me/kuehle/carreport/util/a.a (Ljava/lang/String;)Ljava/util/Date;]
@@ -279742,7 +279699,7 @@ Constant Pool (count = 265):
   + NameAndType [close ()V]
   + NameAndType [d (Ljava/lang/String;)Ljava/lang/Long;]
   + NameAndType [d Lme/kuehle/carreport/db/serializer/RecurrenceSerializer;]
-  + NameAndType [deserialize (Ljava/lang/Object;)Lme/kuehle/carreport/util/f;]
+  + NameAndType [deserialize (Ljava/lang/Object;)Lme/kuehle/carreport/util/e;]
   + NameAndType [e Ljava/text/DateFormat;]
   + NameAndType [equals (Ljava/lang/Object;)Z]
   + NameAndType [f Ljava/text/NumberFormat;]
@@ -279801,13 +279758,13 @@ Constant Pool (count = 265):
   + Utf8 [(ILjava/lang/String;)Ljava/lang/Long;]
   + Utf8 [(ILjava/lang/String;)Ljava/lang/String;]
   + Utf8 [(ILjava/lang/String;)Ljava/util/Date;]
-  + Utf8 [(ILjava/lang/String;)Lme/kuehle/carreport/util/f;]
+  + Utf8 [(ILjava/lang/String;)Lme/kuehle/carreport/util/e;]
   + Utf8 [(J)Ljava/lang/Long;]
   + Utf8 [(Ljava/io/File;)Lme/kuehle/carreport/util/a;]
   + Utf8 [(Ljava/io/File;)V]
   + Utf8 [(Ljava/io/Reader;)V]
   + Utf8 [(Ljava/lang/Object;)Ljava/lang/String;]
-  + Utf8 [(Ljava/lang/Object;)Lme/kuehle/carreport/util/f;]
+  + Utf8 [(Ljava/lang/Object;)Lme/kuehle/carreport/util/e;]
   + Utf8 [(Ljava/lang/Object;)Z]
   + Utf8 [(Ljava/lang/Object;ILjava/lang/Object;II)V]
   + Utf8 [(Ljava/lang/String;)I]
@@ -280350,9 +280307,9 @@ Methods (count = 15):
         - [5] Var: ...[i], Stack: (empty)
         - [27] Var: ..., Stack: (empty)
         - [30] Var: ..., Stack: (empty)
-  + Method:       b(ILjava/lang/String;)Lme/kuehle/carreport/util/f;
+  + Method:       b(ILjava/lang/String;)Lme/kuehle/carreport/util/e;
     Access flags: 0x11
-      = public final me.kuehle.carreport.util.f b(int,java.lang.String)
+      = public final me.kuehle.carreport.util.e b(int,java.lang.String)
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 16, locals = 3, stack = 4):
       [0] aload_0 v0
@@ -280366,7 +280323,7 @@ Methods (count = 15):
         + Fieldref [me/kuehle/carreport/util/a.d Lme/kuehle/carreport/db/serializer/RecurrenceSerializer;]
       [11] aload_2 v2
       [12] invokevirtual #80
-        + Methodref [me/kuehle/carreport/db/serializer/RecurrenceSerializer.deserialize (Ljava/lang/Object;)Lme/kuehle/carreport/util/f;]
+        + Methodref [me/kuehle/carreport/db/serializer/RecurrenceSerializer.deserialize (Ljava/lang/Object;)Lme/kuehle/carreport/util/e;]
       [15] areturn
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
@@ -280572,7 +280529,7 @@ Constant Pool (count = 137):
   + Class [java/util/Locale]
   + Class [me/kuehle/carreport/db/serializer/RecurrenceSerializer]
   + Class [me/kuehle/carreport/util/b]
-  + Class [me/kuehle/carreport/util/f]
+  + Class [me/kuehle/carreport/util/e]
   + Fieldref [java/util/Locale.US Ljava/util/Locale;]
   + Fieldref [me/kuehle/carreport/util/b.a C]
   + Fieldref [me/kuehle/carreport/util/b.b Ljava/lang/StringBuilder;]
@@ -280687,7 +280644,7 @@ Constant Pool (count = 137):
   + Utf8 [length]
   + Utf8 [me/kuehle/carreport/db/serializer/RecurrenceSerializer]
   + Utf8 [me/kuehle/carreport/util/b]
-  + Utf8 [me/kuehle/carreport/util/f]
+  + Utf8 [me/kuehle/carreport/util/e]
   + Utf8 [serialize]
   + Utf8 [substring]
   + Utf8 [toLowerCase]
@@ -280819,12 +280776,12 @@ Methods (count = 7):
       [39] ifnull +159 (target=198)
       [42] aload v4
       [44] instanceof #16
-        + Class [me/kuehle/carreport/util/f]
+        + Class [me/kuehle/carreport/util/e]
       [47] ifeq +24 (target=71)
       [50] aload_3 v3
       [51] aload v4
       [53] checkcast #16
-        + Class [me/kuehle/carreport/util/f]
+        + Class [me/kuehle/carreport/util/e]
       [56] astore v5
       [58] getfield #20
         + Fieldref [me/kuehle/carreport/util/b.c Lme/kuehle/carreport/db/serializer/RecurrenceSerializer;]
@@ -281781,843 +281738,21 @@ _____________________________________________________________________
   Superclass:    java/lang/Object
   Major version: 0x32
   Minor version: 0x0
-  Access flags:  0x31
-    = public final class me.kuehle.carreport.util.d extends java.lang.Object
-
-Interfaces (count = 0):
-
-Constant Pool (count = 218):
-  + Integer [-16776961]
-  + Integer [-65536]
-  + Integer [43000]
-  + Integer [43640]
-  + Integer [44300]
-  + Integer [44701]
-  + Integer [45316]
-  + Integer [45401]
-  + Integer [46082]
-  + Integer [46560]
-  + Integer [120300]
-  + Integer [120930]
-  + Integer [121009]
-  + Integer [121470]
-  + Integer [122030]
-  + Integer [122645]
-  + Integer [123205]
-  + Integer [123775]
-  + Integer [124312]
-  + Float [7.0]
-  + Float [10.0]
-  + Float [11.26]
-  + Float [34.0]
-  + Float [37.0]
-  + Float [39.0]
-  + Float [40.0]
-  + Float [41.0]
-  + Float [42.0]
-  + Float [44.0]
-  + Float [45.0]
-  + Float [49.0]
-  + Float [49.95]
-  + Float [51.0]
-  + Float [52.0]
-  + Float [53.0]
-  + Float [56.2]
-  + Float [58.46]
-  + Float [59.56]
-  + Float [60.64]
-  + Float [62.28]
-  + Float [65.63]
-  + Float [65.9]
-  + Float [65.97]
-  + Float [67.01]
-  + Float [67.22]
-  + Float [74.92]
-  + Float [76.45]
-  + Float [78.92]
-  + Float [79.51]
-  + Float [210.0]
-  + Float [250.0]
-  + String []
-  + String [01.06.2012 00:00]
-  + String [01.06.2012 08:04]
-  + String [02.09.2012 07:30]
-  + String [03.07.2012 08:03]
-  + String [03.08.2012 08:11]
-  + String [05.09.2012 08:01]
-  + String [08.08.2012 17:14]
-  + String [10.07.2012 18:02]
-  + String [13.06.2012 08:10]
-  + String [14.07.2012 18:15]
-  + String [15.06.2012 00:00]
-  + String [15.06.2012 07:25]
-  + String [17.08.2012 17:16]
-  + String [24.07.2012 19:04]
-  + String [24.08.2012 07:50]
-  + String [25.07.2012 08:03]
-  + String [25.08.2012 07:54]
-  + String [27.08.2012 08:21]
-  + String [28.06.2012 07:43]
-  + String [Fiat Punto]
-  + String [Fuel]
-  + String [Gas]
-  + String [LPG]
-  + String [Opel Astra]
-  + String [Rechtes Abblendlicht]
-  + String [Steuern]
-  + String [Super 95]
-  + String [Super E10]
-  + String [Versicherung]
-  + String [dd.MM.yyyy kk:mm]
-  + Class [java/lang/Object]
-  + Class [java/lang/String]
-  + Class [java/text/DateFormat]
-  + Class [java/text/ParseException]
-  + Class [java/text/SimpleDateFormat]
-  + Class [java/util/Date]
-  + Class [me/kuehle/carreport/db/Car]
-  + Class [me/kuehle/carreport/db/FuelTank]
-  + Class [me/kuehle/carreport/db/FuelType]
-  + Class [me/kuehle/carreport/db/OtherCost]
-  + Class [me/kuehle/carreport/db/PossibleFuelTypeForFuelTank]
-  + Class [me/kuehle/carreport/db/Refueling]
-  + Class [me/kuehle/carreport/util/d]
-  + Class [me/kuehle/carreport/util/f]
-  + Class [me/kuehle/carreport/util/g]
-  + Fieldref [me/kuehle/carreport/util/d.a Ljava/text/DateFormat;]
-  + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.c Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.e Lme/kuehle/carreport/util/g;]
-  + Methodref [java/text/DateFormat.parse (Ljava/lang/String;)Ljava/util/Date;]
-  + Methodref [java/text/SimpleDateFormat.<init> (Ljava/lang/String;)V]
-  + Methodref [me/kuehle/carreport/db/Car.<init> (Ljava/lang/String;ILjava/util/Date;)V]
-  + Methodref [me/kuehle/carreport/db/Car.save ()V]
-  + Methodref [me/kuehle/carreport/db/FuelTank.<init> (Lme/kuehle/carreport/db/Car;Ljava/lang/String;)V]
-  + Methodref [me/kuehle/carreport/db/FuelTank.save ()V]
-  + Methodref [me/kuehle/carreport/db/FuelType.<init> (Ljava/lang/String;)V]
-  + Methodref [me/kuehle/carreport/db/FuelType.save ()V]
-  + Methodref [me/kuehle/carreport/db/OtherCost.<init> (Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V]
-  + Methodref [me/kuehle/carreport/db/OtherCost.save ()V]
-  + Methodref [me/kuehle/carreport/db/PossibleFuelTypeForFuelTank.<init> (Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)V]
-  + Methodref [me/kuehle/carreport/db/PossibleFuelTypeForFuelTank.save ()V]
-  + Methodref [me/kuehle/carreport/db/Refueling.<init> (Ljava/util/Date;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)V]
-  + Methodref [me/kuehle/carreport/db/Refueling.save ()V]
-  + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;)Lme/kuehle/carreport/db/FuelType;]
-  + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;I)Lme/kuehle/carreport/db/Car;]
-  + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-  + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;Ljava/lang/String;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)Lme/kuehle/carreport/db/OtherCost;]
-  + Methodref [me/kuehle/carreport/util/d.a (Lme/kuehle/carreport/db/Car;Ljava/lang/String;)Lme/kuehle/carreport/db/FuelTank;]
-  + Methodref [me/kuehle/carreport/util/d.a (Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/PossibleFuelTypeForFuelTank;]
-  + Methodref [me/kuehle/carreport/util/f.<init> (Lme/kuehle/carreport/util/g;)V]
-  + NameAndType [<init> (Ljava/lang/String;)V]
-  + NameAndType [<init> (Ljava/lang/String;ILjava/util/Date;)V]
-  + NameAndType [<init> (Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V]
-  + NameAndType [<init> (Ljava/util/Date;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)V]
-  + NameAndType [<init> (Lme/kuehle/carreport/db/Car;Ljava/lang/String;)V]
-  + NameAndType [<init> (Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)V]
-  + NameAndType [<init> (Lme/kuehle/carreport/util/g;)V]
-  + NameAndType [a (Ljava/lang/String;)Lme/kuehle/carreport/db/FuelType;]
-  + NameAndType [a (Ljava/lang/String;I)Lme/kuehle/carreport/db/Car;]
-  + NameAndType [a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-  + NameAndType [a (Ljava/lang/String;Ljava/lang/String;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)Lme/kuehle/carreport/db/OtherCost;]
-  + NameAndType [a (Lme/kuehle/carreport/db/Car;Ljava/lang/String;)Lme/kuehle/carreport/db/FuelTank;]
-  + NameAndType [a (Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/PossibleFuelTypeForFuelTank;]
-  + NameAndType [a Ljava/text/DateFormat;]
-  + NameAndType [a Lme/kuehle/carreport/util/g;]
-  + NameAndType [c Lme/kuehle/carreport/util/g;]
-  + NameAndType [e Lme/kuehle/carreport/util/g;]
-  + NameAndType [parse (Ljava/lang/String;)Ljava/util/Date;]
-  + NameAndType [save ()V]
-  + Utf8 []
-  + Utf8 [()V]
-  + Utf8 [(Ljava/lang/String;)Ljava/util/Date;]
-  + Utf8 [(Ljava/lang/String;)Lme/kuehle/carreport/db/FuelType;]
-  + Utf8 [(Ljava/lang/String;)V]
-  + Utf8 [(Ljava/lang/String;I)Lme/kuehle/carreport/db/Car;]
-  + Utf8 [(Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-  + Utf8 [(Ljava/lang/String;ILjava/util/Date;)V]
-  + Utf8 [(Ljava/lang/String;Ljava/lang/String;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)Lme/kuehle/carreport/db/OtherCost;]
-  + Utf8 [(Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V]
-  + Utf8 [(Ljava/util/Date;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)V]
-  + Utf8 [(Lme/kuehle/carreport/db/Car;Ljava/lang/String;)Lme/kuehle/carreport/db/FuelTank;]
-  + Utf8 [(Lme/kuehle/carreport/db/Car;Ljava/lang/String;)V]
-  + Utf8 [(Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/PossibleFuelTypeForFuelTank;]
-  + Utf8 [(Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)V]
-  + Utf8 [(Lme/kuehle/carreport/util/g;)V]
-  + Utf8 [01.06.2012 00:00]
-  + Utf8 [01.06.2012 08:04]
-  + Utf8 [02.09.2012 07:30]
-  + Utf8 [03.07.2012 08:03]
-  + Utf8 [03.08.2012 08:11]
-  + Utf8 [05.09.2012 08:01]
-  + Utf8 [08.08.2012 17:14]
-  + Utf8 [10.07.2012 18:02]
-  + Utf8 [13.06.2012 08:10]
-  + Utf8 [14.07.2012 18:15]
-  + Utf8 [15.06.2012 00:00]
-  + Utf8 [15.06.2012 07:25]
-  + Utf8 [17.08.2012 17:16]
-  + Utf8 [24.07.2012 19:04]
-  + Utf8 [24.08.2012 07:50]
-  + Utf8 [25.07.2012 08:03]
-  + Utf8 [25.08.2012 07:54]
-  + Utf8 [27.08.2012 08:21]
-  + Utf8 [28.06.2012 07:43]
-  + Utf8 [<clinit>]
-  + Utf8 [<init>]
-  + Utf8 [Code]
-  + Utf8 [Fiat Punto]
-  + Utf8 [Fuel]
-  + Utf8 [Gas]
-  + Utf8 [LPG]
-  + Utf8 [Landroid/annotation/SuppressLint;]
-  + Utf8 [Ljava/text/DateFormat;]
-  + Utf8 [Lme/kuehle/carreport/util/g;]
-  + Utf8 [Opel Astra]
-  + Utf8 [Rechtes Abblendlicht]
-  + Utf8 [RuntimeInvisibleAnnotations]
-  + Utf8 [SimpleDateFormat]
-  + Utf8 [StackMapTable]
-  + Utf8 [Steuern]
-  + Utf8 [Super 95]
-  + Utf8 [Super E10]
-  + Utf8 [Versicherung]
-  + Utf8 [a]
-  + Utf8 [c]
-  + Utf8 [dd.MM.yyyy kk:mm]
-  + Utf8 [e]
-  + Utf8 [java/lang/Object]
-  + Utf8 [java/lang/String]
-  + Utf8 [java/text/DateFormat]
-  + Utf8 [java/text/ParseException]
-  + Utf8 [java/text/SimpleDateFormat]
-  + Utf8 [java/util/Date]
-  + Utf8 [me/kuehle/carreport/db/Car]
-  + Utf8 [me/kuehle/carreport/db/FuelTank]
-  + Utf8 [me/kuehle/carreport/db/FuelType]
-  + Utf8 [me/kuehle/carreport/db/OtherCost]
-  + Utf8 [me/kuehle/carreport/db/PossibleFuelTypeForFuelTank]
-  + Utf8 [me/kuehle/carreport/db/Refueling]
-  + Utf8 [me/kuehle/carreport/util/d]
-  + Utf8 [me/kuehle/carreport/util/f]
-  + Utf8 [me/kuehle/carreport/util/g]
-  + Utf8 [parse]
-  + Utf8 [save]
-  + Utf8 [value]
-
-Fields (count = 1):
-  + Field:        a Ljava/text/DateFormat;
-    Access flags: 0xa
-      = private static java.text.DateFormat a
-
-Methods (count = 8):
-  - Method:       <clinit>()V
-    Access flags: 0x8
-      = static void <clinit>()
-    Class member attributes (count = 1):
-    + Code attribute instructions (code length = 13, locals = 0, stack = 3):
-      [0] new #87
-        + Class [java/text/SimpleDateFormat]
-      [3] dup
-      [4] ldc #82
-        + String [dd.MM.yyyy kk:mm]
-      [6] invokespecial #103
-        + Methodref [java/text/SimpleDateFormat.<init> (Ljava/lang/String;)V]
-      [9] putstatic #98
-        + Fieldref [me/kuehle/carreport/util/d.a Ljava/text/DateFormat;]
-      [12] return
-      Code attribute exceptions (count = 0):
-      Code attribute attributes (attribute count = 0):
-  + Method:       a()V
-    Access flags: 0x9
-      = public static void a()
-    Class member attributes (count = 1):
-    + Code attribute instructions (code length = 467, locals = 5, stack = 8):
-      [0] ldc #79
-        + String [Super 95]
-      [2] invokestatic #116
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;)Lme/kuehle/carreport/db/FuelType;]
-      [5] astore_0 v0
-      [6] ldc #80
-        + String [Super E10]
-      [8] invokestatic #116
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;)Lme/kuehle/carreport/db/FuelType;]
-      [11] astore_1 v1
-      [12] ldc #75
-        + String [LPG]
-      [14] invokestatic #116
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;)Lme/kuehle/carreport/db/FuelType;]
-      [17] astore_2 v2
-      [18] ldc #72
-        + String [Fiat Punto]
-      [20] ldc #1
-        + Integer [-16776961]
-      [22] invokestatic #117
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;I)Lme/kuehle/carreport/db/Car;]
-      [25] dup
-      [26] astore_3 v3
-      [27] ldc #73
-        + String [Fuel]
-      [29] invokestatic #120
-        + Methodref [me/kuehle/carreport/util/d.a (Lme/kuehle/carreport/db/Car;Ljava/lang/String;)Lme/kuehle/carreport/db/FuelTank;]
-      [32] astore v4
-      [34] aload_0 v0
-      [35] aload v4
-      [37] invokestatic #121
-        + Methodref [me/kuehle/carreport/util/d.a (Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/PossibleFuelTypeForFuelTank;]
-      [40] pop
-      [41] aload_1 v1
-      [42] aload v4
-      [44] invokestatic #121
-        + Methodref [me/kuehle/carreport/util/d.a (Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/PossibleFuelTypeForFuelTank;]
-      [47] pop
-      [48] ldc #54
-        + String [01.06.2012 08:04]
-      [50] ldc #11
-        + Integer [120300]
-      [52] ldc #27
-        + Float [41.0]
-      [54] ldc #39
-        + Float [60.64]
-      [56] iconst_0
-      [57] ldc #52
-        + String []
-      [59] aload_0 v0
-      [60] aload v4
-      [62] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [65] pop
-      [66] ldc #61
-        + String [13.06.2012 08:10]
-      [68] ldc #12
-        + Integer [120930]
-      [70] ldc #29
-        + Float [44.0]
-      [72] ldc #43
-        + Float [65.97]
-      [74] iconst_0
-      [75] ldc #52
-        + String []
-      [77] aload_0 v0
-      [78] aload v4
-      [80] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [83] pop
-      [84] ldc #71
-        + String [28.06.2012 07:43]
-      [86] ldc #14
-        + Integer [121470]
-      [88] ldc #24
-        + Float [37.0]
-      [90] ldc #36
-        + Float [56.2]
-      [92] iconst_1
-      [93] ldc #52
-        + String []
-      [95] aload_0 v0
-      [96] aload v4
-      [98] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [101] pop
-      [102] ldc #60
-        + String [10.07.2012 18:02]
-      [104] ldc #15
-        + Integer [122030]
-      [106] ldc #26
-        + Float [40.0]
-      [108] ldc #38
-        + Float [59.56]
-      [110] iconst_0
-      [111] ldc #52
-        + String []
-      [113] aload_0 v0
-      [114] aload v4
-      [116] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [119] pop
-      [120] ldc #68
-        + String [25.07.2012 08:03]
-      [122] ldc #16
-        + Integer [122645]
-      [124] ldc #28
-        + Float [42.0]
-      [126] ldc #42
-        + Float [65.9]
-      [128] iconst_0
-      [129] ldc #52
-        + String []
-      [131] aload_1 v1
-      [132] aload v4
-      [134] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [137] pop
-      [138] ldc #59
-        + String [08.08.2012 17:14]
-      [140] ldc #17
-        + Integer [123205]
-      [142] ldc #25
-        + Float [39.0]
-      [144] ldc #37
-        + Float [58.46]
-      [146] iconst_0
-      [147] ldc #52
-        + String []
-      [149] aload_1 v1
-      [150] aload v4
-      [152] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [155] pop
-      [156] ldc #70
-        + String [27.08.2012 08:21]
-      [158] ldc #18
-        + Integer [123775]
-      [160] ldc #27
-        + Float [41.0]
-      [162] ldc #40
-        + Float [62.28]
-      [164] iconst_0
-      [165] ldc #52
-        + String []
-      [167] aload_0 v0
-      [168] aload v4
-      [170] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [173] pop
-      [174] ldc #58
-        + String [05.09.2012 08:01]
-      [176] ldc #19
-        + Integer [124312]
-      [178] ldc #30
-        + Float [45.0]
-      [180] ldc #45
-        + Float [67.22]
-      [182] iconst_0
-      [183] ldc #52
-        + String []
-      [185] aload_0 v0
-      [186] aload v4
-      [188] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [191] pop
-      [192] ldc #77
-        + String [Rechtes Abblendlicht]
-      [194] ldc #64
-        + String [15.06.2012 07:25]
-      [196] ldc #13
-        + Integer [121009]
-      [198] ldc #21
-        + Float [10.0]
-      [200] new #96
-        + Class [me/kuehle/carreport/util/f]
-      [203] dup
-      [204] getstatic #99
-        + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
-      [207] invokespecial #122
-        + Methodref [me/kuehle/carreport/util/f.<init> (Lme/kuehle/carreport/util/g;)V]
-      [210] ldc #52
-        + String []
-      [212] aload_3 v3
-      [213] invokestatic #119
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;Ljava/lang/String;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)Lme/kuehle/carreport/db/OtherCost;]
-      [216] pop
-      [217] ldc #78
-        + String [Steuern]
-      [219] ldc #53
-        + String [01.06.2012 00:00]
-      [221] iconst_m1
-      [222] ldc #50
-        + Float [210.0]
-      [224] new #96
-        + Class [me/kuehle/carreport/util/f]
-      [227] dup
-      [228] getstatic #101
-        + Fieldref [me/kuehle/carreport/util/g.e Lme/kuehle/carreport/util/g;]
-      [231] invokespecial #122
-        + Methodref [me/kuehle/carreport/util/f.<init> (Lme/kuehle/carreport/util/g;)V]
-      [234] ldc #52
-        + String []
-      [236] aload_3 v3
-      [237] invokestatic #119
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;Ljava/lang/String;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)Lme/kuehle/carreport/db/OtherCost;]
-      [240] pop
-      [241] ldc #76
-        + String [Opel Astra]
-      [243] ldc #2
-        + Integer [-65536]
-      [245] invokestatic #117
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;I)Lme/kuehle/carreport/db/Car;]
-      [248] dup
-      [249] astore_1 v1
-      [250] ldc #73
-        + String [Fuel]
-      [252] invokestatic #120
-        + Methodref [me/kuehle/carreport/util/d.a (Lme/kuehle/carreport/db/Car;Ljava/lang/String;)Lme/kuehle/carreport/db/FuelTank;]
-      [255] astore_3 v3
-      [256] aload_1 v1
-      [257] ldc #74
-        + String [Gas]
-      [259] invokestatic #120
-        + Methodref [me/kuehle/carreport/util/d.a (Lme/kuehle/carreport/db/Car;Ljava/lang/String;)Lme/kuehle/carreport/db/FuelTank;]
-      [262] astore v4
-      [264] aload_0 v0
-      [265] aload_3 v3
-      [266] invokestatic #121
-        + Methodref [me/kuehle/carreport/util/d.a (Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/PossibleFuelTypeForFuelTank;]
-      [269] pop
-      [270] aload_2 v2
-      [271] aload v4
-      [273] invokestatic #121
-        + Methodref [me/kuehle/carreport/util/d.a (Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/PossibleFuelTypeForFuelTank;]
-      [276] pop
-      [277] ldc #56
-        + String [03.07.2012 08:03]
-      [279] ldc #3
-        + Integer [43000]
-      [281] ldc #30
-        + Float [45.0]
-      [283] ldc #44
-        + Float [67.01]
-      [285] iconst_0
-      [286] ldc #52
-        + String []
-      [288] aload_0 v0
-      [289] aload_3 v3
-      [290] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [293] pop
-      [294] ldc #62
-        + String [14.07.2012 18:15]
-      [296] ldc #4
-        + Integer [43640]
-      [298] ldc #33
-        + Float [51.0]
-      [300] ldc #47
-        + Float [76.45]
-      [302] iconst_0
-      [303] ldc #52
-        + String []
-      [305] aload_0 v0
-      [306] aload_3 v3
-      [307] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [310] pop
-      [311] ldc #66
-        + String [24.07.2012 19:04]
-      [313] ldc #5
-        + Integer [44300]
-      [315] ldc #34
-        + Float [52.0]
-      [317] ldc #49
-        + Float [79.51]
-      [319] iconst_0
-      [320] ldc #52
-        + String []
-      [322] aload_0 v0
-      [323] aload_3 v3
-      [324] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [327] pop
-      [328] ldc #57
-        + String [03.08.2012 08:11]
-      [330] ldc #6
-        + Integer [44701]
-      [332] ldc #23
-        + Float [34.0]
-      [334] ldc #32
-        + Float [49.95]
-      [336] iconst_1
-      [337] ldc #52
-        + String []
-      [339] aload_2 v2
-      [340] aload v4
-      [342] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [345] pop
-      [346] ldc #65
-        + String [17.08.2012 17:16]
-      [348] ldc #7
-        + Integer [45316]
-      [350] ldc #31
-        + Float [49.0]
-      [352] ldc #46
-        + Float [74.92]
-      [354] iconst_0
-      [355] ldc #52
-        + String []
-      [357] aload_0 v0
-      [358] aload_3 v3
-      [359] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [362] pop
-      [363] ldc #67
-        + String [24.08.2012 07:50]
-      [365] ldc #8
-        + Integer [45401]
-      [367] ldc #20
-        + Float [7.0]
-      [369] ldc #22
-        + Float [11.26]
-      [371] iconst_1
-      [372] ldc #52
-        + String []
-      [374] aload_2 v2
-      [375] aload v4
-      [377] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [380] pop
-      [381] ldc #69
-        + String [25.08.2012 07:54]
-      [383] ldc #9
-        + Integer [46082]
-      [385] ldc #35
-        + Float [53.0]
-      [387] ldc #48
-        + Float [78.92]
-      [389] iconst_0
-      [390] ldc #52
-        + String []
-      [392] aload_0 v0
-      [393] aload_3 v3
-      [394] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [397] pop
-      [398] ldc #55
-        + String [02.09.2012 07:30]
-      [400] ldc #10
-        + Integer [46560]
-      [402] ldc #28
-        + Float [42.0]
-      [404] ldc #41
-        + Float [65.63]
-      [406] iconst_0
-      [407] ldc #52
-        + String []
-      [409] aload_2 v2
-      [410] aload v4
-      [412] invokestatic #118
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;]
-      [415] pop
-      [416] ldc #78
-        + String [Steuern]
-      [418] ldc #53
-        + String [01.06.2012 00:00]
-      [420] iconst_m1
-      [421] ldc #51
-        + Float [250.0]
-      [423] new #96
-        + Class [me/kuehle/carreport/util/f]
-      [426] dup
-      [427] getstatic #101
-        + Fieldref [me/kuehle/carreport/util/g.e Lme/kuehle/carreport/util/g;]
-      [430] invokespecial #122
-        + Methodref [me/kuehle/carreport/util/f.<init> (Lme/kuehle/carreport/util/g;)V]
-      [433] ldc #52
-        + String []
-      [435] aload_1 v1
-      [436] invokestatic #119
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;Ljava/lang/String;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)Lme/kuehle/carreport/db/OtherCost;]
-      [439] pop
-      [440] ldc #81
-        + String [Versicherung]
-      [442] ldc #63
-        + String [15.06.2012 00:00]
-      [444] iconst_m1
-      [445] ldc #26
-        + Float [40.0]
-      [447] new #96
-        + Class [me/kuehle/carreport/util/f]
-      [450] dup
-      [451] getstatic #100
-        + Fieldref [me/kuehle/carreport/util/g.c Lme/kuehle/carreport/util/g;]
-      [454] invokespecial #122
-        + Methodref [me/kuehle/carreport/util/f.<init> (Lme/kuehle/carreport/util/g;)V]
-      [457] ldc #52
-        + String []
-      [459] aload_1 v1
-      [460] invokestatic #119
-        + Methodref [me/kuehle/carreport/util/d.a (Ljava/lang/String;Ljava/lang/String;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)Lme/kuehle/carreport/db/OtherCost;]
-      [463] pop
-      [464] return
-      [465] pop
-      [466] return
-      Code attribute exceptions (count = 1):
-      - ExceptionInfo (18 -> 464: 465):
-      + Class [java/text/ParseException]
-      Code attribute attributes (attribute count = 1):
-      + Stack map table attribute (count = 2):
-        - [465] Var: [a:me/kuehle/carreport/db/FuelType][a:me/kuehle/carreport/db/FuelType][a:me/kuehle/carreport/db/FuelType], Stack: [a:java/text/ParseException]
-        - [466] Var: ..., Stack: (empty)
-  + Method:       a(Ljava/lang/String;I)Lme/kuehle/carreport/db/Car;
-    Access flags: 0xa
-      = private static me.kuehle.carreport.db.Car a(java.lang.String,int)
-    Class member attributes (count = 1):
-    + Code attribute instructions (code length = 17, locals = 2, stack = 5):
-      [0] new #89
-        + Class [me/kuehle/carreport/db/Car]
-      [3] dup
-      [4] aload_0 v0
-      [5] iload_1 v1
-      [6] aconst_null
-      [7] invokespecial #104
-        + Methodref [me/kuehle/carreport/db/Car.<init> (Ljava/lang/String;ILjava/util/Date;)V]
-      [10] dup
-      [11] astore_0 v0
-      [12] invokevirtual #105
-        + Methodref [me/kuehle/carreport/db/Car.save ()V]
-      [15] aload_0 v0
-      [16] areturn
-      Code attribute exceptions (count = 0):
-      Code attribute attributes (attribute count = 0):
-  + Method:       a(Ljava/lang/String;)Lme/kuehle/carreport/db/FuelType;
-    Access flags: 0xa
-      = private static me.kuehle.carreport.db.FuelType a(java.lang.String)
-    Class member attributes (count = 1):
-    + Code attribute instructions (code length = 15, locals = 1, stack = 3):
-      [0] new #91
-        + Class [me/kuehle/carreport/db/FuelType]
-      [3] dup
-      [4] aload_0 v0
-      [5] invokespecial #108
-        + Methodref [me/kuehle/carreport/db/FuelType.<init> (Ljava/lang/String;)V]
-      [8] dup
-      [9] astore_0 v0
-      [10] invokevirtual #109
-        + Methodref [me/kuehle/carreport/db/FuelType.save ()V]
-      [13] aload_0 v0
-      [14] areturn
-      Code attribute exceptions (count = 0):
-      Code attribute attributes (attribute count = 0):
-  + Method:       a(Lme/kuehle/carreport/db/Car;Ljava/lang/String;)Lme/kuehle/carreport/db/FuelTank;
-    Access flags: 0xa
-      = private static me.kuehle.carreport.db.FuelTank a(me.kuehle.carreport.db.Car,java.lang.String)
-    Class member attributes (count = 1):
-    + Code attribute instructions (code length = 16, locals = 2, stack = 4):
-      [0] new #90
-        + Class [me/kuehle/carreport/db/FuelTank]
-      [3] dup
-      [4] aload_0 v0
-      [5] aload_1 v1
-      [6] invokespecial #106
-        + Methodref [me/kuehle/carreport/db/FuelTank.<init> (Lme/kuehle/carreport/db/Car;Ljava/lang/String;)V]
-      [9] dup
-      [10] astore_0 v0
-      [11] invokevirtual #107
-        + Methodref [me/kuehle/carreport/db/FuelTank.save ()V]
-      [14] aload_0 v0
-      [15] areturn
-      Code attribute exceptions (count = 0):
-      Code attribute attributes (attribute count = 0):
-  + Method:       a(Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/PossibleFuelTypeForFuelTank;
-    Access flags: 0xa
-      = private static me.kuehle.carreport.db.PossibleFuelTypeForFuelTank a(me.kuehle.carreport.db.FuelType,me.kuehle.carreport.db.FuelTank)
-    Class member attributes (count = 1):
-    + Code attribute instructions (code length = 16, locals = 2, stack = 4):
-      [0] new #93
-        + Class [me/kuehle/carreport/db/PossibleFuelTypeForFuelTank]
-      [3] dup
-      [4] aload_0 v0
-      [5] aload_1 v1
-      [6] invokespecial #112
-        + Methodref [me/kuehle/carreport/db/PossibleFuelTypeForFuelTank.<init> (Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)V]
-      [9] dup
-      [10] astore_0 v0
-      [11] invokevirtual #113
-        + Methodref [me/kuehle/carreport/db/PossibleFuelTypeForFuelTank.save ()V]
-      [14] aload_0 v0
-      [15] areturn
-      Code attribute exceptions (count = 0):
-      Code attribute attributes (attribute count = 0):
-  + Method:       a(Ljava/lang/String;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)Lme/kuehle/carreport/db/Refueling;
-    Access flags: 0xa
-      = private static me.kuehle.carreport.db.Refueling a(java.lang.String,int,float,float,boolean,java.lang.String,me.kuehle.carreport.db.FuelType,me.kuehle.carreport.db.FuelTank)
-    Class member attributes (count = 1):
-    + Code attribute instructions (code length = 32, locals = 8, stack = 10):
-      [0] new #94
-        + Class [me/kuehle/carreport/db/Refueling]
-      [3] dup
-      [4] getstatic #98
-        + Fieldref [me/kuehle/carreport/util/d.a Ljava/text/DateFormat;]
-      [7] aload_0 v0
-      [8] invokevirtual #102
-        + Methodref [java/text/DateFormat.parse (Ljava/lang/String;)Ljava/util/Date;]
-      [11] iload_1 v1
-      [12] fload_2 v2
-      [13] fload_3 v3
-      [14] iload v4
-      [16] aload v5
-      [18] aload v6
-      [20] aload v7
-      [22] invokespecial #114
-        + Methodref [me/kuehle/carreport/db/Refueling.<init> (Ljava/util/Date;IFFZLjava/lang/String;Lme/kuehle/carreport/db/FuelType;Lme/kuehle/carreport/db/FuelTank;)V]
-      [25] dup
-      [26] astore_0 v0
-      [27] invokevirtual #115
-        + Methodref [me/kuehle/carreport/db/Refueling.save ()V]
-      [30] aload_0 v0
-      [31] areturn
-      Code attribute exceptions (count = 0):
-      Code attribute attributes (attribute count = 0):
-  + Method:       a(Ljava/lang/String;Ljava/lang/String;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)Lme/kuehle/carreport/db/OtherCost;
-    Access flags: 0xa
-      = private static me.kuehle.carreport.db.OtherCost a(java.lang.String,java.lang.String,int,float,me.kuehle.carreport.util.f,java.lang.String,me.kuehle.carreport.db.Car)
-    Class member attributes (count = 1):
-    + Code attribute instructions (code length = 31, locals = 7, stack = 10):
-      [0] new #92
-        + Class [me/kuehle/carreport/db/OtherCost]
-      [3] dup
-      [4] aload_0 v0
-      [5] getstatic #98
-        + Fieldref [me/kuehle/carreport/util/d.a Ljava/text/DateFormat;]
-      [8] aload_1 v1
-      [9] invokevirtual #102
-        + Methodref [java/text/DateFormat.parse (Ljava/lang/String;)Ljava/util/Date;]
-      [12] aconst_null
-      [13] iload_2 v2
-      [14] fload_3 v3
-      [15] aload v4
-      [17] aload v5
-      [19] aload v6
-      [21] invokespecial #110
-        + Methodref [me/kuehle/carreport/db/OtherCost.<init> (Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;IFLme/kuehle/carreport/util/f;Ljava/lang/String;Lme/kuehle/carreport/db/Car;)V]
-      [24] dup
-      [25] astore_0 v0
-      [26] invokevirtual #111
-        + Methodref [me/kuehle/carreport/db/OtherCost.save ()V]
-      [29] aload_0 v0
-      [30] areturn
-      Code attribute exceptions (count = 0):
-      Code attribute attributes (attribute count = 1):
-      + Stack map table attribute (count = 2):
-        - [13] Var: [a:java/lang/String][a:java/lang/String][a:java/lang/String][i][f][a:me/kuehle/carreport/util/f][a:java/lang/String][a:me/kuehle/carreport/db/Car], Stack: [u:0][u:0][a:java/lang/String][a:java/util/Date]
-        - [13] Var: [a:java/lang/String][a:java/lang/String][a:java/lang/String][i][f][a:me/kuehle/carreport/util/f][a:java/lang/String][a:me/kuehle/carreport/db/Car], Stack: [u:0][u:0][a:java/lang/String][a:java/util/Date][a:java/util/Date]
-
-Class file attributes (count = 1):
-  + Runtime invisible annotations attribute:
-    - Annotation [Landroid/annotation/SuppressLint;]:
-      - Array element value [value]:
-        + Constant element value [(default) '115']
-          + Utf8 [SimpleDateFormat]
-
-_____________________________________________________________________
-+ Program class: me/kuehle/carreport/util/e
-  Superclass:    java/lang/Object
-  Major version: 0x32
-  Minor version: 0x0
   Access flags:  0x601
-    = public interface me.kuehle.carreport.util.e extends java.lang.Object
+    = public interface me.kuehle.carreport.util.d extends java.lang.Object
 
 Interfaces (count = 0):
 
 Constant Pool (count = 10):
   + Class [java/lang/Object]
-  + Class [me/kuehle/carreport/util/e]
+  + Class [me/kuehle/carreport/util/d]
   + Utf8 [(Ljava/lang/Object;)V]
   + Utf8 [(TT;)V]
   + Utf8 [<T:Ljava/lang/Object;>Ljava/lang/Object;]
   + Utf8 [Signature]
   + Utf8 [a]
   + Utf8 [java/lang/Object]
-  + Utf8 [me/kuehle/carreport/util/e]
+  + Utf8 [me/kuehle/carreport/util/d]
 
 Fields (count = 0):
 
@@ -282634,12 +281769,12 @@ Class file attributes (count = 1):
     + Utf8 [<T:Ljava/lang/Object;>Ljava/lang/Object;]
 
 _____________________________________________________________________
-+ Program class: me/kuehle/carreport/util/f
++ Program class: me/kuehle/carreport/util/e
   Superclass:    java/lang/Object
   Major version: 0x32
   Minor version: 0x0
   Access flags:  0x21
-    = public class me.kuehle.carreport.util.f extends java.lang.Object
+    = public class me.kuehle.carreport.util.e extends java.lang.Object
 
 Interfaces (count = 0):
 
@@ -282648,27 +281783,27 @@ Constant Pool (count = 86):
   + Class [java/lang/NoSuchFieldError]
   + Class [java/lang/Object]
   + Class [java/util/Date]
+  + Class [me/kuehle/carreport/util/e]
   + Class [me/kuehle/carreport/util/f]
-  + Class [me/kuehle/carreport/util/g]
   + Class [org/joda/time/ad]
   + Class [org/joda/time/b]
   + Class [org/joda/time/k]
   + Class [org/joda/time/q]
-  + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/f.b I]
-  + Fieldref [me/kuehle/carreport/util/f.c [I]
-  + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.b Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.c Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.d Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.e Lme/kuehle/carreport/util/g;]
+  + Fieldref [me/kuehle/carreport/util/e.a Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/util/e.b I]
+  + Fieldref [me/kuehle/carreport/util/e.c [I]
+  + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/util/f.b Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/util/f.c Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/util/f.d Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/util/f.e Lme/kuehle/carreport/util/f;]
   + Methodref [java/lang/Object.<init> ()V]
   + Methodref [java/util/Date.<init> ()V]
-  + Methodref [me/kuehle/carreport/util/f.<init> (Lme/kuehle/carreport/util/g;I)V]
-  + Methodref [me/kuehle/carreport/util/f.a (Ljava/util/Date;Ljava/util/Date;)I]
-  + Methodref [me/kuehle/carreport/util/f.c ()[I]
-  + Methodref [me/kuehle/carreport/util/g.ordinal ()I]
-  + Methodref [me/kuehle/carreport/util/g.values ()[Lme/kuehle/carreport/util/g;]
+  + Methodref [me/kuehle/carreport/util/e.<init> (Lme/kuehle/carreport/util/f;I)V]
+  + Methodref [me/kuehle/carreport/util/e.a (Ljava/util/Date;Ljava/util/Date;)I]
+  + Methodref [me/kuehle/carreport/util/e.c ()[I]
+  + Methodref [me/kuehle/carreport/util/f.ordinal ()I]
+  + Methodref [me/kuehle/carreport/util/f.values ()[Lme/kuehle/carreport/util/f;]
   + Methodref [org/joda/time/ad.a (Lorg/joda/time/y;Lorg/joda/time/y;)Lorg/joda/time/ad;]
   + Methodref [org/joda/time/ad.c ()I]
   + Methodref [org/joda/time/b.<init> (Ljava/lang/Object;)V]
@@ -282678,39 +281813,39 @@ Constant Pool (count = 86):
   + Methodref [org/joda/time/q.c ()I]
   + NameAndType [<init> ()V]
   + NameAndType [<init> (Ljava/lang/Object;)V]
-  + NameAndType [<init> (Lme/kuehle/carreport/util/g;I)V]
+  + NameAndType [<init> (Lme/kuehle/carreport/util/f;I)V]
   + NameAndType [a (Ljava/util/Date;Ljava/util/Date;)I]
   + NameAndType [a (Lorg/joda/time/y;Lorg/joda/time/y;)Lorg/joda/time/ad;]
   + NameAndType [a (Lorg/joda/time/y;Lorg/joda/time/y;)Lorg/joda/time/k;]
   + NameAndType [a (Lorg/joda/time/y;Lorg/joda/time/y;)Lorg/joda/time/q;]
-  + NameAndType [a Lme/kuehle/carreport/util/g;]
+  + NameAndType [a Lme/kuehle/carreport/util/f;]
   + NameAndType [b I]
-  + NameAndType [b Lme/kuehle/carreport/util/g;]
+  + NameAndType [b Lme/kuehle/carreport/util/f;]
   + NameAndType [c ()I]
   + NameAndType [c ()[I]
-  + NameAndType [c Lme/kuehle/carreport/util/g;]
+  + NameAndType [c Lme/kuehle/carreport/util/f;]
   + NameAndType [c [I]
-  + NameAndType [d Lme/kuehle/carreport/util/g;]
-  + NameAndType [e Lme/kuehle/carreport/util/g;]
+  + NameAndType [d Lme/kuehle/carreport/util/f;]
+  + NameAndType [e Lme/kuehle/carreport/util/f;]
   + NameAndType [ordinal ()I]
-  + NameAndType [values ()[Lme/kuehle/carreport/util/g;]
+  + NameAndType [values ()[Lme/kuehle/carreport/util/f;]
   + Utf8 [()I]
-  + Utf8 [()Lme/kuehle/carreport/util/g;]
+  + Utf8 [()Lme/kuehle/carreport/util/f;]
   + Utf8 [()V]
   + Utf8 [()[I]
-  + Utf8 [()[Lme/kuehle/carreport/util/g;]
+  + Utf8 [()[Lme/kuehle/carreport/util/f;]
   + Utf8 [(Ljava/lang/Object;)V]
   + Utf8 [(Ljava/util/Date;)I]
   + Utf8 [(Ljava/util/Date;Ljava/util/Date;)I]
-  + Utf8 [(Lme/kuehle/carreport/util/g;)V]
-  + Utf8 [(Lme/kuehle/carreport/util/g;I)V]
+  + Utf8 [(Lme/kuehle/carreport/util/f;)V]
+  + Utf8 [(Lme/kuehle/carreport/util/f;I)V]
   + Utf8 [(Lorg/joda/time/y;Lorg/joda/time/y;)Lorg/joda/time/ad;]
   + Utf8 [(Lorg/joda/time/y;Lorg/joda/time/y;)Lorg/joda/time/k;]
   + Utf8 [(Lorg/joda/time/y;Lorg/joda/time/y;)Lorg/joda/time/q;]
   + Utf8 [<init>]
   + Utf8 [Code]
   + Utf8 [I]
-  + Utf8 [Lme/kuehle/carreport/util/g;]
+  + Utf8 [Lme/kuehle/carreport/util/f;]
   + Utf8 [StackMapTable]
   + Utf8 [[I]
   + Utf8 [a]
@@ -282721,8 +281856,8 @@ Constant Pool (count = 86):
   + Utf8 [java/lang/NoSuchFieldError]
   + Utf8 [java/lang/Object]
   + Utf8 [java/util/Date]
+  + Utf8 [me/kuehle/carreport/util/e]
   + Utf8 [me/kuehle/carreport/util/f]
-  + Utf8 [me/kuehle/carreport/util/g]
   + Utf8 [ordinal]
   + Utf8 [org/joda/time/ad]
   + Utf8 [org/joda/time/b]
@@ -282731,9 +281866,9 @@ Constant Pool (count = 86):
   + Utf8 [values]
 
 Fields (count = 3):
-  + Field:        a Lme/kuehle/carreport/util/g;
+  + Field:        a Lme/kuehle/carreport/util/f;
     Access flags: 0x2
-      = private me.kuehle.carreport.util.g a
+      = private me.kuehle.carreport.util.f a
   + Field:        b I
     Access flags: 0x2
       = private int b
@@ -282742,22 +281877,22 @@ Fields (count = 3):
       = private static synthetic int[] c
 
 Methods (count = 7):
-  - Method:       <init>(Lme/kuehle/carreport/util/g;)V
+  - Method:       <init>(Lme/kuehle/carreport/util/f;)V
     Access flags: 0x1
-      = public f(me.kuehle.carreport.util.g)
+      = public e(me.kuehle.carreport.util.f)
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 7, locals = 2, stack = 3):
       [0] aload_0 v0
       [1] aload_1 v1
       [2] iconst_1
       [3] invokespecial #21
-        + Methodref [me/kuehle/carreport/util/f.<init> (Lme/kuehle/carreport/util/g;I)V]
+        + Methodref [me/kuehle/carreport/util/e.<init> (Lme/kuehle/carreport/util/f;I)V]
       [6] return
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
-  - Method:       <init>(Lme/kuehle/carreport/util/g;I)V
+  - Method:       <init>(Lme/kuehle/carreport/util/f;I)V
     Access flags: 0x1
-      = public f(me.kuehle.carreport.util.g,int)
+      = public e(me.kuehle.carreport.util.f,int)
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 15, locals = 3, stack = 2):
       [0] aload_0 v0
@@ -282766,22 +281901,22 @@ Methods (count = 7):
       [4] aload_0 v0
       [5] aload_1 v1
       [6] putfield #11
-        + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/e.a Lme/kuehle/carreport/util/f;]
       [9] aload_0 v0
       [10] iload_2 v2
       [11] putfield #12
-        + Fieldref [me/kuehle/carreport/util/f.b I]
+        + Fieldref [me/kuehle/carreport/util/e.b I]
       [14] return
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
-  + Method:       a()Lme/kuehle/carreport/util/g;
+  + Method:       a()Lme/kuehle/carreport/util/f;
     Access flags: 0x11
-      = public final me.kuehle.carreport.util.g a()
+      = public final me.kuehle.carreport.util.f a()
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 5, locals = 1, stack = 1):
       [0] aload_0 v0
       [1] getfield #11
-        + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/e.a Lme/kuehle/carreport/util/f;]
       [4] areturn
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
@@ -282792,7 +281927,7 @@ Methods (count = 7):
     + Code attribute instructions (code length = 5, locals = 1, stack = 1):
       [0] aload_0 v0
       [1] getfield #12
-        + Fieldref [me/kuehle/carreport/util/f.b I]
+        + Fieldref [me/kuehle/carreport/util/e.b I]
       [4] ireturn
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
@@ -282809,7 +281944,7 @@ Methods (count = 7):
       [6] invokespecial #20
         + Methodref [java/util/Date.<init> ()V]
       [9] invokevirtual #22
-        + Methodref [me/kuehle/carreport/util/f.a (Ljava/util/Date;Ljava/util/Date;)I]
+        + Methodref [me/kuehle/carreport/util/e.a (Ljava/util/Date;Ljava/util/Date;)I]
       [12] ireturn
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
@@ -282835,12 +281970,12 @@ Methods (count = 7):
       [18] iconst_1
       [19] istore_3 v3
       [20] invokestatic #23
-        + Methodref [me/kuehle/carreport/util/f.c ()[I]
+        + Methodref [me/kuehle/carreport/util/e.c ()[I]
       [23] aload_0 v0
       [24] getfield #11
-        + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/e.a Lme/kuehle/carreport/util/f;]
       [27] invokevirtual #24
-        + Methodref [me/kuehle/carreport/util/g.ordinal ()I]
+        + Methodref [me/kuehle/carreport/util/f.ordinal ()I]
       [30] iaload
       [31] tableswitch (5 offsets, default=113) (target=144)
         1: offset = 33, target = 64
@@ -282859,7 +281994,7 @@ Methods (count = 7):
         + Methodref [org/joda/time/k.c ()I]
       [76] aload_0 v0
       [77] getfield #12
-        + Fieldref [me/kuehle/carreport/util/f.b I]
+        + Fieldref [me/kuehle/carreport/util/e.b I]
       [80] idiv
       [81] iadd
       [82] istore_3 v3
@@ -282873,7 +282008,7 @@ Methods (count = 7):
         + Methodref [org/joda/time/q.c ()I]
       [95] aload_0 v0
       [96] getfield #12
-        + Fieldref [me/kuehle/carreport/util/f.b I]
+        + Fieldref [me/kuehle/carreport/util/e.b I]
       [99] idiv
       [100] iadd
       [101] istore_3 v3
@@ -282891,7 +282026,7 @@ Methods (count = 7):
       [117] iload_1 v1
       [118] aload_0 v0
       [119] getfield #12
-        + Fieldref [me/kuehle/carreport/util/f.b I]
+        + Fieldref [me/kuehle/carreport/util/e.b I]
       [122] idiv
       [123] iadd
       [124] istore_3 v3
@@ -282905,7 +282040,7 @@ Methods (count = 7):
         + Methodref [org/joda/time/ad.c ()I]
       [137] aload_0 v0
       [138] getfield #12
-        + Fieldref [me/kuehle/carreport/util/f.b I]
+        + Fieldref [me/kuehle/carreport/util/e.b I]
       [141] idiv
       [142] iadd
       [143] istore_3 v3
@@ -282926,57 +282061,57 @@ Methods (count = 7):
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 87, locals = 1, stack = 3):
       [0] getstatic #13
-        + Fieldref [me/kuehle/carreport/util/f.c [I]
+        + Fieldref [me/kuehle/carreport/util/e.c [I]
       [3] dup
       [4] ifnull +4 (target=8)
       [7] areturn
       [8] pop
       [9] invokestatic #25
-        + Methodref [me/kuehle/carreport/util/g.values ()[Lme/kuehle/carreport/util/g;]
+        + Methodref [me/kuehle/carreport/util/f.values ()[Lme/kuehle/carreport/util/f;]
       [12] arraylength
       [13] newarray 10
       [15] astore_0 v0
       [16] aload_0 v0
       [17] getstatic #15
-        + Fieldref [me/kuehle/carreport/util/g.b Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.b Lme/kuehle/carreport/util/f;]
       [20] invokevirtual #24
-        + Methodref [me/kuehle/carreport/util/g.ordinal ()I]
+        + Methodref [me/kuehle/carreport/util/f.ordinal ()I]
       [23] iconst_2
       [24] iastore
       [25] goto +4 (target=29)
       [28] pop
       [29] aload_0 v0
       [30] getstatic #16
-        + Fieldref [me/kuehle/carreport/util/g.c Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.c Lme/kuehle/carreport/util/f;]
       [33] invokevirtual #24
-        + Methodref [me/kuehle/carreport/util/g.ordinal ()I]
+        + Methodref [me/kuehle/carreport/util/f.ordinal ()I]
       [36] iconst_3
       [37] iastore
       [38] goto +4 (target=42)
       [41] pop
       [42] aload_0 v0
       [43] getstatic #14
-        + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/f;]
       [46] invokevirtual #24
-        + Methodref [me/kuehle/carreport/util/g.ordinal ()I]
+        + Methodref [me/kuehle/carreport/util/f.ordinal ()I]
       [49] iconst_1
       [50] iastore
       [51] goto +4 (target=55)
       [54] pop
       [55] aload_0 v0
       [56] getstatic #17
-        + Fieldref [me/kuehle/carreport/util/g.d Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.d Lme/kuehle/carreport/util/f;]
       [59] invokevirtual #24
-        + Methodref [me/kuehle/carreport/util/g.ordinal ()I]
+        + Methodref [me/kuehle/carreport/util/f.ordinal ()I]
       [62] iconst_4
       [63] iastore
       [64] goto +4 (target=68)
       [67] pop
       [68] aload_0 v0
       [69] getstatic #18
-        + Fieldref [me/kuehle/carreport/util/g.e Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.e Lme/kuehle/carreport/util/f;]
       [72] invokevirtual #24
-        + Methodref [me/kuehle/carreport/util/g.ordinal ()I]
+        + Methodref [me/kuehle/carreport/util/f.ordinal ()I]
       [75] iconst_5
       [76] iastore
       [77] goto +4 (target=81)
@@ -282984,7 +282119,7 @@ Methods (count = 7):
       [81] aload_0 v0
       [82] dup
       [83] putstatic #13
-        + Fieldref [me/kuehle/carreport/util/f.c [I]
+        + Fieldref [me/kuehle/carreport/util/e.c [I]
       [86] areturn
       Code attribute exceptions (count = 5):
       - ExceptionInfo (16 -> 25: 28):
@@ -283014,12 +282149,12 @@ Methods (count = 7):
 Class file attributes (count = 0):
 
 _____________________________________________________________________
-+ Program class: me/kuehle/carreport/util/g
++ Program class: me/kuehle/carreport/util/f
   Superclass:    java/lang/Enum
   Major version: 0x32
   Minor version: 0x0
   Access flags:  0x4031
-    = public final enum enum me.kuehle.carreport.util.g extends java.lang.Enum
+    = public final enum enum me.kuehle.carreport.util.f extends java.lang.Enum
 
 Interfaces (count = 0):
 
@@ -283031,36 +282166,36 @@ Constant Pool (count = 67):
   + String [YEAR]
   + Class [java/lang/Enum]
   + Class [java/lang/System]
-  + Class [me/kuehle/carreport/util/g]
-  + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.b Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.c Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.d Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.e Lme/kuehle/carreport/util/g;]
-  + Fieldref [me/kuehle/carreport/util/g.f I]
-  + Fieldref [me/kuehle/carreport/util/g.g [Lme/kuehle/carreport/util/g;]
+  + Class [me/kuehle/carreport/util/f]
+  + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/util/f.b Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/util/f.c Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/util/f.d Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/util/f.e Lme/kuehle/carreport/util/f;]
+  + Fieldref [me/kuehle/carreport/util/f.f I]
+  + Fieldref [me/kuehle/carreport/util/f.g [Lme/kuehle/carreport/util/f;]
   + Methodref [java/lang/Enum.<init> (Ljava/lang/String;I)V]
   + Methodref [java/lang/Enum.valueOf (Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;]
   + Methodref [java/lang/System.arraycopy (Ljava/lang/Object;ILjava/lang/Object;II)V]
-  + Methodref [me/kuehle/carreport/util/g.<init> (Ljava/lang/String;II)V]
+  + Methodref [me/kuehle/carreport/util/f.<init> (Ljava/lang/String;II)V]
   + NameAndType [<init> (Ljava/lang/String;I)V]
   + NameAndType [<init> (Ljava/lang/String;II)V]
-  + NameAndType [a Lme/kuehle/carreport/util/g;]
+  + NameAndType [a Lme/kuehle/carreport/util/f;]
   + NameAndType [arraycopy (Ljava/lang/Object;ILjava/lang/Object;II)V]
-  + NameAndType [b Lme/kuehle/carreport/util/g;]
-  + NameAndType [c Lme/kuehle/carreport/util/g;]
-  + NameAndType [d Lme/kuehle/carreport/util/g;]
-  + NameAndType [e Lme/kuehle/carreport/util/g;]
+  + NameAndType [b Lme/kuehle/carreport/util/f;]
+  + NameAndType [c Lme/kuehle/carreport/util/f;]
+  + NameAndType [d Lme/kuehle/carreport/util/f;]
+  + NameAndType [e Lme/kuehle/carreport/util/f;]
   + NameAndType [f I]
-  + NameAndType [g [Lme/kuehle/carreport/util/g;]
+  + NameAndType [g [Lme/kuehle/carreport/util/f;]
   + NameAndType [valueOf (Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;]
   + Utf8 [()I]
   + Utf8 [()V]
-  + Utf8 [()[Lme/kuehle/carreport/util/g;]
-  + Utf8 [(I)Lme/kuehle/carreport/util/g;]
+  + Utf8 [()[Lme/kuehle/carreport/util/f;]
+  + Utf8 [(I)Lme/kuehle/carreport/util/f;]
   + Utf8 [(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;]
   + Utf8 [(Ljava/lang/Object;ILjava/lang/Object;II)V]
-  + Utf8 [(Ljava/lang/String;)Lme/kuehle/carreport/util/g;]
+  + Utf8 [(Ljava/lang/String;)Lme/kuehle/carreport/util/f;]
   + Utf8 [(Ljava/lang/String;I)V]
   + Utf8 [(Ljava/lang/String;II)V]
   + Utf8 [<clinit>]
@@ -283068,15 +282203,15 @@ Constant Pool (count = 67):
   + Utf8 [Code]
   + Utf8 [DAY]
   + Utf8 [I]
-  + Utf8 [Ljava/lang/Enum<Lme/kuehle/carreport/util/g;>;]
-  + Utf8 [Lme/kuehle/carreport/util/g;]
+  + Utf8 [Ljava/lang/Enum<Lme/kuehle/carreport/util/f;>;]
+  + Utf8 [Lme/kuehle/carreport/util/f;]
   + Utf8 [MONTH]
   + Utf8 [ONCE]
   + Utf8 [QUARTER]
   + Utf8 [Signature]
   + Utf8 [StackMapTable]
   + Utf8 [YEAR]
-  + Utf8 [[Lme/kuehle/carreport/util/g;]
+  + Utf8 [[Lme/kuehle/carreport/util/f;]
   + Utf8 [a]
   + Utf8 [arraycopy]
   + Utf8 [b]
@@ -283087,32 +282222,32 @@ Constant Pool (count = 67):
   + Utf8 [g]
   + Utf8 [java/lang/Enum]
   + Utf8 [java/lang/System]
-  + Utf8 [me/kuehle/carreport/util/g]
+  + Utf8 [me/kuehle/carreport/util/f]
   + Utf8 [valueOf]
   + Utf8 [values]
 
 Fields (count = 7):
-  + Field:        a Lme/kuehle/carreport/util/g;
+  + Field:        a Lme/kuehle/carreport/util/f;
     Access flags: 0x4019
-      = public static final me.kuehle.carreport.util.g a
-  + Field:        b Lme/kuehle/carreport/util/g;
+      = public static final me.kuehle.carreport.util.f a
+  + Field:        b Lme/kuehle/carreport/util/f;
     Access flags: 0x4019
-      = public static final me.kuehle.carreport.util.g b
-  + Field:        c Lme/kuehle/carreport/util/g;
+      = public static final me.kuehle.carreport.util.f b
+  + Field:        c Lme/kuehle/carreport/util/f;
     Access flags: 0x4019
-      = public static final me.kuehle.carreport.util.g c
-  + Field:        d Lme/kuehle/carreport/util/g;
+      = public static final me.kuehle.carreport.util.f c
+  + Field:        d Lme/kuehle/carreport/util/f;
     Access flags: 0x4019
-      = public static final me.kuehle.carreport.util.g d
-  + Field:        e Lme/kuehle/carreport/util/g;
+      = public static final me.kuehle.carreport.util.f d
+  + Field:        e Lme/kuehle/carreport/util/f;
     Access flags: 0x4019
-      = public static final me.kuehle.carreport.util.g e
+      = public static final me.kuehle.carreport.util.f e
   + Field:        f I
     Access flags: 0x2
       = private int f
-  + Field:        g [Lme/kuehle/carreport/util/g;
+  + Field:        g [Lme/kuehle/carreport/util/f;
     Access flags: 0x101a
-      = private static final synthetic me.kuehle.carreport.util.g[] g
+      = private static final synthetic me.kuehle.carreport.util.f[] g
 
 Methods (count = 6):
   - Method:       <clinit>()V
@@ -283121,96 +282256,96 @@ Methods (count = 6):
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 108, locals = 0, stack = 5):
       [0] new #8
-        + Class [me/kuehle/carreport/util/g]
+        + Class [me/kuehle/carreport/util/f]
       [3] dup
       [4] ldc #3
         + String [ONCE]
       [6] iconst_0
       [7] iconst_0
       [8] invokespecial #19
-        + Methodref [me/kuehle/carreport/util/g.<init> (Ljava/lang/String;II)V]
+        + Methodref [me/kuehle/carreport/util/f.<init> (Ljava/lang/String;II)V]
       [11] putstatic #9
-        + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/f;]
       [14] new #8
-        + Class [me/kuehle/carreport/util/g]
+        + Class [me/kuehle/carreport/util/f]
       [17] dup
       [18] ldc #1
         + String [DAY]
       [20] iconst_1
       [21] iconst_1
       [22] invokespecial #19
-        + Methodref [me/kuehle/carreport/util/g.<init> (Ljava/lang/String;II)V]
+        + Methodref [me/kuehle/carreport/util/f.<init> (Ljava/lang/String;II)V]
       [25] putstatic #10
-        + Fieldref [me/kuehle/carreport/util/g.b Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.b Lme/kuehle/carreport/util/f;]
       [28] new #8
-        + Class [me/kuehle/carreport/util/g]
+        + Class [me/kuehle/carreport/util/f]
       [31] dup
       [32] ldc #2
         + String [MONTH]
       [34] iconst_2
       [35] iconst_2
       [36] invokespecial #19
-        + Methodref [me/kuehle/carreport/util/g.<init> (Ljava/lang/String;II)V]
+        + Methodref [me/kuehle/carreport/util/f.<init> (Ljava/lang/String;II)V]
       [39] putstatic #11
-        + Fieldref [me/kuehle/carreport/util/g.c Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.c Lme/kuehle/carreport/util/f;]
       [42] new #8
-        + Class [me/kuehle/carreport/util/g]
+        + Class [me/kuehle/carreport/util/f]
       [45] dup
       [46] ldc #4
         + String [QUARTER]
       [48] iconst_3
       [49] iconst_3
       [50] invokespecial #19
-        + Methodref [me/kuehle/carreport/util/g.<init> (Ljava/lang/String;II)V]
+        + Methodref [me/kuehle/carreport/util/f.<init> (Ljava/lang/String;II)V]
       [53] putstatic #12
-        + Fieldref [me/kuehle/carreport/util/g.d Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.d Lme/kuehle/carreport/util/f;]
       [56] new #8
-        + Class [me/kuehle/carreport/util/g]
+        + Class [me/kuehle/carreport/util/f]
       [59] dup
       [60] ldc #5
         + String [YEAR]
       [62] iconst_4
       [63] iconst_4
       [64] invokespecial #19
-        + Methodref [me/kuehle/carreport/util/g.<init> (Ljava/lang/String;II)V]
+        + Methodref [me/kuehle/carreport/util/f.<init> (Ljava/lang/String;II)V]
       [67] putstatic #13
-        + Fieldref [me/kuehle/carreport/util/g.e Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.e Lme/kuehle/carreport/util/f;]
       [70] iconst_5
       [71] anewarray #8
-        + Class [me/kuehle/carreport/util/g]
+        + Class [me/kuehle/carreport/util/f]
       [74] dup
       [75] iconst_0
       [76] getstatic #9
-        + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/f;]
       [79] aastore
       [80] dup
       [81] iconst_1
       [82] getstatic #10
-        + Fieldref [me/kuehle/carreport/util/g.b Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.b Lme/kuehle/carreport/util/f;]
       [85] aastore
       [86] dup
       [87] iconst_2
       [88] getstatic #11
-        + Fieldref [me/kuehle/carreport/util/g.c Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.c Lme/kuehle/carreport/util/f;]
       [91] aastore
       [92] dup
       [93] iconst_3
       [94] getstatic #12
-        + Fieldref [me/kuehle/carreport/util/g.d Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.d Lme/kuehle/carreport/util/f;]
       [97] aastore
       [98] dup
       [99] iconst_4
       [100] getstatic #13
-        + Fieldref [me/kuehle/carreport/util/g.e Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.e Lme/kuehle/carreport/util/f;]
       [103] aastore
       [104] putstatic #15
-        + Fieldref [me/kuehle/carreport/util/g.g [Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.g [Lme/kuehle/carreport/util/f;]
       [107] return
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
   - Method:       <init>(Ljava/lang/String;II)V
     Access flags: 0x2
-      = private g(java.lang.String,int,int)
+      = private f(java.lang.String,int,int)
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 12, locals = 4, stack = 3):
       [0] aload_0 v0
@@ -283221,7 +282356,7 @@ Methods (count = 6):
       [6] aload_0 v0
       [7] iload_3 v3
       [8] putfield #14
-        + Fieldref [me/kuehle/carreport/util/g.f I]
+        + Fieldref [me/kuehle/carreport/util/f.f I]
       [11] return
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
@@ -283232,13 +282367,13 @@ Methods (count = 6):
     + Code attribute instructions (code length = 5, locals = 1, stack = 1):
       [0] aload_0 v0
       [1] getfield #14
-        + Fieldref [me/kuehle/carreport/util/g.f I]
+        + Fieldref [me/kuehle/carreport/util/f.f I]
       [4] ireturn
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
-  + Method:       a(I)Lme/kuehle/carreport/util/g;
+  + Method:       a(I)Lme/kuehle/carreport/util/f;
     Access flags: 0x9
-      = public static me.kuehle.carreport.util.g a(int)
+      = public static me.kuehle.carreport.util.f a(int)
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 52, locals = 1, stack = 1):
       [0] iload_0 v0
@@ -283249,19 +282384,19 @@ Methods (count = 6):
         4: offset = 43, target = 44
         default: offset = 47, target = 48
       [32] getstatic #10
-        + Fieldref [me/kuehle/carreport/util/g.b Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.b Lme/kuehle/carreport/util/f;]
       [35] areturn
       [36] getstatic #11
-        + Fieldref [me/kuehle/carreport/util/g.c Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.c Lme/kuehle/carreport/util/f;]
       [39] areturn
       [40] getstatic #12
-        + Fieldref [me/kuehle/carreport/util/g.d Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.d Lme/kuehle/carreport/util/f;]
       [43] areturn
       [44] getstatic #13
-        + Fieldref [me/kuehle/carreport/util/g.e Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.e Lme/kuehle/carreport/util/f;]
       [47] areturn
       [48] getstatic #9
-        + Fieldref [me/kuehle/carreport/util/g.a Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.a Lme/kuehle/carreport/util/f;]
       [51] areturn
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 1):
@@ -283271,13 +282406,13 @@ Methods (count = 6):
         - [40] Var: ..., Stack: (empty)
         - [44] Var: ..., Stack: (empty)
         - [48] Var: ..., Stack: (empty)
-  + Method:       values()[Lme/kuehle/carreport/util/g;
+  + Method:       values()[Lme/kuehle/carreport/util/f;
     Access flags: 0x9
-      = public static me.kuehle.carreport.util.g[] values()
+      = public static me.kuehle.carreport.util.f[] values()
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 22, locals = 2, stack = 5):
       [0] getstatic #15
-        + Fieldref [me/kuehle/carreport/util/g.g [Lme/kuehle/carreport/util/g;]
+        + Fieldref [me/kuehle/carreport/util/f.g [Lme/kuehle/carreport/util/f;]
       [3] dup
       [4] astore_0 v0
       [5] iconst_0
@@ -283286,7 +282421,7 @@ Methods (count = 6):
       [8] dup
       [9] istore_0 v0
       [10] anewarray #8
-        + Class [me/kuehle/carreport/util/g]
+        + Class [me/kuehle/carreport/util/f]
       [13] dup
       [14] astore_1 v1
       [15] iconst_0
@@ -283297,33 +282432,33 @@ Methods (count = 6):
       [21] areturn
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
-  + Method:       valueOf(Ljava/lang/String;)Lme/kuehle/carreport/util/g;
+  + Method:       valueOf(Ljava/lang/String;)Lme/kuehle/carreport/util/f;
     Access flags: 0x9
-      = public static me.kuehle.carreport.util.g valueOf(java.lang.String)
+      = public static me.kuehle.carreport.util.f valueOf(java.lang.String)
     Class member attributes (count = 1):
     + Code attribute instructions (code length = 10, locals = 1, stack = 2):
       [0] ldc #8
-        + Class [me/kuehle/carreport/util/g]
+        + Class [me/kuehle/carreport/util/f]
       [2] aload_0 v0
       [3] invokestatic #17
         + Methodref [java/lang/Enum.valueOf (Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;]
       [6] checkcast #8
-        + Class [me/kuehle/carreport/util/g]
+        + Class [me/kuehle/carreport/util/f]
       [9] areturn
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
 
 Class file attributes (count = 1):
   + Signature attribute:
-    + Utf8 [Ljava/lang/Enum<Lme/kuehle/carreport/util/g;>;]
+    + Utf8 [Ljava/lang/Enum<Lme/kuehle/carreport/util/f;>;]
 
 _____________________________________________________________________
-+ Program class: me/kuehle/carreport/util/h
++ Program class: me/kuehle/carreport/util/g
   Superclass:    java/lang/Object
   Major version: 0x32
   Minor version: 0x0
   Access flags:  0x31
-    = public final class me.kuehle.carreport.util.h extends java.lang.Object
+    = public final class me.kuehle.carreport.util.g extends java.lang.Object
 
 Interfaces (count = 0):
 
@@ -283333,11 +282468,11 @@ Constant Pool (count = 42):
   + Class [java/lang/String]
   + Class [java/lang/StringBuilder]
   + Class [java/util/List]
-  + Class [me/kuehle/carreport/util/h]
+  + Class [me/kuehle/carreport/util/g]
   + Methodref [java/lang/StringBuilder.<init> ()V]
   + Methodref [java/lang/StringBuilder.append (Ljava/lang/String;)Ljava/lang/StringBuilder;]
   + Methodref [java/lang/StringBuilder.toString ()Ljava/lang/String;]
-  + Methodref [me/kuehle/carreport/util/h.a (Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;]
+  + Methodref [me/kuehle/carreport/util/g.a (Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;]
   + InterfaceMethodref [java/util/List.size ()I]
   + InterfaceMethodref [java/util/List.toArray ([Ljava/lang/Object;)[Ljava/lang/Object;]
   + NameAndType [<init> ()V]
@@ -283365,7 +282500,7 @@ Constant Pool (count = 42):
   + Utf8 [java/lang/String]
   + Utf8 [java/lang/StringBuilder]
   + Utf8 [java/util/List]
-  + Utf8 [me/kuehle/carreport/util/h]
+  + Utf8 [me/kuehle/carreport/util/g]
   + Utf8 [size]
   + Utf8 [toArray]
   + Utf8 [toString]
@@ -283433,7 +282568,7 @@ Methods (count = 2):
       [16] checkcast #1
         + Class [[Ljava/lang/String;]
       [19] invokestatic #10
-        + Methodref [me/kuehle/carreport/util/h.a (Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;]
+        + Methodref [me/kuehle/carreport/util/g.a (Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;]
       [22] areturn
       Code attribute exceptions (count = 0):
       Code attribute attributes (attribute count = 0):
@@ -284625,7 +283760,7 @@ Constant Pool (count = 304):
   + Class [me/kuehle/carreport/util/b]
   + Class [me/kuehle/carreport/util/backup/f]
   + Class [me/kuehle/carreport/util/backup/g]
-  + Class [me/kuehle/carreport/util/f]
+  + Class [me/kuehle/carreport/util/e]
   + Fieldref [java/lang/Boolean.TYPE Ljava/lang/Class;]
   + Fieldref [java/lang/Float.TYPE Ljava/lang/Class;]
   + Fieldref [java/lang/Integer.TYPE Ljava/lang/Class;]
@@ -284677,7 +283812,7 @@ Constant Pool (count = 304):
   + Methodref [me/kuehle/carreport/util/a.a ()I]
   + Methodref [me/kuehle/carreport/util/a.a (ILjava/lang/String;)Ljava/lang/String;]
   + Methodref [me/kuehle/carreport/util/a.a (Ljava/io/File;)Lme/kuehle/carreport/util/a;]
-  + Methodref [me/kuehle/carreport/util/a.b (ILjava/lang/String;)Lme/kuehle/carreport/util/f;]
+  + Methodref [me/kuehle/carreport/util/a.b (ILjava/lang/String;)Lme/kuehle/carreport/util/e;]
   + Methodref [me/kuehle/carreport/util/a.c (ILjava/lang/String;)Ljava/util/Date;]
   + Methodref [me/kuehle/carreport/util/a.d (ILjava/lang/String;)Ljava/lang/Float;]
   + Methodref [me/kuehle/carreport/util/a.e (ILjava/lang/String;)Ljava/lang/Integer;]
@@ -284709,7 +283844,7 @@ Constant Pool (count = 304):
   + NameAndType [add (Ljava/lang/Object;)Z]
   + NameAndType [append (Ljava/lang/String;)Ljava/lang/StringBuilder;]
   + NameAndType [b ()Z]
-  + NameAndType [b (ILjava/lang/String;)Lme/kuehle/carreport/util/f;]
+  + NameAndType [b (ILjava/lang/String;)Lme/kuehle/carreport/util/e;]
   + NameAndType [b Ljava/io/File;]
   + NameAndType [beginTransaction ()V]
   + NameAndType [c (ILjava/lang/String;)Ljava/util/Date;]
@@ -284775,7 +283910,7 @@ Constant Pool (count = 304):
   + Utf8 [(ILjava/lang/String;)Ljava/lang/Long;]
   + Utf8 [(ILjava/lang/String;)Ljava/lang/String;]
   + Utf8 [(ILjava/lang/String;)Ljava/util/Date;]
-  + Utf8 [(ILjava/lang/String;)Lme/kuehle/carreport/util/f;]
+  + Utf8 [(ILjava/lang/String;)Lme/kuehle/carreport/util/e;]
   + Utf8 [(Ljava/io/File;)Lme/kuehle/carreport/util/a;]
   + Utf8 [(Ljava/io/File;)V]
   + Utf8 [(Ljava/io/File;Ljava/lang/String;)V]
@@ -284875,7 +284010,7 @@ Constant Pool (count = 304):
   + Utf8 [me/kuehle/carreport/util/b]
   + Utf8 [me/kuehle/carreport/util/backup/f]
   + Utf8 [me/kuehle/carreport/util/backup/g]
-  + Utf8 [me/kuehle/carreport/util/f]
+  + Utf8 [me/kuehle/carreport/util/e]
   + Utf8 [mkdir]
   + Utf8 [newInstance]
   + Utf8 [next]
@@ -285560,7 +284695,7 @@ Methods (count = 4):
       [582] goto +92 (target=674)
       [585] aload v12
       [587] ldc #41
-        + Class [me/kuehle/carreport/util/f]
+        + Class [me/kuehle/carreport/util/e]
       [589] invokevirtual #74
         + Methodref [java/lang/Object.equals (Ljava/lang/Object;)Z]
       [592] ifeq +21 (target=613)
@@ -285571,7 +284706,7 @@ Methods (count = 4):
       [602] invokevirtual #56
         + Methodref [com/activeandroid/TableInfo.getColumnName (Ljava/lang/reflect/Field;)Ljava/lang/String;]
       [605] invokevirtual #93
-        + Methodref [me/kuehle/carreport/util/a.b (ILjava/lang/String;)Lme/kuehle/carreport/util/f;]
+        + Methodref [me/kuehle/carreport/util/a.b (ILjava/lang/String;)Lme/kuehle/carreport/util/e;]
       [608] astore v11
       [610] goto +64 (target=674)
       [613] aload v12
