@@ -13,17 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package me.kuehle.carreport;
 
 public enum DistanceEntryMode {
-	TRIP(R.string.distance_entry_mode_trip),
-	TOTAL(R.string.distance_entry_mode_total),
-	SHOW_SELECTOR(R.string.distance_entry_mode_show_selector);
+    TRIP(R.string.distance_entry_mode_trip),
+    TOTAL(R.string.distance_entry_mode_total);
 
-	public final int nameResourceId;
+    public final int nameResourceId;
 
-	DistanceEntryMode(int nameResourceId) {
-		this.nameResourceId = nameResourceId;
-	}
+    DistanceEntryMode(int nameResourceId) {
+        this.nameResourceId = nameResourceId;
+    }
 }
