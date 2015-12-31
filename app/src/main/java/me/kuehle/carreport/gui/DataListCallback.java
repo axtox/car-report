@@ -16,10 +16,10 @@
 
 package me.kuehle.carreport.gui;
 
-import android.widget.ListView;
+import android.support.v7.widget.RecyclerView;
 
 public interface DataListCallback {
-    void onViewCreated(ListView listView);
+    void onViewCreated(RecyclerView recyclerView);
 
     void onItemSelected(int edit, long id);
 
