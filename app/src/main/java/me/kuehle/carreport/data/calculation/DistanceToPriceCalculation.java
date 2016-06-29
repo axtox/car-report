@@ -26,7 +26,7 @@ import me.kuehle.carreport.R;
 
 public class DistanceToPriceCalculation extends AbstractDistancePriceCalculation {
     public DistanceToPriceCalculation(Context context) {
-        super(context);
+        super(context, true);
     }
 
     @Override
