@@ -1,0 +1,121 @@
+# Development harness
+
+## Installed local toolchain
+
+The harness uses the official Android CLI and finds the machine-local installations without
+putting a personal SDK path into tracked files.
+
+- Android Studio 2026.2.2
+- Android CLI 1.1
+- Android SDK platform, build tools, platform tools, emulator, and medium-phone AVD
+- Stable emulator/platform API 36 plus transitional SDK 28 for legacy characterization
+- Temurin JDK 8 for the legacy baseline and Temurin JDK 17 for the rewrite
+- First-party Google skills under `.agents/skills`
+
+`local.properties` is generated locally and remains ignored.
+
+## Commands
+
+Run commands from the repository root.
+
+```powershell
+# Diagnose Java, SDK, adb, emulator, Gradle wrapper, and AVD readiness.
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 doctor
+
+# Install or repair the expected SDK components and AVD.
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 bootstrap
+
+# Focused verification.
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 unit
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 lint
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 build
+
+# Instrumented/device verification and launch.
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 emulator
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 device
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 run -Flavor foss
+```
+
+Use `-Flavor foss`, `-Flavor full`, or omit the default `-Flavor all` on verification commands.
+Launch accepts one flavor only.
+
+## Rewrite baseline
+
+The bootstrap keeps SDK 28 only so agents can characterize and replace the current app with
+working regression tests. New development targets the table below.
+
+| Component | Baseline |
+| --- | --- |
+| Android Gradle Plugin | 9.5.x |
+| Gradle | 9.6.x |
+| JDK / Java compatibility | 17 |
+| Kotlin | 2.4.x |
+| KSP | 2.3.x |
+| Compose BOM | 2026.09.x |
+| Hilt | 2.59.x |
+| Room 3 | 3.0.x (`androidx.room3`) |
+| Navigation 3 | 1.2.x |
+| WorkManager | 2.12.x |
+| DataStore | 1.3.x |
+| Compile/target SDK | 36, with 37 evaluated when available |
+| Minimum SDK | Pending explicit product decision |
+
+The generated modern template currently requests API 37, but the installed Android CLI could not
+resolve an API 37 platform package during setup. The executable baseline is therefore API 36, which
+also satisfies the current Google Play requirement.
+
+`shortcut: use API 36 because the API 37 platform package is unavailable from the installed
+SDK repository; re-evaluate whenever tooling is refreshed.`
+
+The current minimum SDK is 15. The first toolchain backlog task must ask for and record a product
+decision before raising it; Android's current empty Compose template defaults to 24.
+
+## Current verification baseline
+
+- The retired JCenter color picker was replaced with a native RecyclerView palette.
+- FOSS and full debug builds pass.
+- The recurrence characterization suite runs as six local JVM tests in each flavor.
+- The existing instrumented suite runs as ten tests in each flavor on the API 36 emulator.
+- Lint passes for both flavors. Legacy missing translations remain visible as warnings.
+- The FOSS app installs, launches, and renders the replacement color picker on Android 16.
+
+`doctor` means the machine toolchain is ready. `build`, `unit`, `lint`, `device`, and `run` are the
+application gates and are expected to succeed before a task is complete.
+
+## Testing strategy
+
+The existing suite is almost entirely instrumented, because it predates a meaningful local JVM
+test layer. The rewrite adds:
+
+- JUnit 4 local tests for pure domain, codec, state, and repository-contract behavior.
+- Coroutine tests for ViewModels, use cases, and workers.
+- Fake repositories and adapters before mocks.
+- Room migration and schema tests with real SQLite on an emulator.
+- Compose behavior tests with semantic assertions and state restoration.
+- A small set of device journeys; UI Automator only where notifications or system UI require it.
+- Lint and separate `fossDebug`/`fullDebug` builds for every shared-code change.
+
+Keep deterministic business tests on the JVM. Use emulator tests only for Android framework,
+database-engine, permission, WorkManager, notification, storage, or navigation integration.
+
+## Skill maintenance
+
+Project-local first-party Android skills were installed with:
+
+```powershell
+& "$env:USERPROFILE\.android\bin\android-cli.exe" skills add <skill> `
+  --project . --agent github-copilot
+```
+
+Update them without replacing project-specific skills:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 refresh
+```
+
+Curated Google skills: `android-cli`, `agp-9-upgrade`,
+`migrate-xml-views-to-jetpack-compose`, `testing-setup`, `navigation-3`,
+`jetpack-compose-performance`, `android-intent-security`, and `android-permissions-security`.
+
+Community skill bundles were reviewed but not vendored: the first-party set covers this migration
+with lower duplication and clearer update provenance.
