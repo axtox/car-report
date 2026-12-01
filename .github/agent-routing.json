@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "tiers": {
+    "economy": {
+      "model": "mai-code-2-flash",
+      "agent": "android-task",
+      "maxWorkingFiles": 3,
+      "maxReplyBullets": 6,
+      "useFor": [
+        "well-scoped documentation",
+        "mechanical edits",
+        "focused test additions",
+        "single-file fixes",
+        "catalog and fixture maintenance"
+      ]
+    },
+    "balanced": {
+      "model": "gpt-6-luna",
+      "agent": "android-modernizer",
+      "maxWorkingFiles": 8,
+      "maxReplyBullets": 8,
+      "useFor": [
+        "multi-file feature work",
+        "Kotlin and Compose implementation",
+        "navigation and ViewModel wiring",
+        "integration test design",
+        "moderate debugging"
+      ]
+    },
+    "deep": {
+      "model": "mai-code-2",
+      "agent": "android-reviewer",
+      "maxWorkingFiles": 12,
+      "maxReplyBullets": 10,
+      "useFor": [
+        "database or CSV migration",
+        "backup and restore semantics",
+        "sync and authentication",
+        "permissions and security",
+        "release-critical review",
+        "unresolved regressions after one bounded attempt"
+      ]
+    }
+  },
+  "profiles": {
+    "android-task": {
+      "tier": "economy",
+      "model": "mai-code-2-flash"
+    },
+    "android-test-engineer": {
+      "tier": "economy",
+      "model": "mai-code-2-flash"
+    },
+    "android-test-architect": {
+      "tier": "balanced",
+      "model": "gpt-6-luna"
+    },
+    "android-modernizer": {
+      "tier": "balanced",
+      "model": "gpt-6-luna"
+    },
+    "android-reviewer": {
+      "tier": "deep",
+      "model": "mai-code-2"
+    }
+  },
+  "qualityPolicy": {
+    "reuseExistingContext": true,
+    "toolResultsOverModelSummaries": true,
+    "targetedSearchesOnly": true,
+    "neverSkipValidation": true,
+    "escalateOnFailure": true,
+    "conciseUserOutput": true
+  }
+}

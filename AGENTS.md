@@ -21,7 +21,9 @@ its characterization and migration tests. Do not delete it early.
    minimum Android version is genuinely undecided.
 3. Test first. Add a focused failing test, implement the smallest complete change, and verify the
    relevant flavor or both flavors.
-4. Use the repository harness instead of recreating setup commands.
+4. Classify work through [docs/AGENT-ROUTING.md](docs/AGENT-ROUTING.md) so simple work uses an
+   economy route and data/security/release work gets the required review.
+5. Use the repository harness instead of recreating setup commands.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 doctor
@@ -34,9 +36,12 @@ powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 run -Flavor
 
 - [Architecture and reusable code](docs/ARCHITECTURE.md)
 - [Toolchain and testing](docs/DEVELOPMENT.md)
+- [Regression and TDD strategy](docs/TEST-STRATEGY.md)
+- [Gherkin catalog](qa/README.md)
 - [Rewrite backlog slices](docs/REWRITE-BACKLOG.md)
 - [Scrum task contract](docs/TASK-TEMPLATE.md)
 - [Copilot behavior](.github/copilot-instructions.md)
+- [Efficient agent and model routing](docs/AGENT-ROUTING.md)
 - [Repository agents](.github/agents/)
 - [Installed and project-specific skills](.agents/skills/)
 

@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet("doctor", "bootstrap", "refresh", "build", "unit", "lint", "device", "emulator", "run")]
+    [ValidateSet("doctor", "bootstrap", "refresh", "catalog", "route", "build", "unit", "lint", "device", "emulator", "e2e", "run")]
     [string]$Action = "doctor",
 
     [ValidateSet("all", "foss", "full")]
@@ -8,7 +8,13 @@ param(
 
     [string]$AvdName = "medium_phone",
 
-    [switch]$Headless
+    [switch]$Headless,
+
+    [string]$Task,
+
+    [switch]$ReleaseCatalog,
+
+    [string]$MaestroTags = "smoke"
 )
 
 Set-StrictMode -Version Latest
@@ -34,6 +40,31 @@ function Invoke-Native {
     if ($LASTEXITCODE -ne 0) {
         throw "$Description failed with exit code $LASTEXITCODE."
     }
+}
+
+function Get-PowerShell {
+    $powershell = Join-Path $PSHOME "powershell.exe"
+    if (Test-Path $powershell) {
+        return $powershell
+    }
+
+    $pwsh = Get-Command "pwsh" -ErrorAction SilentlyContinue
+    if ($pwsh) {
+        return $pwsh.Source
+    }
+    throw "PowerShell executable was not found."
+}
+
+function Invoke-RepositoryScript {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$RelativePath,
+
+        [string[]]$ArgumentList = @()
+    )
+    Invoke-Native -FilePath (Get-PowerShell) `
+        -ArgumentList (@("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", (Join-Path $repoRoot $RelativePath)) + $ArgumentList) `
+        -Description "PowerShell $RelativePath"
 }
 
 function Get-AndroidCli {
@@ -104,6 +135,25 @@ function Get-JavaHome {
     }
 
     throw "No compatible JDK was found. Install Temurin JDK $major or set JAVA_HOME."
+}
+
+function Get-Java17Home {
+    $adoptiumRoot = "C:\Program Files\Eclipse Adoptium"
+    if (Test-Path $adoptiumRoot) {
+        $match = Get-ChildItem $adoptiumRoot -Directory |
+            Where-Object { $_.Name -like "jdk-17*" } |
+            Sort-Object Name -Descending |
+            Select-Object -First 1
+        if ($match) {
+            return $match.FullName
+        }
+    }
+
+    $studioJbr = "C:\Program Files\Android\Android Studio\jbr"
+    if (Test-Path (Join-Path $studioJbr "bin\java.exe")) {
+        return $studioJbr
+    }
+    throw "JDK 17 was not found. Install Temurin JDK 17 for Maestro."
 }
 
 function Initialize-AndroidEnvironment {
@@ -191,8 +241,85 @@ function Start-Emulator {
     Wait-ForEmulatorBoot
 }
 
+function Get-Maestro {
+    $candidates = @(
+        (Join-Path $env:USERPROFILE ".maestro\bin\maestro.bat")
+        (Join-Path $env:USERPROFILE ".maestro\bin\maestro")
+    )
+    foreach ($candidate in $candidates) {
+        if (Test-Path $candidate) {
+            return $candidate
+        }
+    }
+
+    Invoke-RepositoryScript -RelativePath "tools\install-maestro.ps1"
+    foreach ($candidate in $candidates) {
+        if (Test-Path $candidate) {
+            return $candidate
+        }
+    }
+    throw "Maestro was installed without a usable launcher."
+}
+
+function Invoke-Maestro {
+    param([Parameter(Mandatory = $true)][string]$CurrentFlavor)
+
+    $maestro = Get-Maestro
+    $java17 = Get-Java17Home
+    $outputRoot = Join-Path $repoRoot "build\maestro\$CurrentFlavor"
+    New-Item -ItemType Directory -Path $outputRoot -Force | Out-Null
+    $previousJavaHome = $env:JAVA_HOME
+    $previousPath = $env:Path
+    try {
+        $env:JAVA_HOME = $java17
+        $env:Path = "$(Join-Path $java17 'bin');$env:Path"
+        $env:MAESTRO_CLI_NO_ANALYTICS = "1"
+        $env:MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED = "true"
+        foreach ($flow in Get-ChildItem (Join-Path $repoRoot ".maestro\flows") -Recurse -Filter "*.yaml") {
+            Invoke-Native -FilePath $maestro `
+                -ArgumentList @("check-syntax", $flow.FullName) `
+                -Description "Validating Maestro flow $($flow.Name)"
+        }
+        Invoke-Native -FilePath $maestro -ArgumentList @(
+            "test",
+            "--no-ansi",
+            "--platform", "android",
+            "--include-tags", $MaestroTags,
+            "--format", "JUNIT",
+            "--output", (Join-Path $outputRoot "report.xml"),
+            "--test-output-dir", (Join-Path $outputRoot "artifacts"),
+            "--test-suite-name", "Car Report $CurrentFlavor smoke",
+            (Join-Path $repoRoot ".maestro\flows")
+        ) -Description "Maestro $CurrentFlavor $MaestroTags journeys"
+    }
+    finally {
+        $env:JAVA_HOME = $previousJavaHome
+        $env:Path = $previousPath
+    }
+}
+
 Push-Location $repoRoot
 try {
+    if ($Action -eq "route") {
+        if (-not $Task) {
+            throw "The route action requires -Task."
+        }
+        Invoke-RepositoryScript -RelativePath "tools\route-android-task.ps1" `
+            -ArgumentList @("-Task", $Task)
+        return
+    }
+
+    if ($Action -eq "catalog") {
+        Invoke-RepositoryScript -RelativePath "tools\tests\Validate-FeatureCatalog.Tests.ps1"
+        $arguments = @()
+        if ($ReleaseCatalog) {
+            $arguments += "-Release"
+        }
+        Invoke-RepositoryScript -RelativePath "tools\validate-feature-catalog.ps1" `
+            -ArgumentList $arguments
+        return
+    }
+
     Initialize-AndroidEnvironment
 
     switch ($Action) {
@@ -267,6 +394,14 @@ try {
         }
         "emulator" {
             Start-Emulator
+        }
+        "e2e" {
+            Start-Emulator
+            foreach ($currentFlavor in Get-Flavors) {
+                $capitalizedFlavor = Get-CapitalizedFlavor $currentFlavor
+                Invoke-Gradle -Tasks @("install${capitalizedFlavor}Debug")
+                Invoke-Maestro -CurrentFlavor $currentFlavor
+            }
         }
         "run" {
             if ($Flavor -eq "all") {

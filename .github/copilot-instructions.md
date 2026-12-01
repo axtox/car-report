@@ -10,6 +10,8 @@
   legacy code. Do not copy provider/cursor or UI plumbing into the new architecture.
 - Read [AGENTS.md](../AGENTS.md), [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md), and
   [docs/DEVELOPMENT.md](../docs/DEVELOPMENT.md) before implementing a task.
+- Read [docs/AGENT-ROUTING.md](../docs/AGENT-ROUTING.md) and load
+  `efficient-agent-routing` for every task.
 - Load a matching skill from `.agents/skills` when one exists.
 
 ## Task protocol
@@ -26,6 +28,19 @@
    lint, and emulator checks.
 6. Do not mark a task done with a failing required check, unhandled migration path, or unexplained
    behavior change.
+
+## Token and context discipline
+
+- Route to the smallest capable agent/model. Deep reasoning is reserved for data, migration, sync,
+  security, and release risk, or for bounded escalation after a cheaper route fails.
+- P0 test design uses `android-test-architect`; routine fixture and test implementation stays with
+  `android-test-engineer`.
+- Prefer CLI/scripts for deterministic operations and return filtered results instead of raw logs.
+- Use targeted symbol/range reads; do not repeatedly scan or summarize the same files.
+- Reuse architecture, Gherkin, and traceability documents as indexed context.
+- Delegate only bounded independent work and never duplicate a delegated search.
+- Keep user-facing output concise but complete; never compress away failed checks, compatibility
+  risk, or the next required action.
 
 ## Target architecture
 

@@ -22,9 +22,17 @@ One sentence describing the user-visible or engineering result.
 
 ## Test-first evidence
 
+- Feature scenario IDs:
 - First focused unit/integration test:
 - Device journey, if required:
 - Existing regression suite affected:
+
+## Agent routing
+
+- Router result:
+- Preferred model tier and why:
+- Deterministic CLI or script work that must stay outside model context:
+- Review or escalation triggers:
 
 ## Scope
 
@@ -37,6 +45,7 @@ One sentence describing the user-visible or engineering result.
 - [ ] Focused tests fail before and pass after the change.
 - [ ] Relevant unit, lint, and flavor build checks pass.
 - [ ] Instrumented tests pass when Android behavior is involved.
+- [ ] Feature catalog and traceability are updated and validated.
 - [ ] No secret, generated artifact, or unrelated file changed.
 - [ ] Final report includes skipped checks and remaining risk.
 

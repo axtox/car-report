@@ -5,12 +5,17 @@ items must still meet the ready criteria in [TASK-TEMPLATE.md](TASK-TEMPLATE.md)
 
 ## 0. Characterization gate
 
+The canonical 80-scenario inventory is [qa/features](../qa/features/) and its automated
+traceability is `qa/traceability.json`. No production rewrite item can leave this gate until its
+affected `@P0` and `@P1` scenarios are automated.
+
 1. [x] Replace the retired JCenter-only color picker without behavior drift.
 2. [ ] Add fast local tests for calculator, recurrence, balancing, and report calculations.
    The recurrence suite is complete and now runs on the JVM in both flavors.
 3. Add CSV round-trip and malformed/legacy import fixtures.
 4. Snapshot database schemas and representative v2-v11 migration fixtures.
 5. Confirm expected behavior for both flavors on the API 36 emulator.
+6. Run the Maestro smoke journey on API 34 and promote it from non-gating infrastructure check.
 
 ## 1. Build and application foundation
 
@@ -54,3 +59,9 @@ restoration, and emulator coverage.
 3. Performance startup/list/navigation checks on the API 36 emulator.
 4. R8, APK/AAB size, FOSS dependency, privacy, signing, and release verification.
 5. Remove legacy Java/XML/UI/provider code only after the replacement and rollback criteria pass.
+
+## Agent routing for every item
+
+Run `tools\route-android-task.ps1` when creating the task. Use the economy test engineer for routine
+fixtures, the balanced test architect for P0 migration/sync/security characterization, and the deep
+reviewer before changing user data, compatibility, permissions, or release behavior.

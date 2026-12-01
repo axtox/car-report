@@ -34,6 +34,14 @@ powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 build
 powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 emulator
 powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 device
 powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 run -Flavor foss
+
+# Validate Gherkin/TestOps traceability or run the Playwright-like Android journeys.
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 catalog
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 e2e -Flavor foss
+
+# Select the smallest capable agent/model for a backlog task.
+powershell -ExecutionPolicy Bypass -File .\tools\route-android-task.ps1 `
+  -Task "Write characterization tests for CSV import"
 ```
 
 Use `-Flavor foss`, `-Flavor full`, or omit the default `-Flavor all` on verification commands.
@@ -112,6 +120,11 @@ Update them without replacing project-specific skills:
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 refresh
 ```
+
+Before delegating an Android task, run or follow
+[AGENT-ROUTING.md](AGENT-ROUTING.md). The custom agents prefer an economy model for bounded work,
+a balanced model for ordinary implementation, and a deep model only for data, migration, sync,
+security, or release review.
 
 Curated Google skills: `android-cli`, `agp-9-upgrade`,
 `migrate-xml-views-to-jetpack-compose`, `testing-setup`, `navigation-3`,

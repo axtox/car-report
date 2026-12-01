@@ -7,3 +7,7 @@ build
 *.iws
 local.properties
 Thumbs.db
+
+# Local test-runner state. `.maestro` flow sources remain tracked.
+.maestro/**/artifacts/
+.maestro/**/report.xml
