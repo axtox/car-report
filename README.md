@@ -32,16 +32,42 @@ _(This is a special FOSS version without Google Drive sync.)_
 
 ## Build
 
-The app uses gradle, so to build it just open a command line, switch to the app directory and
-execute one of the following commands.
+The project is being upgraded from a legacy Java/XML codebase to Kotlin and Jetpack Compose.
+Use the checked-in harness so Java, Gradle, Android SDK, skills, and emulator commands remain
+consistent. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) and [AGENTS.md](AGENTS.md).
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 doctor
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 build -Flavor foss
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 run -Flavor foss
+```
+
+For direct legacy Gradle use, run the wrapper from the repository root.
 
 ```
 # Full version
-gradle assembleFullRelease
+.\gradlew.bat assembleFullRelease
 
 # FOSS version
-gradle assembleFossRelease
+.\gradlew.bat assembleFossRelease
 ```
+
+## Copilot entry agents
+
+Choose one of two agents in the VS Code agent picker:
+
+- **Car Report Legacy** — cover and preserve current behavior before replacement.
+- **Car Report Feature** — refine an idea, create ready tasks, and deliver it with TDD.
+
+The planner, test, modernization, and review specialists are internal sub-agents. The selected
+entry agent routes to them automatically.
+
+## Regression testing
+
+Current behavior is cataloged as portable Gherkin in [qa/features](qa/features/). The test pyramid,
+TestOps traceability, Maestro journeys, GitHub Actions jobs, and TDD rules are documented in
+[docs/TEST-STRATEGY.md](docs/TEST-STRATEGY.md). Model and token-efficient agent routing is defined in
+[docs/AGENT-ROUTING.md](docs/AGENT-ROUTING.md).
 
 **Note:** It seems gradle will try to download the Google Play Services libraries in a FOSS build,
 although they are not used for compiling. If you don't have these libraries available, you need
