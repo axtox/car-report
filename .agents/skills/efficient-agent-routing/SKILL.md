@@ -14,7 +14,13 @@ Use the result as a preferred route, not permission to skip correctness:
 - `balanced`: multi-file feature work and ordinary Kotlin/Compose integration.
 - `deep`: migrations, user data, CSV/backup, sync/auth, permissions, security, or release review.
 
-Prefer repository agents with the matching route:
+The user starts with one of two entry agents:
+
+- `car-report-legacy` for `legacy-characterization`.
+- `car-report-feature` for idea refinement and `feature-tdd`.
+
+Keep the following specialists internal (`user-invocable: false`) and invoke them through the entry
+agent when the matching route is needed:
 
 - `android-task` for bounded general work and orchestration.
 - `android-test-engineer` for test creation and characterization.

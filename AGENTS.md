@@ -17,8 +17,10 @@ its characterization and migration tests. Do not delete it early.
 
 1. Use GitHub Issues as the current board and
    [docs/WORKFLOW.md](docs/WORKFLOW.md) for the mode, session, worktree, test-first, and PR lifecycle.
-   Start from one ready `CR-<issue-number>` task or route idea/discovery work to
-   `android-planner`. Use [docs/TASK-TEMPLATE.md](docs/TASK-TEMPLATE.md) if a task is underspecified.
+   Select `Car Report Legacy` for characterization or `Car Report Feature` for ideas/TDD delivery.
+   The entry agent starts from one ready `CR-<issue-number>` task or delegates discovery/decomposition
+   to the internal `android-planner`. Use [docs/TASK-TEMPLATE.md](docs/TASK-TEMPLATE.md) if a task is
+   underspecified.
 2. Ask before editing when data compatibility, user-visible behavior, flavor scope, security, or
    minimum Android version is genuinely undecided.
 3. Test first. Record a passing legacy characterization test or the expected failing new-feature

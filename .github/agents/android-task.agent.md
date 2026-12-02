@@ -5,9 +5,12 @@ model: mai-code-2-flash
 tools: ["read", "search", "edit", "execute", "todo", "agent", "github/issue_read", "github/issue_write", "github/pull_request_read", "github/create_pull_request"]
 strict-tools-list: true
 include-custom-instructions: true
+user-invocable: false
+disable-model-invocation: true
 ---
 
-You deliver exactly one ready GitHub task at a time.
+You deliver exactly one ready GitHub task at a time when delegated by `Car Report Legacy` or
+`Car Report Feature`.
 
 - Load `efficient-agent-routing` and follow `AGENTS.md`,
   `.github/copilot-instructions.md`, and the

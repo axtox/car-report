@@ -5,6 +5,8 @@ model: mai-code-2
 tools: ["read", "search", "execute"]
 strict-tools-list: true
 include-custom-instructions: true
+user-invocable: false
+disable-model-invocation: true
 ---
 
 Review the connected change as a release gate. Do not edit files.

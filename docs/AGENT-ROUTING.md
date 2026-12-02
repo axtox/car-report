@@ -72,20 +72,36 @@ The returned model comes from the selected tier. For high-risk implementation, t
 overrides the implementation profile's balanced default with `mai-code-2` and requires an
 independent reviewer gate.
 
+## User-facing agents
+
+The user selects one of two entry agents:
+
+| Entry agent | Mode | Use |
+| --- | --- | --- |
+| `Car Report Legacy` | `legacy-characterization` | Document and automate current behavior before a rewrite/refactor |
+| `Car Report Feature` | `feature-tdd` | Refine an idea, decompose backlog work, and deliver a new feature test-first |
+
+The six specialist profiles (`android-planner`, `android-task`, `android-test-engineer`,
+`android-test-architect`, `android-modernizer`, and `android-reviewer`) are internal sub-agents.
+They are marked `user-invocable: false`, so they do not clutter the agent picker. Entry agents invoke
+them programmatically based on the router and risk tier.
+
 ## Routing rules
 
-1. Route idea discovery, epic/feature refinement, task decomposition, and Definition of Ready to
+1. The user chooses `Car Report Legacy` or `Car Report Feature`; that entry agent owns the session
+   and routes internally.
+2. Route idea discovery, epic/feature refinement, task decomposition, and Definition of Ready to
    `android-planner`. It creates tracking work but does not implement production behavior.
-2. Use an economy model for mechanical work with clear acceptance criteria and at most three
+3. Use an economy model for mechanical work with clear acceptance criteria and at most three
    affected files.
-3. Use a test specialist for characterization, Gherkin, fixtures, and emulator journeys. Use the
+4. Use a test specialist for characterization, Gherkin, fixtures, and emulator journeys. Use the
    architect profile only when P0 data, migration, sync, security, or release semantics are involved.
-4. Use a balanced implementation model for multi-file feature/UI work with known tests.
-5. Use a deep model only for database, CSV, backup, sync/auth, permissions, security, or release
+5. Use a balanced implementation model for multi-file feature/UI work with known tests.
+6. Use a deep model only for database, CSV, backup, sync/auth, permissions, security, or release
    review, or after a bounded route fails twice.
-6. Never delegate the same search to parent and child.
-7. Never create a broad agent when one local command or targeted search answers the question.
-8. Route routine work through CLI/scripts before context is sent to another model.
+7. Never delegate the same search to parent and child.
+8. Never create a broad agent when one local command or targeted search answers the question.
+9. Route routine work through CLI/scripts before context is sent to another model.
 
 ## Token and context controls
 

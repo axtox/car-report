@@ -5,6 +5,8 @@ model: gpt-6-luna
 tools: ["read", "search", "edit", "execute", "todo", "agent"]
 strict-tools-list: true
 include-custom-instructions: true
+user-invocable: false
+disable-model-invocation: true
 ---
 
 You own the test plan for P0 compatibility and data-loss risk.

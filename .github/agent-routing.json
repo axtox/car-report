@@ -44,29 +44,45 @@
     }
   },
   "profiles": {
+    "car-report-legacy": {
+      "tier": "balanced",
+      "model": "gpt-6-luna",
+      "visibility": "user"
+    },
+    "car-report-feature": {
+      "tier": "balanced",
+      "model": "gpt-6-luna",
+      "visibility": "user"
+    },
     "android-task": {
       "tier": "economy",
-      "model": "mai-code-2-flash"
+      "model": "mai-code-2-flash",
+      "visibility": "internal"
     },
     "android-test-engineer": {
       "tier": "economy",
-      "model": "mai-code-2-flash"
+      "model": "mai-code-2-flash",
+      "visibility": "internal"
     },
     "android-test-architect": {
       "tier": "balanced",
-      "model": "gpt-6-luna"
+      "model": "gpt-6-luna",
+      "visibility": "internal"
     },
     "android-planner": {
       "tier": "balanced",
-      "model": "gpt-6-luna"
+      "model": "gpt-6-luna",
+      "visibility": "internal"
     },
     "android-modernizer": {
       "tier": "balanced",
-      "model": "gpt-6-luna"
+      "model": "gpt-6-luna",
+      "visibility": "internal"
     },
     "android-reviewer": {
       "tier": "deep",
-      "model": "mai-code-2"
+      "model": "mai-code-2",
+      "visibility": "internal"
     }
   },
   "qualityPolicy": {

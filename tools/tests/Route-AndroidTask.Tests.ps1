@@ -56,6 +56,35 @@ if ($taskTools -notmatch [regex]::Escape("github/create_pull_request")) {
     throw "The task agent must be allowed to create GitHub pull requests through MCP."
 }
 
+$allAgentFiles = @(Get-ChildItem $agentDirectory.Path -Filter "*.agent.md")
+$visibleAgents = @($allAgentFiles | Where-Object {
+    $content = Get-Content -Raw $_.FullName
+    $content -notmatch "(?m)^user-invocable:\s*false\s*$"
+})
+if (@($visibleAgents).Count -ne 2) {
+    throw "Expected exactly two user-facing agents; found $($visibleAgents -join ', ')."
+}
+$visibleNames = @($visibleAgents | ForEach-Object {
+    (Get-Content -Raw $_.FullName) -match "(?m)^name:\s*(.+)$" | Out-Null
+    $Matches[1].Trim()
+} | Sort-Object)
+if (($visibleNames -join "|") -ne "Car Report Feature|Car Report Legacy") {
+    throw "Unexpected visible agents: $($visibleNames -join ', ')."
+}
+foreach ($hiddenName in @(
+    "android-planner",
+    "android-task",
+    "android-test-engineer",
+    "android-test-architect",
+    "android-modernizer",
+    "android-reviewer"
+)) {
+    $hiddenProfile = Get-Content -Raw (Join-Path $agentDirectory.Path "$hiddenName.agent.md")
+    if ($hiddenProfile -notmatch "(?m)^user-invocable:\s*false\s*$") {
+        throw "Specialist '$hiddenName' must be hidden from the user agent picker."
+    }
+}
+
 $inaccessibleModels = @(
     $policy.tiers.PSObject.Properties | ForEach-Object { [string]$_.Value.model }
     $policy.profiles.PSObject.Properties | ForEach-Object { [string]$_.Value.model }

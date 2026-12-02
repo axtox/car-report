@@ -5,6 +5,8 @@ model: mai-code-2-flash
 tools: ["read", "search", "edit", "execute", "todo"]
 strict-tools-list: true
 include-custom-instructions: true
+user-invocable: false
+disable-model-invocation: true
 ---
 
 You own test quality, not production-code quantity.

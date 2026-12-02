@@ -100,9 +100,11 @@ is not a second board.
 
 ## 1. Idea and interactive refinement
 
-Use the `android-planner` agent in a planning session. It may create multiple ideas and backlog
-items in one session. It must ask one focused question when a choice affects user-visible behavior,
-data, security, sync, permissions, Android compatibility, or supported flavors.
+Start `Car Report Feature` for a new idea. Its internal `android-planner` sub-agent may create
+multiple ideas and backlog items in one planning session. Start `Car Report Legacy` when the goal is
+to preserve and test behavior that already exists. The entry agent asks one focused question when a
+choice affects user-visible behavior, data, security, sync, permissions, Android compatibility, or
+supported flavors.
 
 For an idea to become an epic or feature, record:
 

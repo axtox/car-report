@@ -142,7 +142,8 @@ powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 refresh
 Before delegating an Android task, run or follow
 [AGENT-ROUTING.md](AGENT-ROUTING.md). The custom agents prefer an economy model for bounded work,
 a balanced model for ordinary implementation, and a deep model only for data, migration, sync,
-security, or release review.
+security, or release review. Users select only `Car Report Legacy` or `Car Report Feature`; the
+specialist model routing stays internal.
 
 Curated Google skills: `android-cli`, `agp-9-upgrade`,
 `migrate-xml-views-to-jetpack-compose`, `testing-setup`, `navigation-3`,

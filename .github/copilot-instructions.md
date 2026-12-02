@@ -19,7 +19,8 @@
 1. Restate the requested outcome and inspect all affected callers, tests, resources, and flavor
    overrides.
 2. Follow [docs/WORKFLOW.md](../docs/WORKFLOW.md). Use GitHub Issues for the board, `android-planner`
-   for idea/refinement/decomposition, and one implementation session/worktree per ready task.
+   internally for idea/refinement/decomposition, and one implementation session/worktree per ready
+   task. The only user-facing entries are `Car Report Legacy` and `Car Report Feature`.
 3. Treat a task as not ready when acceptance criteria, data compatibility, flavor scope, or
    platform behavior is ambiguous. Ask one focused question before editing.
 4. If more than one materially different implementation affects user data, public behavior,
