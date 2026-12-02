@@ -37,11 +37,24 @@ function Assert-Route {
 }
 
 Assert-Route -Task "Correct a typo in the task template" -Agent "android-task" -Tier "economy" -Model "mai-code-2-flash"
+Assert-Route -Task "Describe an idea, refine the outcome, and decompose it into an epic, feature, and backlog tasks" -Agent "android-planner" -Tier "balanced" -Model "gpt-6-luna"
+Assert-Route -Task "Plan a new feature and its task breakdown" -Agent "android-planner" -Tier "balanced" -Model "gpt-6-luna"
 Assert-Route -Task "Write characterization unit tests for calculator conversions" -Agent "android-test-engineer" -Tier "economy" -Model "mai-code-2-flash"
+Assert-Route -Task "Write a unit test plan for calculator conversions" -Agent "android-test-engineer" -Tier "economy" -Model "mai-code-2-flash"
 Assert-Route -Task "Design P0 migration and backup tests for CSV restore" -Agent "android-test-architect" -Tier "balanced" -Model "gpt-6-luna"
 Assert-Route -Task "Implement a Compose screen with a ViewModel and navigation" -Agent "android-modernizer" -Tier "balanced" -Model "gpt-6-luna"
 Assert-Route -Task "Migrate Room v11 through Room 3 while preserving every historical database upgrade" -Agent "android-modernizer" -Tier "deep" -Model "mai-code-2"
 Assert-Route -Task "Review exported intents and database backup for a data loss or security regression" -Agent "android-reviewer" -Tier "deep" -Model "mai-code-2"
+
+$agentDirectory = Resolve-Path (Join-Path (Join-Path $repoRoot ".github") "agents")
+$plannerTools = Get-Content -Raw (Join-Path $agentDirectory.Path "android-planner.agent.md")
+$taskTools = Get-Content -Raw (Join-Path $agentDirectory.Path "android-task.agent.md")
+if ($plannerTools -notmatch [regex]::Escape("github/issue_write")) {
+    throw "The planner agent must be allowed to create and update GitHub issues through MCP."
+}
+if ($taskTools -notmatch [regex]::Escape("github/create_pull_request")) {
+    throw "The task agent must be allowed to create GitHub pull requests through MCP."
+}
 
 $inaccessibleModels = @(
     $policy.tiers.PSObject.Properties | ForEach-Object { [string]$_.Value.model }

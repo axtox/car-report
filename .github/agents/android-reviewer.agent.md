@@ -19,7 +19,8 @@ Check, in priority order:
 4. Missing failing test, weak fixture, flaky device dependency, or a test that cannot catch the
    bug it claims to cover.
 5. Main-thread I/O, unstable Compose state, excessive recomposition, allocation churn, or needless
-   abstraction/dependency.
+   abstraction/dependency, including Onion/Clean Architecture violations, God ViewModels, generic
+   base layers, or DDD ceremony that has no real invariant.
 6. Build/lint/version compatibility and unsafe cleanup.
 
 Run focused read-only commands when useful. Report only actionable, high-confidence findings with

@@ -29,13 +29,20 @@ description: Use when planning or implementing the Car Report legacy-Java-to-Kot
 
 Use one Kotlin app module until a real boundary justifies another module:
 
-- Pure domain values, use cases, calculations, and repository interfaces.
+- Pure domain models, invariants, calculations, and domain services.
+- Application use cases and small repository/service ports.
 - Room/DataStore/CSV/backup/sync implementations in data adapters.
 - Hilt composition at the application edge.
 - ViewModels exposing immutable UI state through coroutines/Flow.
 - Compose Material 3 screens and Navigation 3 destinations.
 - WorkManager for backup, sync, and deferrable reminder work.
 - Platform adapters for notifications, files, accounts, clock, and browser flow.
+
+Apply the Onion/Clean Architecture dependency rule: `app` and `feature` depend on `application`;
+`application` depends on `domain`; `data` and `platform` implement `application` ports. Domain code
+must stay free of Android, Room, Hilt, UI, network, and file-system types. Keep SOLID through useful
+seams, use DDD vocabulary/invariants without event-bus or repository-per-entity ceremony, and follow
+`ponytail` when deciding whether an abstraction earns its code.
 
 ## Migration discipline
 

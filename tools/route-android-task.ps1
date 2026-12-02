@@ -15,6 +15,7 @@ $policy = Get-Content -Raw $policyPath | ConvertFrom-Json
 $taskText = $Task.ToLowerInvariant()
 
 $reviewPattern = "\breview\b|\baudit\b|\bcode review\b|\bcheck (the )?(diff|pr)\b"
+$planningPattern = "\bidea\b|\bbacklog\b|\bepic(s)?\b|\bdecompos(e|ition)\b|\brefin(e|ement)\b|\bdefinition of ready\b|\bdiscover(y)?\b|\bplan (a|an|this|the) (new )?(feature|epic|idea|backlog)\b|\btask breakdown\b|\bnew feature\b|\bfeature request\b"
 $testPattern = "\btest(s|ing)?\b|\bcharacteriz(e|ation)\b|\btdd\b|\bgherkin\b|\bfixture\b|\bcoverage\b"
 $deepPattern = "\bmigration\b|\bmigrate\b|\bdatabase\b|\broom\b|\bschema\b|\bcsv\b|\bbackup\b|\brestore\b|\bsync(hronization)?\b|\bauth(entication)?\b|\bsecurity\b|\bpermission(s)?\b|\bintent(s)?\b|\bdata loss\b|\bdestructive\b|\bgoogle drive\b|\brelease-critical\b"
 $balancedPattern = "\bcompose\b|\bviewmodel\b|\bnavigation\b|\bworkmanager\b|\bfeature\b|\brefactor\b|\bkotlin\b|\bmulti-file\b|\bintegration\b|\bdebug\b|\bperformance\b"
@@ -23,7 +24,11 @@ $tier = "economy"
 $agent = "android-task"
 $reason = "Bounded, low-risk work can use the smallest capable routing profile."
 
-if ($taskText -match $reviewPattern) {
+if ($taskText -match $planningPattern) {
+    $tier = "balanced"
+    $agent = "android-planner"
+    $reason = "Idea refinement and task decomposition need product, dependency, and acceptance-criteria reasoning."
+} elseif ($taskText -match $reviewPattern) {
     $tier = if ($taskText -match $deepPattern) { "deep" } else { "balanced" }
     $agent = "android-reviewer"
     $reason = "Review work uses an independent profile; risk keywords select the deep profile."

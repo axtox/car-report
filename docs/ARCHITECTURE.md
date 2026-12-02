@@ -45,16 +45,37 @@ compatibility reference only until its callers are migrated.
 
 ## Target architecture
 
-The first rewrite target remains one `app` module:
+Use an Onion/Clean Architecture dependency rule, adapted to Android rather than copying C# project
+ceremony. The first rewrite target remains one `app` module:
 
 ```text
 me.kuehle.carreport
   app/          Application, activity, Hilt composition, navigation
-  domain/       entities, value types, repository interfaces, use cases, calculations
-  data/         Room, DataStore, CSV codecs, backup and sync implementations
-  feature/      state holders and Compose screens by user capability
+  feature/      ViewModels, immutable UI state, Compose screens by user capability
+  application/  use cases, transaction boundaries, repository and service ports
+  domain/       entities, value types, invariants, calculations, domain services
+  data/         Room, DataStore, CSV, backup, and sync adapter implementations
   platform/     notifications, storage, clock, work, account/browser adapters
 ```
+
+Dependencies point inward:
+
+```text
+app / feature / data / platform
+                ↓
+            application
+                ↓
+              domain
+```
+
+- `domain` has no Android, Room, DataStore, Hilt, network, UI, or file-system dependency.
+- `application` depends on `domain` and defines small ports for persistence, clock, files,
+  notifications, sync, and other infrastructure.
+- `feature` ViewModels call application use cases and map results to immutable UI state. They do not
+  query Room or sync providers directly.
+- `data` and `platform` implement application ports. Flavor-specific implementations stay in
+  `src/foss` and `src/full`.
+- `app` is the composition root: Hilt bindings, navigation, workers, and Android entry points.
 
 Use:
 
@@ -68,6 +89,51 @@ Use:
 
 Only split modules when build-time isolation or a verified dependency direction requires it. The
 rewrite does not need Kotlin Multiplatform, a reactive framework, or a custom navigation framework.
+
+## SOLID and DDD rules
+
+Use SOLID through concrete seams that improve replacement and testability:
+
+- Single responsibility: one class owns one change reason; a ViewModel does not become a service
+  container.
+- Open/closed: extend provider or calculation behavior through small ports rather than branching in
+  unrelated callers.
+- Liskov: adapter implementations honor the same contract and typed error semantics.
+- Interface segregation: prefer one-purpose ports such as `FuelRepository` or
+  `BackupFileStore` over a repository with unrelated operations.
+- Dependency inversion: use cases depend on ports; Room, WorkManager, WebDAV, Dropbox, and Android
+  framework types depend on the application/domain boundary.
+
+Use DDD where the language and invariants are real:
+
+- Keep the existing vocabulary: car, refueling, other cost, reminder, report, backup, and
+  synchronization.
+- Model durable invariants as entities, immutable value types, and domain services. Examples
+  include fuel quantities, odometer readings, monetary amounts, recurrence, and balancing rules.
+- Treat a consistency boundary as an aggregate only when several values must change together.
+- Define repositories for aggregate roots, not for every Room entity.
+- Use domain events or messages only when they replace a real coupling or cross-boundary side
+  effect. Do not add event buses, generic command mediators, or mapping frameworks speculatively.
+
+## Clean code and reuse
+
+Apply the Ponytail rule: the smallest complete design wins after the behavior and boundary are
+understood.
+
+- Prefer composition, pure functions, immutable state, and intent-revealing names.
+- Keep use cases and test fixtures focused; extract a helper only when it removes repeated logic or
+  owns a real invariant.
+- Do not add `BaseRepository`, generic managers, reflection mappers, marker abstractions, or a
+  layer/class that only forwards calls.
+- Keep Android DTOs, Room entities, and provider data outside the domain. Map explicitly at adapter
+  boundaries.
+- Return typed outcomes/errors from adapters; never hide failure with broad catches or empty
+  fallback data.
+- Prefer fake ports and representative fixtures in tests over mocks of implementation details.
+- A larger abstraction is allowed only when a compatibility boundary, flavor isolation, migration,
+  or tested replacement requirement makes it necessary.
+
+The target is readable, reusable business code—not maximum layering or framework imitation.
 
 ## High-risk compatibility areas
 

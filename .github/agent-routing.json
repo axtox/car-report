@@ -20,6 +20,7 @@
       "maxWorkingFiles": 8,
       "maxReplyBullets": 8,
       "useFor": [
+        "idea, epic, and feature task planning",
         "multi-file feature work",
         "Kotlin and Compose implementation",
         "navigation and ViewModel wiring",
@@ -52,6 +53,10 @@
       "model": "mai-code-2-flash"
     },
     "android-test-architect": {
+      "tier": "balanced",
+      "model": "gpt-6-luna"
+    },
+    "android-planner": {
       "tier": "balanced",
       "model": "gpt-6-luna"
     },

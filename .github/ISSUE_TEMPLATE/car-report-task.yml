@@ -1,0 +1,182 @@
+name: Car Report work item
+description: Refine an idea or define a ready epic, feature, or task for Car Report.
+title: "[TASK] "
+labels: []
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for provider-portable work. `CR` means Car Report; after submission, use
+        `CR-<issue-number>`, where the number is the assigned GitHub issue. Complete every field needed
+        for the selected work-item type.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Work item type
+      options:
+        - Idea
+        - Epic
+        - Feature
+        - Task
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Workflow mode
+      description: Choose legacy behavior characterization or test-first new-feature delivery.
+      options:
+        - feature-tdd
+        - legacy-characterization
+    validations:
+      required: true
+
+  - type: input
+    id: parent
+    attributes:
+      label: Parent work item
+      description: Epic or feature issue URL/ID. Leave empty only for a top-level idea or epic.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What user or engineering problem is being solved, and what is explicitly not part of it?
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Observable outcome
+      description: One sentence describing the result an approver can observe.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Use finite, testable criteria. Include failure and edge cases.
+      placeholder: |
+        - [ ] Result 1
+        - [ ] Result 2
+        - [ ] Required failure or edge case
+    validations:
+      required: true
+
+  - type: dropdown
+    id: flavor
+    attributes:
+      label: Product flavor
+      options:
+        - foss
+        - full
+        - both
+        - harness only
+    validations:
+      required: true
+
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility and safety scope
+      description: Cover data/schema, CSV/backup, Android versions, permissions, accessibility, localization, sync, and security.
+      placeholder: |
+        Data/schema/format:
+        Existing behavior:
+        Android versions/devices:
+        Offline/permission/accessibility/localization/sync impact:
+    validations:
+      required: true
+
+  - type: textarea
+    id: testPlan
+    attributes:
+      label: Test-first plan
+      description: List Gherkin IDs, the first focused test, its expected failing/passing result, and unit/integration/device coverage.
+      placeholder: |
+        Feature scenario IDs:
+        First test:
+        Expected result in this mode:
+        Unit/integration:
+        Device/E2E, if required:
+    validations:
+      required: true
+
+  - type: textarea
+    id: architecture
+    attributes:
+      label: Architecture boundary
+      description: Name the domain rule/use case, affected port, and outer adapters. Leave blank only for harness/docs work.
+      placeholder: |
+        Domain/application responsibility:
+        Port:
+        UI/data/platform adapter:
+
+  - type: textarea
+    id: decomposition
+    attributes:
+      label: Scope and decomposition
+      description: For an epic/feature, list proposed child tasks. For a task, list in/out scope and dependencies.
+      placeholder: |
+        In:
+        Out:
+        Child tasks / dependencies:
+
+  - type: textarea
+    id: openDecisions
+    attributes:
+      label: Open decisions
+      description: List only decisions that change product behavior, user data, security, compatibility, or supported Android versions.
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P0
+        - P1
+        - P2
+      default: 1
+    validations:
+      required: true
+
+  - type: textarea
+    id: route
+    attributes:
+      label: Agent routing
+      description: Record the route result, preferred model tier, deterministic work, and review/escalation triggers.
+
+  - type: textarea
+    id: portability
+    attributes:
+      label: Future tracker mapping
+      description: Optional external IDs or fields needed for Azure DevOps or another tracker.
+
+  - type: textarea
+    id: delivery
+    attributes:
+      label: Branch and pull request
+      description: Add the task branch before implementation and the merged PR ID/URL after user approval and merge.
+      placeholder: |
+        Branch:
+        Pull request:
+        Merge state/date:
+
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Definition of Ready
+      description: A task must be complete in all applicable boxes before moving to a task session.
+      options:
+        - label: Outcome and acceptance criteria are finite and testable.
+        - label: Material behavior, data, security, flavor, and Android decisions are resolved or explicitly approved.
+        - label: Test-first evidence and affected verification layers are defined.
+        - label: The architecture dependency direction and necessary ports are identified without speculative layers.
+        - label: Dependencies and parent work item are linked.
+        - label: Scope is one self-contained pull request and is not split into trivial changes.
+        - label: The model tier and review/escalation triggers are recorded.

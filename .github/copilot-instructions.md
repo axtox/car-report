@@ -18,15 +18,24 @@
 
 1. Restate the requested outcome and inspect all affected callers, tests, resources, and flavor
    overrides.
-2. Treat a task as not ready when acceptance criteria, data compatibility, flavor scope, or
+2. Follow [docs/WORKFLOW.md](../docs/WORKFLOW.md). Use GitHub Issues for the board, `android-planner`
+   for idea/refinement/decomposition, and one implementation session/worktree per ready task.
+3. Treat a task as not ready when acceptance criteria, data compatibility, flavor scope, or
    platform behavior is ambiguous. Ask one focused question before editing.
-3. If more than one materially different implementation affects user data, public behavior,
+4. If more than one materially different implementation affects user data, public behavior,
    security, or migration risk, present the two options and recommend one.
-4. Start behavior changes with a focused failing test. For rewrites, characterize the legacy
-   result before replacing it.
-5. Make the smallest complete change, then run focused tests followed by the relevant flavor,
+5. Production work must use a `task/CR-<number>-<short-title>` branch. Record a passing legacy
+   characterization test or the expected failing new-feature test before production edits.
+6. Make the smallest complete change, then run focused tests followed by the relevant flavor,
    lint, and emulator checks.
-6. Do not mark a task done with a failing required check, unhandled migration path, or unexplained
+7. Split work into coherent commit candidates. Before every commit, run focused tests, unit tests,
+   and a build; show the exact files and generated message; wait for explicit user approval. Never
+   auto-stage unrelated files or auto-commit.
+8. Run lint and applicable integration, device, E2E, and catalog gates when the feature is ready
+   for review, not on every commit.
+9. Create the PR through GitHub MCP with the repository template, wait for the user's approval and
+   merge, and add the merged PR ID/URL to the task. Do not merge automatically.
+10. Do not mark a task done with a failing required check, unhandled migration path, or unexplained
    behavior change.
 
 ## Token and context discipline
@@ -46,8 +55,15 @@
 
 - Start as a single app module. Add modules only when a completed feature requires an actual
   dependency boundary.
+- Follow the Onion/Clean Architecture dependency rule in
+  [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md): `app`/`feature` -> `application` -> `domain`, while
+  `data`/`platform` implement application ports. Domain code has no Android, Room, Hilt, UI, network,
+  or storage dependency.
 - Use Kotlin, coroutines/Flow, Compose Material 3, state-owning ViewModels, repository interfaces,
   Room, Hilt, Navigation 3, WorkManager, and DataStore.
+- Apply SOLID, meaningful DDD values/invariants, and clean code. Load `ponytail`; do not add
+  forwarding layers, generic bases, repositories-per-entity, event buses, or mapping frameworks
+  without a tested compatibility or dependency boundary.
 - Put deterministic business rules in pure Kotlin. Keep Android framework objects at the edges.
 - Prefer fake implementations over mocks for repository and sync contracts.
 - Do not perform database work on the main thread.
@@ -66,6 +82,9 @@
   - `powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 build`
 - Device behavior requires `device`; UI journeys also require an emulator smoke test with `run`.
 - Run both flavors unless the task explicitly and safely targets one flavor.
+- Use `tools\workflow-harness.ps1` for branch isolation, test-first evidence, review verification,
+  approval-gated commit candidates, review verification, PR body generation, and post-merge
+  completion.
 
 ## Safety
 

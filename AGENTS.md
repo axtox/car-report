@@ -15,15 +15,24 @@ its characterization and migration tests. Do not delete it early.
 
 ## How to work
 
-1. Start from one ready backlog task. Use
-   [docs/TASK-TEMPLATE.md](docs/TASK-TEMPLATE.md) if the task is underspecified.
+1. Use GitHub Issues as the current board and
+   [docs/WORKFLOW.md](docs/WORKFLOW.md) for the mode, session, worktree, test-first, and PR lifecycle.
+   Start from one ready `CR-<issue-number>` task or route idea/discovery work to
+   `android-planner`. Use [docs/TASK-TEMPLATE.md](docs/TASK-TEMPLATE.md) if a task is underspecified.
 2. Ask before editing when data compatibility, user-visible behavior, flavor scope, security, or
    minimum Android version is genuinely undecided.
-3. Test first. Add a focused failing test, implement the smallest complete change, and verify the
-   relevant flavor or both flavors.
+3. Test first. Record a passing legacy characterization test or the expected failing new-feature
+   test, implement the smallest complete change, and verify the relevant flavor or both flavors.
 4. Classify work through [docs/AGENT-ROUTING.md](docs/AGENT-ROUTING.md) so simple work uses an
    economy route and data/security/release work gets the required review.
-5. Use the repository harness instead of recreating setup commands.
+5. Production work must run in a `task/CR-<number>-<short-title>` branch in a dedicated task
+   session/worktree. Record test-first evidence before implementation.
+6. Build coherent commit candidates, then show the user the exact diff and prepared commit message.
+   Never commit until the user explicitly approves the candidate. Run focused tests, unit tests,
+   and a build after the final edit for every commit.
+7. Run lint and applicable integration, device, E2E, and catalog checks only when the feature is
+   ready for review, then rerun them after review fixes.
+8. Use the repository harness instead of recreating setup commands.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 doctor
@@ -37,6 +46,7 @@ powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 run -Flavor
 - [Architecture and reusable code](docs/ARCHITECTURE.md)
 - [Toolchain and testing](docs/DEVELOPMENT.md)
 - [Regression and TDD strategy](docs/TEST-STRATEGY.md)
+- [Delivery modes, board, session, branch, and PR workflow](docs/WORKFLOW.md)
 - [Gherkin catalog](qa/README.md)
 - [Rewrite backlog slices](docs/REWRITE-BACKLOG.md)
 - [Scrum task contract](docs/TASK-TEMPLATE.md)
@@ -49,7 +59,14 @@ powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 run -Flavor
 
 - Acceptance criteria are satisfied without unrelated behavior changes.
 - A new behavior has a failing-then-passing test or a documented characterization test.
+- Test-first evidence, branch, and issue/PR identity match the selected workflow mode.
 - Required unit tests, flavor builds, lint, and device tests succeed.
+- Every commit was based on user-approved files and a green focused/unit/build candidate.
+- Required review-only integration, device, E2E, and catalog checks succeeded when applicable.
 - Both flavors remain buildable when shared code changes.
 - Database, CSV, backup, sync, reminder, or permission changes include compatibility tests.
 - The final report names commands run, what was not checked, and any remaining risk.
+- Production code follows the dependency rule and SOLID/DDD/Ponytail guidance in
+  [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); no layer or abstraction exists without a real
+  boundary, invariant, flavor, migration, or reuse requirement.
+- The user approved and merged the PR before the task is marked done.

@@ -42,10 +42,27 @@ powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 e2e -Flavor
 # Select the smallest capable agent/model for a backlog task.
 powershell -ExecutionPolicy Bypass -File .\tools\route-android-task.ps1 `
   -Task "Write characterization tests for CSV import"
+
+# Start one isolated task worktree and read the workflow stage guide.
+powershell -ExecutionPolicy Bypass -File .\tools\workflow-harness.ps1 guide `
+  -Mode feature-tdd -Stage test-first
+powershell -ExecutionPolicy Bypass -File .\tools\workflow-harness.ps1 start `
+  -TaskId CR-123 -Title "Add fuel summary and tests" -Mode feature-tdd
+
+# Show the files and ready message for one tested commit; never commits automatically.
+powershell -ExecutionPolicy Bypass -File .\tools\workflow-harness.ps1 commit-plan `
+  -TaskId CR-123 -Mode feature-tdd -CommitMessage "Add fuel summary state" -AsJson
 ```
 
 Use `-Flavor foss`, `-Flavor full`, or omit the default `-Flavor all` on verification commands.
 Launch accepts one flavor only.
+
+GitHub Issues is the task board. A planning session refines epics/features and creates ready task
+issues through MCP. Each implementation task receives a `task/CR-<number>-<short-title>` branch and
+a separate Copilot session/worktree. The task stays in the same session through review fixes, while
+the planner session may start the next independent task. See [WORKFLOW.md](WORKFLOW.md) for the
+legacy-characterization and feature-TDD modes, approval-gated commits, evidence commands, PR
+creation, and completion gate.
 
 ## Rewrite baseline
 
@@ -87,8 +104,9 @@ decision before raising it; Android's current empty Compose template defaults to
 - Lint passes for both flavors. Legacy missing translations remain visible as warnings.
 - The FOSS app installs, launches, and renders the replacement color picker on Android 16.
 
-`doctor` means the machine toolchain is ready. `build`, `unit`, `lint`, `device`, and `run` are the
-application gates and are expected to succeed before a task is complete.
+`doctor` means the machine toolchain is ready. Each approved commit requires passing focused tests,
+the unit suite, and a build. Final review also requires lint plus applicable integration, device,
+E2E, and catalog gates.
 
 ## Testing strategy
 

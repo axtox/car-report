@@ -51,14 +51,35 @@ powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 catalog -Re
 Before changing a production slice:
 
 1. Select its Gherkin scenarios or add a missing scenario.
-2. Add a failing characterization test for the legacy implementation.
-3. Implement the replacement behind the smallest compatible boundary.
+2. In `legacy-characterization`, add a passing characterization test for the existing result. In
+   `feature-tdd`, add an acceptance test that fails for the expected missing behavior.
+3. Record the required first result, then implement the replacement or feature behind the smallest
+   compatible boundary.
 4. Keep legacy and replacement implementations comparable until the test set is green.
 5. Run the affected JVM/integration/UI/E2E gates and both flavors.
 6. Mark the scenario `@automated`, add traceability, and only then remove the legacy path.
 
 For data-loss-sensitive work, add a rollback test as part of the same task. A green compile is not a
 characterization result.
+
+## Commit and review cadence
+
+Tests are tiered to the decision being made:
+
+| Moment | Required evidence |
+| --- | --- |
+| Before each commit | Affected focused test, fast JVM/unit suite, and both-flavor build |
+| Feature ready for review | The same fast gates on the final committed tree, lint, and applicable integration tests |
+| Android behavior ready for review | Instrumented/device evidence and Maestro only for a high-value journey |
+| Catalog changed | Feature-catalog validation and scenario traceability |
+
+`workflow-harness.ps1 commit-plan` refuses to approve a commit when code changed after any required
+check and never creates the commit itself. The user reviews the exact diff and message before the
+agent commits.
+
+Draft pull requests run the fast CI job. Integration/device/E2E jobs run when the PR is marked ready
+for review, on scheduled runs, and on protected-branch/tag events. This keeps feedback fast without
+making every approved commit wait for the emulator-heavy suite.
 
 ## External synchronization
 

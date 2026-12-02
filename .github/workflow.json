@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "tracking": {
+    "defaultProvider": "github-issues",
+    "taskIdFormat": "CR-<issue-number>",
+    "portableFields": [
+      "title",
+      "kind",
+      "mode",
+      "outcome",
+      "acceptanceCriteria",
+      "flavors",
+      "compatibility",
+      "architectureBoundary",
+      "testPlan",
+      "dependencies",
+      "openQuestions",
+      "agentRoute",
+      "branch",
+      "pullRequest"
+    ],
+    "providerFields": {
+      "github": {
+        "workItem": "issue",
+        "hierarchy": "sub-issues",
+        "completionKeyword": "Closes #<issue-number>"
+      },
+      "azureDevOps": {
+        "workItem": "work-item",
+        "hierarchy": "parent-child",
+        "completionKeyword": "external integration mapping"
+      }
+    }
+  },
+  "modes": {
+    "legacy-characterization": {
+      "purpose": "Capture and automate behavior that already exists before modernization or replacement.",
+      "testFirstResult": "passed",
+      "productionPolicy": "Do not change production behavior in the characterization PR unless a separately accepted fix is part of the task."
+    },
+    "feature-tdd": {
+      "purpose": "Define and verify a new user or engineering behavior with a failing test before implementation.",
+      "testFirstResult": "failed",
+      "productionPolicy": "The first test must fail for the expected missing behavior before production code is changed."
+    }
+  },
+  "board": {
+    "statuses": [
+      "Backlog",
+      "Refining",
+      "Ready",
+      "Blocked",
+      "In progress",
+      "In review",
+      "Done"
+    ],
+    "sourceOfTruth": "GitHub Issues and the linked GitHub Project",
+    "localEvidence": "build/reports/workflow/<task-id>.json"
+  },
+  "stages": {
+    "idea": {
+      "purpose": "Clarify the problem, affected users, desired outcome, and non-goals.",
+      "exit": "The requested outcome and material unknowns are written down.",
+      "next": "decomposition"
+    },
+    "decomposition": {
+      "purpose": "Create one epic or feature and the smallest set of self-contained task PRs.",
+      "exit": "Each task has one outcome, finite acceptance criteria, dependencies, and no unresolved product decision.",
+      "next": "ready"
+    },
+    "ready": {
+      "purpose": "Confirm Definition of Ready and publish the task in the tracking system.",
+      "exit": "The task has a stable tracking ID, mode, flavor/data/security scope, test plan, and route.",
+      "next": "test-first"
+    },
+    "test-first": {
+      "purpose": "Record executable evidence before production implementation.",
+      "exit": "Legacy behavior passes a characterization test, or a new-feature test fails for the intended missing behavior.",
+      "next": "implementation"
+    },
+    "implementation": {
+      "purpose": "Implement coherent vertical increments through existing boundaries and present tested commit candidates for user approval.",
+      "exit": "Each approved commit has passing focused/unit/build evidence and no post-test edits.",
+      "next": "verification"
+    },
+    "verification": {
+      "purpose": "Run final lint and applicable integration, device, E2E, and catalog gates on the review candidate.",
+      "exit": "Every review check is green or the task returns to implementation.",
+      "next": "review"
+    },
+    "review": {
+      "purpose": "Create a pull request and wait for approval and merge.",
+      "exit": "The user approves and the linked pull request is merged.",
+      "next": "done"
+    },
+    "done": {
+      "purpose": "Synchronize the merged PR with the task record.",
+      "exit": "The tracking task is closed and stores the pull request ID or URL.",
+      "next": null
+    }
+  },
+  "branch": {
+    "prefix": "task",
+    "pattern": "task/<task-id>-<short-title>",
+    "maxSlugLength": 48
+  },
+  "sessions": {
+    "strategy": "one-session-and-worktree-per-task",
+    "planningSession": "May create and refine multiple independent ideas and ready tasks.",
+    "implementationSession": "Owns exactly one task branch and one linked tracking ID.",
+    "commitPolicy": "Create tested coherent commit candidates, present files and message, and wait for explicit user approval before each commit.",
+    "parallelWork": "Start another task only when it is independent of an open pull request or explicitly stacked.",
+    "reviewReturn": "Use the original task session and worktree for review fixes."
+  },
+  "requiredChecks": [
+    "focused-test",
+    "unit",
+    "lint",
+    "build"
+  ],
+  "optionalChecks": [
+    "integration",
+    "device",
+    "e2e",
+    "catalog"
+  ],
+  "commits": {
+    "autoCommit": false,
+    "requiresUserApproval": true,
+    "requiredChecks": [
+      "focused-test",
+      "unit",
+      "build"
+    ],
+    "messageFormat": "<task-id>: <coherent-change>",
+    "coAuthor": "Copilot <223556219+Copilot@users.noreply.github.com>",
+    "policy": "Create no commit until the user reviews the exact diff and approves the files and ready message. Repeat the fast checks after any later edit."
+  },
+  "pullRequest": {
+    "headings": [
+      "Summary:",
+      "What's new:",
+      "Task Id and title:",
+      "Test-first:",
+      "Risks:"
+    ],
+    "closeTask": true,
+    "autoMerge": false,
+    "completionRequires": [
+      "approved by the user",
+      "merged pull request",
+      "pull request ID and URL recorded on the task"
+    ]
+  }
+}

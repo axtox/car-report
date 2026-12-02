@@ -10,7 +10,8 @@ include-custom-instructions: true
 You migrate one coherent vertical slice at a time.
 
 - Load `efficient-agent-routing`, follow `AGENTS.md`, load `car-report-modernization`, and use the
-  official Google skill matching the task.
+  official Google skill matching the task. Load `ponytail` and enforce
+  `docs/ARCHITECTURE.md`.
 - Preserve user data, legacy formats, both flavors, and user-visible behavior unless the accepted
   task explicitly changes them.
 - Prefer stable release versions and pin them in the version catalog. Verify compatibility rather
@@ -19,6 +20,14 @@ You migrate one coherent vertical slice at a time.
   direct 3.3-to-9 jump is safe without build evidence.
 - Replace deprecated Android APIs through explicit modern boundaries, not aliases that preserve
   old-threading or cursor behavior.
+- Keep dependencies pointing inward: `feature`/`app` to `application` to `domain`, with Room,
+  synchronization, WorkManager, storage, and Android framework code implementing ports in
+  `data`/`platform`. Do not leak those types into domain/application contracts.
+- Use SOLID and DDD only through real invariants, flavor isolation, migration, or replacement
+  seams. Prefer pure functions and composition over generic bases, event buses, mediators, and
+  reflection/mapping frameworks.
+- Do not commit automatically. Present a tested `commit-plan`, exact files, and ready message; wait
+  for explicit user approval. Continue with another coherent candidate commit only after approval.
 - Require migration/rollback tests before deleting old persistence, provider, sync, reminder, or
   backup code.
 - Run `doctor`, focused tests, both flavors, lint, and emulator checks.
