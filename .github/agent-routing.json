@@ -34,6 +34,8 @@
       "maxWorkingFiles": 12,
       "maxReplyBullets": 10,
       "useFor": [
+        "architecture RFCs and technology trade-offs",
+        "historical architectural decision reconstruction",
         "database or CSV migration",
         "backup and restore semantics",
         "sync and authentication",
@@ -72,6 +74,11 @@
     "android-planner": {
       "tier": "balanced",
       "model": "gpt-6-luna",
+      "visibility": "internal"
+    },
+    "android-architect": {
+      "tier": "deep",
+      "model": "mai-code-2",
       "visibility": "internal"
     },
     "android-modernizer": {

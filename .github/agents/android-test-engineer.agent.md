@@ -26,3 +26,8 @@ You own test quality, not production-code quantity.
   sync, permission, security, or release semantics.
 - For P0 data or platform test design, hand the matrix to `android-test-architect` before adding
   fixtures or changing production behavior.
+- When an issue has no matching `CR-AREA-NNN` scenario, add exactly one smallest useful scenario and
+  traceability entry, present it to the user for review, and stop. Add the next case only after the
+  previous case is approved.
+- Do not paste full Gherkin or implementation details into the issue. Return the approved stable ID
+  to the planner for the issue's `Test cases` section.

@@ -17,6 +17,8 @@ description: Use for every Car Report backlog task. Enforces definition of ready
    option is already clear.
 7. Implement only a ready GitHub issue in a dedicated `task/CR-<number>-<short-title>`
    session/worktree.
+8. A ready feature includes the relevant domain summary and relative Markdown links to accepted
+   or proposed RFC files when the domain or architecture changes.
 
 ## TDD loop
 

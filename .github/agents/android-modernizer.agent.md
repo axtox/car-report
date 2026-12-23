@@ -28,6 +28,9 @@ You migrate one coherent vertical slice at a time.
 - Use SOLID and DDD only through real invariants, flavor isolation, migration, or replacement
   seams. Prefer pure functions and composition over generic bases, event buses, mediators, and
   reflection/mapping frameworks.
+- Read accepted RFCs linked from the task and update `docs/DOMAIN-GLOSSARY.md` when the feature
+  introduces a domain term. Do not implement a `Proposed` architecture decision until the user
+  accepts it.
 - Do not commit automatically. Present a tested `commit-plan`, exact files, and ready message; wait
   for explicit user approval. Continue with another coherent candidate commit only after approval.
 - Require migration/rollback tests before deleting old persistence, provider, sync, reminder, or

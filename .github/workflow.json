@@ -3,19 +3,18 @@
   "tracking": {
     "defaultProvider": "github-issues",
     "taskIdFormat": "CR-<issue-number>",
+    "issueTitleFormat": "CR-<issue-number>: <issue-name>",
     "portableFields": [
       "title",
-      "kind",
       "mode",
-      "outcome",
-      "acceptanceCriteria",
-      "flavors",
-      "compatibility",
-      "architectureBoundary",
-      "testPlan",
-      "dependencies",
-      "openQuestions",
-      "agentRoute",
+      "summary",
+      "domainModels",
+      "useCases",
+      "specification",
+      "testCaseIds",
+      "rfcIds",
+      "scope",
+      "author",
       "branch",
       "pullRequest"
     ],
@@ -31,6 +30,75 @@
         "completionKeyword": "external integration mapping"
       }
     }
+  },
+  "issueLifecycle": {
+    "historical": {
+      "description": "Tracks functionality that already exists in the legacy application; it is not an implementation task.",
+      "state": "closed",
+      "stateReason": "completed",
+      "planningStatus": "Done",
+      "assigneePolicy": "original-implementer-when-assignable",
+      "fallback": "leave-unassigned-and-record-author-attribution",
+      "defaultAssignees": []
+    },
+    "active": {
+      "description": "Tracks work that still needs planning, testing, implementation, or review.",
+      "state": "open",
+      "planningStatus": "Backlog",
+      "assigneePolicy": "current-maintainer",
+      "defaultAssignees": [
+        "axtox"
+      ]
+    }
+  },
+  "issueTemplate": {
+    "singleFeaturePerIssue": true,
+    "title": {
+      "format": "CR-<issue-number>: <feature-name>",
+      "featureNameMaxLength": 50,
+      "style": "Use one concrete feature outcome; avoid vague words such as miscellaneous, update, and improvement."
+    },
+    "body": {
+      "sections": [
+        "Summary",
+        "Domain context",
+        "User use cases",
+        "Specification",
+        "Test cases",
+        "RFCs",
+        "Scope"
+      ],
+      "summaryMaxCharacters": 600,
+      "domainModelsMax": 3,
+      "domainModelMaxCharacters": 320,
+      "useCasesMin": 1,
+      "useCasesMax": 5,
+      "useCaseMaxCharacters": 180,
+      "specificationMin": 2,
+      "specificationMax": 8,
+      "specificationMaxCharacters": 180,
+      "scopeMaxCharacters": 300,
+      "constraintsMaxCharacters": 600,
+      "testCasesMax": 20,
+      "rfcIdsMax": 5,
+      "totalMaxCharacters": 4000,
+      "testCasePattern": "^CR-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]{3}$",
+      "authorFooter": "Author: [<display-name>](https://github.com/<login>)"
+    },
+    "readyRule": "A ready issue has at least one existing CR scenario ID. Missing scenarios keep the issue in Refining until each is created and reviewed.",
+    "architectureDecisionRule": "An architecture decision requires at least one RFC ID. Proposed decisions keep the issue in Refining; rejected or superseded RFCs cannot drive implementation."
+  },
+  "testing": {
+    "qaMatrix": [
+      "risk-based coverage",
+      "equivalence classes",
+      "boundary checks",
+      "negative cases",
+      "state transitions",
+      "foss/full flavor matrix",
+      "test each case at the lowest effective layer"
+    ],
+    "deduplication": "Do not duplicate every case in unit, integration, UI, device, and E2E tests when one lower layer proves the behavior."
   },
   "modes": {
     "legacy-characterization": {

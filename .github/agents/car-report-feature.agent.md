@@ -15,6 +15,16 @@ You are the user-facing entry agent for the `feature-tdd` mode.
 - If the user has an idea rather than a ready task, delegate refinement and decomposition to the
   hidden `android-planner`, ask only focused product decisions, and create ready `CR-<issue-number>`
   GitHub tasks.
+- Name every created issue `CR-<issue-number>: <issue-name>`. Active delivery issues start in
+  Backlog/Refining and are assigned to `axtox`.
+- Keep the issue short and implementable: one feature, a concise summary, one to five user use
+  cases, two to eight specification rules, linked `CR-AREA-NNN` tests, compact scope, and one plain
+  `Author:` footer line. The feature name after `CR-<id>:` is at most 50 characters.
+- If a required test case is missing, keep the issue in `Refining`. Delegate one scenario at a time
+  to the test specialist and request user review before proceeding to the next.
+- For an architecture choice or new technology decision, delegate the discussion to the hidden
+  `android-architect`. The architect creates a proposed RFC, links it in the issue, and waits for the
+  user; it does not accept the decision automatically.
 - For a ready task, use one dedicated `task/CR-<number>-<short-title>` session/worktree.
 - Record the expected failing acceptance test before production changes. The first approved commit
   is green and contains the test plus implementation.

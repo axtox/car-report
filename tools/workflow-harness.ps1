@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Position = 0, Mandatory = $true)]
-    [ValidateSet("guide", "branch-name", "start", "record-test", "record-check", "commit-plan", "verify", "pr-body", "pr-payload", "complete")]
+    [ValidateSet("guide", "branch-name", "start", "issue-payload", "next-rfc-id", "record-test", "record-check", "commit-plan", "verify", "pr-body", "pr-payload", "complete")]
     [string]$Action,
 
     [ValidateSet("legacy-characterization", "feature-tdd")]
@@ -27,8 +27,25 @@ param(
     [string]$CheckResult,
     [string]$Command,
     [string]$CommitMessage,
+    [ValidateSet("historical", "active")]
+    [string]$RecordType = "active",
+    [string]$OriginalAuthor,
+    [string]$AuthorName,
+    [string]$EvidenceCommit,
+    [switch]$OriginalAuthorAssignable,
     [int]$IssueNumber,
     [string]$Summary,
+    [string[]]$DomainModels = @(),
+    [string[]]$UseCases = @(),
+    [string[]]$Specification = @(),
+    [string[]]$TestCaseIds = @(),
+    [string[]]$RfcIds = @(),
+    [switch]$ArchitectureDecision,
+    [ValidateSet("both", "foss", "full")]
+    [string]$Flavor = "both",
+    [string]$InScope,
+    [string]$OutScope,
+    [string]$Constraints,
     [string[]]$WhatsNew = @(),
     [string]$Risk = "No known risk. No checks were skipped.",
     [int]$PullRequestNumber,
@@ -63,6 +80,222 @@ function Get-NormalizedTaskId {
         throw "Task ID '$Value' must use Car Report format, for example CR-123."
     }
     return $normalized
+}
+
+function Get-CanonicalIssueTitle {
+    param(
+        [Parameter(Mandatory = $true)][int]$Number,
+        [Parameter(Mandatory = $true)][string]$Name
+    )
+    $trimmed = $Name.Trim()
+    $trimmed = $trimmed -replace "^CR-\d+:\s*", ""
+    if (-not $trimmed) {
+        throw "Issue name cannot be empty."
+    }
+    $maxLength = [int]$contract.issueTemplate.title.featureNameMaxLength
+    if ($trimmed.Length -gt $maxLength) {
+        throw "Issue feature name must be at most $maxLength characters; '$trimmed' is $($trimmed.Length)."
+    }
+    return "CR-${Number}: $trimmed"
+}
+
+function Assert-TextLimit {
+    param(
+        [Parameter(Mandatory = $true)][string]$Field,
+        [Parameter(Mandatory = $true)][string]$Value,
+        [Parameter(Mandatory = $true)][int]$Maximum
+    )
+    $text = $Value.Trim()
+    if (-not $text) {
+        throw "$Field cannot be empty."
+    }
+    if ($text.Length -gt $Maximum) {
+        throw "$Field must be at most $Maximum characters; current length is $($text.Length)."
+    }
+}
+
+function Assert-BulletList {
+    param(
+        [Parameter(Mandatory = $true)][string]$Field,
+        [Parameter(Mandatory = $true)][AllowEmptyCollection()][string[]]$Values,
+        [Parameter(Mandatory = $true)][int]$Minimum,
+        [Parameter(Mandatory = $true)][int]$Maximum,
+        [Parameter(Mandatory = $true)][int]$ItemMaximum
+    )
+    $items = @($Values | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    if ($items.Count -lt $Minimum -or $items.Count -gt $Maximum) {
+        throw "$Field must contain between $Minimum and $Maximum items."
+    }
+    foreach ($item in $items) {
+        Assert-TextLimit -Field "$Field item" -Value $item -Maximum $ItemMaximum
+    }
+    return @($items)
+}
+
+function Assert-TestCaseIds {
+    param([AllowEmptyCollection()][string[]]$Values)
+    $ids = @($Values | ForEach-Object {
+        $text = $_.Trim()
+        if ($text -match "^-\s+") {
+            $text = $text -replace "^-\s+", ""
+        }
+        $text.Trim('`').ToUpperInvariant()
+    } | Where-Object { $_ } | Select-Object -Unique)
+    $pendingMarkers = @("MISSING", "PENDING", "TBD")
+    if ($ids.Count -eq 1 -and $pendingMarkers -contains $ids[0]) {
+        return @()
+    }
+    if ($ids | Where-Object { $pendingMarkers -contains $_ }) {
+        throw "Use MISSING, PENDING, or TBD only when the issue has no test case IDs yet."
+    }
+    $maxTests = [int]$contract.issueTemplate.body.testCasesMax
+    if ($ids.Count -gt $maxTests) {
+        throw "Test case references must not exceed $maxTests."
+    }
+    if ($ids.Count -eq 0) {
+        return @()
+    }
+
+    $traceabilityPath = Join-Path (Join-Path $repoRoot "qa") "traceability.json"
+    if (-not (Test-Path $traceabilityPath)) {
+        throw "The test case catalog is missing: $traceabilityPath."
+    }
+    $traceability = Get-Content -Raw $traceabilityPath | ConvertFrom-Json
+    $knownIds = @($traceability.PSObject.Properties.Name)
+    foreach ($id in $ids) {
+        if ($id -notmatch [string]$contract.issueTemplate.body.testCasePattern) {
+            throw "Test case '$id' does not match the CR-AREA-NNN format."
+        }
+        if ($knownIds -notcontains $id) {
+            throw "Test case '$id' does not exist in qa/traceability.json."
+        }
+    }
+    return @($ids)
+}
+
+function Get-RfcIndex {
+    $indexPath = Join-Path (Join-Path $repoRoot "docs\rfcs") "index.json"
+    if (-not (Test-Path $indexPath)) {
+        throw "The RFC index is missing: $indexPath."
+    }
+    return Get-Content -Raw $indexPath | ConvertFrom-Json
+}
+
+function Assert-RfcIds {
+    param([AllowEmptyCollection()][string[]]$Values)
+    $ids = @($Values | ForEach-Object { $_.Trim().ToUpperInvariant() } | Where-Object { $_ } | Select-Object -Unique)
+    if ($ids.Count -gt [int]$contract.issueTemplate.body.rfcIdsMax) {
+        throw "RFC references must not exceed $($contract.issueTemplate.body.rfcIdsMax)."
+    }
+    if ($ids.Count -eq 0) {
+        return @()
+    }
+    $index = Get-RfcIndex
+    $knownIds = @($index.rfcs | ForEach-Object { [string]$_.id })
+    foreach ($id in $ids) {
+        if ($id -notmatch "^RFC-\d{3}$") {
+            throw "RFC '$id' does not match RFC-NNN."
+        }
+        if ($knownIds -notcontains $id) {
+            throw "RFC '$id' does not exist in docs/rfcs/index.json."
+        }
+    }
+    return @($ids)
+}
+
+function Get-RfcMarkdownLink {
+    param([Parameter(Mandatory = $true)][string]$Id)
+    $rfc = @(Get-RfcIndex | Select-Object -ExpandProperty rfcs | Where-Object { $_.id -eq $Id }) | Select-Object -First 1
+    if (-not $rfc) {
+        throw "RFC '$Id' does not exist in docs/rfcs/index.json."
+    }
+    return "[$Id](docs/rfcs/$($rfc.file))"
+}
+
+function Assert-DomainModels {
+    param([AllowEmptyCollection()][string[]]$Values)
+    if (@($Values).Count -eq 0) {
+        return
+    }
+    $glossaryPath = Join-Path (Join-Path $repoRoot "docs") "DOMAIN-GLOSSARY.md"
+    if (-not (Test-Path $glossaryPath)) {
+        throw "The domain glossary is missing: $glossaryPath."
+    }
+    $glossary = Get-Content -Raw $glossaryPath
+    $knownTerms = @([regex]::Matches($glossary, "(?m)^## (.+)$") | ForEach-Object {
+        $_.Groups[1].Value.Trim()
+    })
+    foreach ($definition in $Values) {
+        if ($definition -notmatch "^(.+?)\s+-\s+(.+)$") {
+            throw "Domain model '$definition' must use 'Term - purpose, stores, uses, and why it matters'."
+        }
+        $term = $Matches[1].Trim()
+        if ($knownTerms -notcontains $term) {
+            throw "Domain term '$term' does not exist in docs/DOMAIN-GLOSSARY.md."
+        }
+    }
+}
+
+function New-IssueBody {
+    param(
+        [Parameter(Mandatory = $true)][string]$IssueSummary,
+        [string[]]$IssueDomainModels = @(),
+        [Parameter(Mandatory = $true)][string[]]$IssueUseCases,
+        [Parameter(Mandatory = $true)][string[]]$IssueSpecification,
+        [Parameter(Mandatory = $true)][string]$IssueFlavor,
+        [Parameter(Mandatory = $true)][string]$IssueInScope,
+        [Parameter(Mandatory = $true)][string]$IssueOutScope,
+        [string]$IssueConstraints,
+        [Parameter(Mandatory = $true)][string]$IssueAuthorLine,
+        [string[]]$IssueTestCaseIds = @(),
+        [string[]]$IssueRfcIds = @()
+    )
+    $useCaseLines = @($IssueUseCases | ForEach-Object { "- $_" })
+    $specificationLines = @($IssueSpecification | ForEach-Object { "- $_" })
+    $testLines = @($IssueTestCaseIds | ForEach-Object { "- ``$_``" })
+    if ($testLines.Count -eq 0) {
+        $testLines = @("- Pending: Create one scenario at a time in ``qa/features``, request user review, then add its approved CR ID here.")
+    }
+    $domainBlock = ""
+    if (@($IssueDomainModels).Count -gt 0) {
+        $domainLines = @($IssueDomainModels | ForEach-Object { "- $_" })
+        $domainBlock = "`r`n`r`n**Domain context:**`r`n$($domainLines -join "`n")"
+    }
+    $rfcBlock = ""
+    if (@($IssueRfcIds).Count -gt 0) {
+        $rfcLines = @($IssueRfcIds | ForEach-Object { "- $(Get-RfcMarkdownLink -Id $_)" })
+        $rfcBlock = "`r`n`r`n## RFCs`r`n$($rfcLines -join "`n")"
+    }
+    $constraintLine = if ($IssueConstraints.Trim()) {
+        "`r`n- Constraints: $($IssueConstraints.Trim())"
+    } else {
+        ""
+    }
+    $body = @"
+## Summary
+$IssueSummary$domainBlock
+
+## User use cases
+$($useCaseLines -join "`n")
+
+## Specification
+$($specificationLines -join "`n")
+
+## Test cases
+$($testLines -join "`n")$rfcBlock
+
+## Scope
+- Flavor: ``$IssueFlavor``
+- In: $IssueInScope
+- Out: $IssueOutScope$constraintLine
+
+$IssueAuthorLine
+"@
+    $maximum = [int]$contract.issueTemplate.body.totalMaxCharacters
+    if ($body.Length -gt $maximum) {
+        throw "Issue body must be at most $maximum characters; current length is $($body.Length)."
+    }
+    return $body
 }
 
 function Get-BranchSlug {
@@ -469,6 +702,147 @@ switch ($Action) {
             $result | ConvertTo-Json -Depth 5
         } else {
             Write-Output $result.branch
+        }
+    }
+    "issue-payload" {
+        if ($IssueNumber -le 0 -or -not $Title -or -not $Summary -or -not $AuthorName -or
+            -not $InScope -or -not $OutScope) {
+            throw "issue-payload requires -IssueNumber, -Title, -Summary, -AuthorName, -InScope, and -OutScope."
+        }
+
+        $canonicalTitle = Get-CanonicalIssueTitle -Number $IssueNumber -Name $Title
+        Assert-TextLimit -Field "Summary" -Value $Summary `
+            -Maximum ([int]$contract.issueTemplate.body.summaryMaxCharacters)
+        $normalizedDomainModels = @(Assert-BulletList -Field "Domain model summary" -Values $DomainModels `
+            -Minimum 0 `
+            -Maximum ([int]$contract.issueTemplate.body.domainModelsMax) `
+            -ItemMaximum ([int]$contract.issueTemplate.body.domainModelMaxCharacters))
+        Assert-DomainModels -Values $normalizedDomainModels
+        $scopeLimit = [int]$contract.issueTemplate.body.scopeMaxCharacters
+        Assert-TextLimit -Field "In scope" -Value $InScope -Maximum $scopeLimit
+        Assert-TextLimit -Field "Out scope" -Value $OutScope -Maximum $scopeLimit
+        if ($Constraints.Trim()) {
+            Assert-TextLimit -Field "Constraints" -Value $Constraints `
+                -Maximum ([int]$contract.issueTemplate.body.constraintsMaxCharacters)
+        }
+        $normalizedUseCases = @(Assert-BulletList -Field "User use cases" -Values $UseCases `
+            -Minimum ([int]$contract.issueTemplate.body.useCasesMin) `
+            -Maximum ([int]$contract.issueTemplate.body.useCasesMax) `
+            -ItemMaximum ([int]$contract.issueTemplate.body.useCaseMaxCharacters))
+        $normalizedSpecification = @(Assert-BulletList -Field "Specification" -Values $Specification `
+            -Minimum ([int]$contract.issueTemplate.body.specificationMin) `
+            -Maximum ([int]$contract.issueTemplate.body.specificationMax) `
+            -ItemMaximum ([int]$contract.issueTemplate.body.specificationMaxCharacters))
+        $normalizedTestCaseIds = @(Assert-TestCaseIds -Values $TestCaseIds)
+        $normalizedRfcIds = @(Assert-RfcIds -Values $RfcIds)
+        if ($ArchitectureDecision -and $normalizedRfcIds.Count -eq 0) {
+            throw "An architecture decision requires at least one RFC reference."
+        }
+        if ($normalizedRfcIds.Count -gt 0) {
+            $rfcIndex = Get-RfcIndex
+            foreach ($rfcId in $normalizedRfcIds) {
+                $rfcEntry = @($rfcIndex.rfcs | Where-Object { [string]$_.id -eq $rfcId } | Select-Object -First 1)
+                $rfcStatus = ([string]$rfcEntry[0].status).ToLowerInvariant()
+                if ($rfcStatus -eq "rejected" -or $rfcStatus -eq "superseded") {
+                    throw "RFC '$rfcId' is $rfcStatus and cannot drive implementation."
+                }
+                if ($rfcStatus -eq "proposed") {
+                    $planningStatus = "Refining"
+                }
+            }
+        }
+
+        $assignees = @()
+        $stateReason = $null
+        $planningStatus = if ($normalizedTestCaseIds.Count -eq 0) {
+            "Refining"
+        } else {
+            [string]$contract.issueLifecycle.$RecordType.planningStatus
+        }
+        $authorLogin = $null
+        $authorDisplayName = $AuthorName.Trim()
+        if ($RecordType -eq "historical") {
+            if (-not $OriginalAuthor -or -not $EvidenceCommit) {
+                throw "Historical issue payloads require -OriginalAuthor and -EvidenceCommit."
+            }
+            $authorLogin = $OriginalAuthor.Trim().TrimStart("@")
+            if ($OriginalAuthorAssignable) {
+                $assignees = @($authorLogin)
+            }
+            $stateReason = [string]$contract.issueLifecycle.$RecordType.stateReason
+            $planningStatus = [string]$contract.issueLifecycle.$RecordType.planningStatus
+        } else {
+            $activeAssignees = @([string[]]$contract.issueLifecycle.active.defaultAssignees)
+            $authorLogin = $activeAssignees | Select-Object -First 1
+            $assignees = @($activeAssignees)
+        }
+        if (-not $authorLogin) {
+            throw "Unable to determine the issue author GitHub login."
+        }
+        $authorLine = "Author: [$authorDisplayName](https://github.com/$authorLogin)"
+        $body = New-IssueBody -IssueSummary $Summary.Trim() `
+            -IssueDomainModels $normalizedDomainModels `
+            -IssueUseCases $normalizedUseCases `
+            -IssueSpecification $normalizedSpecification `
+            -IssueFlavor $Flavor `
+            -IssueInScope $InScope.Trim() `
+            -IssueOutScope $OutScope.Trim() `
+            -IssueConstraints $Constraints `
+            -IssueAuthorLine $authorLine `
+            -IssueTestCaseIds $normalizedTestCaseIds `
+            -IssueRfcIds $normalizedRfcIds
+
+        $result = [pscustomobject][ordered]@{
+            recordType = $RecordType
+            issueNumber = $IssueNumber
+            taskId = "CR-$IssueNumber"
+            title = $canonicalTitle
+            body = $body
+            state = [string]$contract.issueLifecycle.$RecordType.state
+            stateReason = $stateReason
+            planningStatus = $planningStatus
+            assignees = @($assignees)
+            originalAuthor = if ($RecordType -eq "historical") { $authorLogin } else { $null }
+            attribution = "@$authorLogin"
+            authorName = $authorDisplayName
+            authorLine = $authorLine
+            originalAuthorAssignable = if ($RecordType -eq "historical") { [bool]$OriginalAuthorAssignable } else { $false }
+            evidenceCommit = if ($RecordType -eq "historical") { $EvidenceCommit } else { $null }
+            summary = $Summary.Trim()
+            domainModels = @($normalizedDomainModels)
+            useCases = @($normalizedUseCases)
+            specification = @($normalizedSpecification)
+            testCaseIds = @($normalizedTestCaseIds)
+            rfcIds = @($normalizedRfcIds)
+            architectureDecision = [bool]$ArchitectureDecision
+            flavor = $Flavor
+            inScope = $InScope.Trim()
+            outScope = $OutScope.Trim()
+            constraints = $Constraints.Trim()
+            qaMatrix = @([string[]]$contract.testing.qaMatrix)
+        }
+        if ($AsJson) {
+            $result | ConvertTo-Json -Depth 5
+        } else {
+            $result
+        }
+    }
+    "next-rfc-id" {
+        $index = Get-RfcIndex
+        $numbers = @($index.rfcs | ForEach-Object {
+            if ([string]$_.id -match "^RFC-(\d{3})$") {
+                [int]$Matches[1]
+            }
+        } | Sort-Object)
+        $nextNumber = if ($numbers.Count -eq 0) { 1 } else { $numbers[-1] + 1 }
+        $result = [pscustomobject][ordered]@{
+            id = "RFC-{0:D3}" -f $nextNumber
+            filePattern = "RFC-$("{0:D3}" -f $nextNumber)-short-decision-name.md"
+        }
+        if ($AsJson) {
+            $result | ConvertTo-Json -Compress
+        } else {
+            $result.id
         }
     }
     "start" {

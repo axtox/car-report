@@ -44,6 +44,10 @@ must stay free of Android, Room, Hilt, UI, network, and file-system types. Keep 
 seams, use DDD vocabulary/invariants without event-bus or repository-per-entity ceremony, and follow
 `ponytail` when deciding whether an abstraction earns its code.
 
+When a feature introduces or changes a domain term, update `docs/DOMAIN-GLOSSARY.md`. When it
+changes a durable architecture or technology choice, delegate `android-architect` to create/link an
+RFC instead of hiding the decision in a pull request or issue prose.
+
 ## Migration discipline
 
 Load the matching first-party skill for AGP 9, Compose XML migration, Navigation 3, testing,

@@ -21,6 +21,11 @@
 2. Follow [docs/WORKFLOW.md](../docs/WORKFLOW.md). Use GitHub Issues for the board, `android-planner`
    internally for idea/refinement/decomposition, and one implementation session/worktree per ready
    task. The only user-facing entries are `Car Report Legacy` and `Car Report Feature`.
+   Issues use one feature, a ≤50-character feature name, the unified SDD body, and linked
+   `CR-AREA-NNN` test IDs. Active issues are assigned to `axtox`; historical records keep the
+   original author in the footer and remain unassigned unless that author is a collaborator.
+   New or materially changed domain terms require glossary context in the issue. Architecture
+   decisions require an RFC link; the `android-architect` proposes and the user decides.
 3. Treat a task as not ready when acceptance criteria, data compatibility, flavor scope, or
    platform behavior is ambiguous. Ask one focused question before editing.
 4. If more than one materially different implementation affects user data, public behavior,

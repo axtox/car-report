@@ -1,182 +1,139 @@
-name: Car Report work item
-description: Refine an idea or define a ready epic, feature, or task for Car Report.
-title: "[TASK] "
+name: Car Report feature specification
+description: Define one Car Report feature with concise, test-linked product requirements.
+title: "CR-<issue-number>: "
 labels: []
 assignees: []
 body:
   - type: markdown
     attributes:
       value: |
-        Use this form for provider-portable work. `CR` means Car Report; after submission, use
-        `CR-<issue-number>`, where the number is the assigned GitHub issue. Complete every field needed
-        for the selected work-item type.
+        Define one feature. Keep the name at 50 characters or fewer. The harness will replace
+        `<issue-number>` after creation. Historical and active work use this same final structure.
 
   - type: dropdown
-    id: kind
+    id: workType
     attributes:
-      label: Work item type
+      label: Work type
+      description: Controls lifecycle and assignment; it is not repeated as a feature section.
       options:
-        - Idea
-        - Epic
-        - Feature
-        - Task
-    validations:
-      required: true
-
-  - type: dropdown
-    id: mode
-    attributes:
-      label: Workflow mode
-      description: Choose legacy behavior characterization or test-first new-feature delivery.
-      options:
-        - feature-tdd
-        - legacy-characterization
+        - Historical existing functionality
+        - Legacy characterization
+        - New feature
+      default: 2
     validations:
       required: true
 
   - type: input
     id: parent
     attributes:
-      label: Parent work item
-      description: Epic or feature issue URL/ID. Leave empty only for a top-level idea or epic.
+      label: Parent feature or epic
+      description: Optional GitHub issue URL or ID.
 
   - type: textarea
-    id: problem
+    id: summary
     attributes:
-      label: Problem or opportunity
-      description: What user or engineering problem is being solved, and what is explicitly not part of it?
-    validations:
-      required: true
-
-  - type: textarea
-    id: outcome
-    attributes:
-      label: Observable outcome
-      description: One sentence describing the result an approver can observe.
-    validations:
-      required: true
-
-  - type: textarea
-    id: acceptance
-    attributes:
-      label: Acceptance criteria
-      description: Use finite, testable criteria. Include failure and edge cases.
+      label: Summary
+      description: One to three sentences, at most 600 characters. State the user problem, desired outcome, and value.
       placeholder: |
-        - [ ] Result 1
-        - [ ] Result 2
-        - [ ] Required failure or edge case
+        What can the user do after this feature, and why does it matter?
+    validations:
+      required: true
+
+  - type: textarea
+    id: domainModels
+    attributes:
+      label: Domain model summary
+      description: Optional. Up to three terms; for each state its purpose, what it stores, how it is used, and why it matters.
+      placeholder: |
+        - Car — primary tracking context. Stores name, color and mileage; owns refuelings, costs and reminders.
+    validations:
+      required: false
+
+  - type: textarea
+    id: useCases
+    attributes:
+      label: User use cases
+      description: One to five short persona + need + purpose statements, at most 180 characters each.
+      placeholder: |
+        - As a driver, I can ..., so that ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: specification
+    attributes:
+      label: Specification
+      description: Two to eight observable Given/When/Then rules, including validation and error behavior.
+      placeholder: |
+        - Given ..., when ..., then ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: testCases
+    attributes:
+      label: Test case references
+      description: One CR-AREA-NNN ID per line from qa/features or qa/traceability.json. If absent, write MISSING; the planner will propose one case at a time for review.
+      placeholder: |
+        - CR-ONB-001
+        - CR-ONB-002
+    validations:
+      required: true
+
+  - type: textarea
+    id: rfcReferences
+    attributes:
+      label: RFC references
+      description: Optional links to RFC-NNN Markdown files under docs/rfcs. Required only when the feature introduces or changes an architectural decision.
+      placeholder: |
+        - [RFC-001](docs/rfcs/RFC-001-car-primary-tracking-context.md)
+
+  - type: dropdown
+    id: architectureDecision
+    attributes:
+      label: Introduces an architecture decision
+      description: If Yes, link at least one RFC; a Proposed RFC keeps the issue in Refining.
+      options:
+        - "No"
+        - "Yes"
+      default: 0
     validations:
       required: true
 
   - type: dropdown
     id: flavor
     attributes:
-      label: Product flavor
+      label: Flavor
       options:
+        - both
         - foss
         - full
-        - both
-        - harness only
+      default: 0
     validations:
       required: true
 
   - type: textarea
-    id: compatibility
+    id: scope
     attributes:
-      label: Compatibility and safety scope
-      description: Cover data/schema, CSV/backup, Android versions, permissions, accessibility, localization, sync, and security.
+      label: Scope
+      description: Keep each In/Out statement short (at most 300 characters).
       placeholder: |
-        Data/schema/format:
-        Existing behavior:
-        Android versions/devices:
-        Offline/permission/accessibility/localization/sync impact:
+        - In: ...
+        - Out: ...
     validations:
       required: true
 
   - type: textarea
-    id: testPlan
+    id: constraints
     attributes:
-      label: Test-first plan
-      description: List Gherkin IDs, the first focused test, its expected failing/passing result, and unit/integration/device coverage.
-      placeholder: |
-        Feature scenario IDs:
-        First test:
-        Expected result in this mode:
-        Unit/integration:
-        Device/E2E, if required:
+      label: Constraints
+      description: Optional data, permission, storage, localization, accessibility, Android, or compatibility limits.
+
+  - type: input
+    id: author
+    attributes:
+      label: Author profile
+      description: GitHub login without @. Historical records use the original implementer; new issues use axtox.
+      value: axtox
     validations:
       required: true
-
-  - type: textarea
-    id: architecture
-    attributes:
-      label: Architecture boundary
-      description: Name the domain rule/use case, affected port, and outer adapters. Leave blank only for harness/docs work.
-      placeholder: |
-        Domain/application responsibility:
-        Port:
-        UI/data/platform adapter:
-
-  - type: textarea
-    id: decomposition
-    attributes:
-      label: Scope and decomposition
-      description: For an epic/feature, list proposed child tasks. For a task, list in/out scope and dependencies.
-      placeholder: |
-        In:
-        Out:
-        Child tasks / dependencies:
-
-  - type: textarea
-    id: openDecisions
-    attributes:
-      label: Open decisions
-      description: List only decisions that change product behavior, user data, security, compatibility, or supported Android versions.
-
-  - type: dropdown
-    id: priority
-    attributes:
-      label: Priority
-      options:
-        - P0
-        - P1
-        - P2
-      default: 1
-    validations:
-      required: true
-
-  - type: textarea
-    id: route
-    attributes:
-      label: Agent routing
-      description: Record the route result, preferred model tier, deterministic work, and review/escalation triggers.
-
-  - type: textarea
-    id: portability
-    attributes:
-      label: Future tracker mapping
-      description: Optional external IDs or fields needed for Azure DevOps or another tracker.
-
-  - type: textarea
-    id: delivery
-    attributes:
-      label: Branch and pull request
-      description: Add the task branch before implementation and the merged PR ID/URL after user approval and merge.
-      placeholder: |
-        Branch:
-        Pull request:
-        Merge state/date:
-
-  - type: checkboxes
-    id: ready
-    attributes:
-      label: Definition of Ready
-      description: A task must be complete in all applicable boxes before moving to a task session.
-      options:
-        - label: Outcome and acceptance criteria are finite and testable.
-        - label: Material behavior, data, security, flavor, and Android decisions are resolved or explicitly approved.
-        - label: Test-first evidence and affected verification layers are defined.
-        - label: The architecture dependency direction and necessary ports are identified without speculative layers.
-        - label: Dependencies and parent work item are linked.
-        - label: Scope is one self-contained pull request and is not split into trivial changes.
-        - label: The model tier and review/escalation triggers are recorded.

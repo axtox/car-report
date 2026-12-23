@@ -54,11 +54,64 @@ try {
         "GitHub Issues must be the current workflow source of truth."
     Assert-True ([string]$contract.tracking.taskIdFormat -eq "CR-<issue-number>") `
         "Car Report task IDs must use the CR prefix."
+    Assert-True ([string]$contract.tracking.issueTitleFormat -eq "CR-<issue-number>: <issue-name>") `
+        "GitHub issue titles must include the CR task ID."
+    Assert-True ([int]$contract.issueTemplate.title.featureNameMaxLength -eq 50) `
+        "Feature names must be limited to 50 characters."
+    Assert-True ([int]$contract.issueTemplate.body.summaryMaxCharacters -eq 600) `
+        "Issue summaries must stay concise."
+    Assert-True ([int]$contract.issueTemplate.body.totalMaxCharacters -eq 4000) `
+        "Unified issue bodies must stay bounded."
+    Assert-True ([int]$contract.issueTemplate.body.useCasesMax -eq 5) `
+        "Issue use cases must remain bounded."
+    Assert-True ([int]$contract.issueTemplate.body.specificationMax -eq 8) `
+        "Issue specification bullets must remain bounded."
+    Assert-True ($contract.issueTemplate.singleFeaturePerIssue -eq $true) `
+        "Each issue must contain one feature."
+    Assert-True ($contract.issueTemplate.body.sections -contains "Domain context") `
+        "The unified issue contract must include domain context."
+    Assert-True ($contract.issueTemplate.body.sections -contains "RFCs") `
+        "The unified issue contract must include optional RFC references."
+    Assert-True ([int]$contract.issueTemplate.body.domainModelsMax -eq 3) `
+        "Issue domain context must stay concise."
+    Assert-True ([int]$contract.issueTemplate.body.rfcIdsMax -eq 5) `
+        "Issue RFC references must stay bounded."
+    Assert-True ([string]$contract.issueLifecycle.historical.planningStatus -eq "Done") `
+        "Historical records must be completed."
+    Assert-True ([string]$contract.issueLifecycle.historical.state -eq "closed") `
+        "Historical records must be closed."
+    Assert-True ([string]$contract.issueLifecycle.historical.assigneePolicy -eq "original-implementer-when-assignable") `
+        "Historical records must only assign authors who are valid repository assignees."
+    Assert-True ([string]$contract.issueLifecycle.active.assigneePolicy -eq "current-maintainer") `
+        "New active issues must be assigned to the current maintainer."
+    Assert-True ($contract.issueLifecycle.active.defaultAssignees -contains "axtox") `
+        "New active issues must be assigned to axtox."
+    Assert-True ($contract.testing.qaMatrix -contains "equivalence classes") `
+        "The proposed QA matrix must be part of the workflow contract."
+    Assert-True ($contract.testing.qaMatrix -contains "foss/full flavor matrix") `
+        "The QA matrix must cover both product flavors."
     Assert-True ($contract.commits.autoCommit -eq $false) "Workflow must not auto-commit."
     Assert-True ($contract.commits.requiresUserApproval -eq $true) "Every commit must require user approval."
     $issueTemplate = Get-Content -Raw (Join-Path $repoRoot ".github\ISSUE_TEMPLATE\car-report-task.yml")
     Assert-True ($issueTemplate -match "(?m)^  - type: dropdown\r?$" ) "Issue form must define structured task fields."
     Assert-True ($issueTemplate -match "CR-<issue-number>") "Issue form must document CR task IDs."
+    foreach ($requiredLabel in @(
+        "Summary",
+        "Domain model summary",
+        "User use cases",
+        "Specification",
+        "Test case references",
+        "RFC references",
+        "Introduces an architecture decision",
+        "Scope",
+        "Constraints",
+        "Author profile"
+    )) {
+        Assert-True ($issueTemplate -match [regex]::Escape("label: $requiredLabel")) `
+            "Issue form is missing '$requiredLabel'."
+    }
+    Assert-True (-not ($issueTemplate -match "Original implementation author")) `
+        "Issue form must not contain a historical-only implementation section."
     $pullRequestTemplate = Get-Content -Raw (Join-Path $repoRoot ".github\PULL_REQUEST_TEMPLATE.md")
     Assert-True ($pullRequestTemplate -match "## Summary:") "PR template must include Summary."
     Assert-True ($pullRequestTemplate -match "## What's new:") "PR template must include What's new."
@@ -87,6 +140,158 @@ try {
         "Task agent must use the existing GitHub MCP PR tool."
     Assert-True (-not ($taskTools -match [regex]::Escape("github/merge_pull_request"))) `
         "Task agent must not be allowed to auto-merge."
+    Assert-True ($plannerTools -match [regex]::Escape("github/get_commit")) `
+        "Planner must map git authorship through GitHub commit metadata."
+    Assert-True ($plannerTools -match [regex]::Escape("github/update_issue_status")) `
+        "Planner must set historical records to Done."
+    $legacyAgent = Get-Content -Raw (Join-Path $repoRoot ".github\agents\car-report-legacy.agent.md")
+    Assert-True ($legacyAgent -match "historical") "Legacy entry agent must handle historical records."
+    Assert-True ($legacyAgent -match "risk-based coverage") "Legacy entry agent must preserve the QA matrix."
+    Assert-True ($legacyAgent -match "android-architect") "Legacy entry agent must delegate RFC reconstruction."
+    $featureAgent = Get-Content -Raw (Join-Path $repoRoot ".github\agents\car-report-feature.agent.md")
+    Assert-True ($featureAgent -match "android-architect") "Feature entry agent must delegate architecture/RFC work."
+
+    $historicalIssue = & $workflow issue-payload -RecordType "historical" `
+        -IssueNumber 1 -Title "Onboarding" -OriginalAuthor "frigus02" `
+        -AuthorName "Jan Kühle" `
+        -Summary "On first launch, the user creates the initial car or leaves without persisted data." `
+        -UseCases @(
+            "As a driver, I can create my first car and enter the app."
+            "As a driver, I can cancel onboarding without creating data."
+        ) `
+        -Specification @(
+            "Given no car exists, the app shows the first-start screen."
+            "When a valid car is saved, onboarding completes."
+            "When onboarding is cancelled, no car is created."
+        ) `
+        -DomainModels @(
+            "Car - primary tracking context for one vehicle. Stores name, color, initial mileage and suspension date; refuelings, costs and reminders belong to it."
+        ) `
+        -TestCaseIds @("CR-ONB-001", "CR-ONB-002") `
+        -RfcIds @("RFC-001") `
+        -Flavor "both" -InScope "First-car onboarding" -OutScope "Later car management" `
+        -EvidenceCommit "838a7be2538d1a65a1bb7ff0afb271550d4ce684cbc5d69e3051d1c4631fe49f" `
+        -AsJson | ConvertFrom-Json
+    Assert-True ($historicalIssue.title -eq "CR-1: Onboarding") "Historical issue title is not canonical."
+    Assert-True ($historicalIssue.state -eq "closed") "Historical issue payload must close the issue."
+    Assert-True ($historicalIssue.stateReason -eq "completed") "Historical issue must close as completed."
+    Assert-True ($historicalIssue.planningStatus -eq "Done") "Historical issue planning status must be Done."
+    Assert-True (@($historicalIssue.assignees).Count -eq 0) `
+        "Unconfirmed or external original authors must be left unassigned."
+    Assert-True ($historicalIssue.originalAuthor -eq "frigus02") "Historical evidence must record original author."
+    Assert-True ($historicalIssue.attribution -eq "@frigus02") `
+        "Original author must remain visible as issue attribution."
+    Assert-True ($historicalIssue.authorLine -eq "Author: [Jan Kühle](https://github.com/frigus02)") `
+        "Author must be one plain linked footer line."
+    $issueBodyLines = @($historicalIssue.body -split "\r?\n")
+    Assert-True ($issueBodyLines -contains "## Summary") "Issue body is missing Summary."
+    Assert-True ($historicalIssue.body -match "Car - primary tracking context") `
+        "Issue Summary must explain the relevant domain model."
+    Assert-True ($issueBodyLines -contains "## RFCs") "Issue body is missing linked RFC decisions."
+    Assert-True ($historicalIssue.body -match "\[RFC-001\]\(docs/rfcs/RFC-001-car-primary-tracking-context\.md\)") `
+        "Issue must link RFC-001 to its relative repository file."
+    Assert-True ($issueBodyLines -contains "## User use cases") "Issue body is missing user use cases."
+    Assert-True ($issueBodyLines -contains "## Specification") "Issue body is missing specification."
+    Assert-True ($issueBodyLines -contains "## Test cases") "Issue body is missing test references."
+    Assert-True ($issueBodyLines -contains "## Scope") "Issue body is missing scope."
+    Assert-True ($historicalIssue.body.Length -le [int]$contract.issueTemplate.body.totalMaxCharacters) `
+        "Unified issue body exceeds the configured total limit."
+    Assert-True (-not ($historicalIssue.body -match "(?m)^## Historical")) `
+        "Historical-only headings violate the unified template."
+    Assert-True (-not ($historicalIssue.body -match "(?m)^## Original implementation")) `
+        "Original implementation headings violate the unified template."
+    Assert-True (-not ($historicalIssue.body -match "(?m)^## Author")) `
+        "Author footer must not be a section heading."
+    Assert-True (@($historicalIssue.testCaseIds) -contains "CR-ONB-001") `
+        "Issue must reference repository test case IDs."
+
+    $assignableHistoricalIssue = & $workflow issue-payload -RecordType "historical" `
+        -IssueNumber 3 -Title "Assignable original author" -OriginalAuthor "axtox" `
+        -AuthorName "axtox" `
+        -Summary "A historical feature exists." `
+        -UseCases @("As a user, I can use the existing feature.") `
+        -Specification @("The existing feature remains available.", "Its result stays compatible.") `
+        -TestCaseIds @("CR-ONB-001") `
+        -RfcIds @("RFC-001") `
+        -Flavor "both" -InScope "Existing behavior" -OutScope "New behavior" `
+        -EvidenceCommit "681ca05" -OriginalAuthorAssignable -AsJson | ConvertFrom-Json
+    Assert-True ($assignableHistoricalIssue.assignees -contains "axtox") `
+        "Confirmed repository collaborator should be assignable."
+
+    $activeIssue = & $workflow issue-payload -RecordType "active" `
+        -IssueNumber 2 -Title "Onboarding validation" `
+        -AuthorName "axtox" `
+        -Summary "Validate required first-car fields before saving." `
+        -UseCases @("As a driver, I see why an invalid first car cannot be saved.") `
+        -Specification @(
+            "Given a required field is empty, saving is rejected."
+            "When the field is corrected, saving succeeds."
+            "The behavior is preserved in both flavors."
+        ) `
+        -TestCaseIds @("CR-ONB-001") `
+        -Flavor "both" -InScope "First-car validation" -OutScope "Other car editing" `
+        -AsJson | ConvertFrom-Json
+    Assert-True ($activeIssue.title -eq "CR-2: Onboarding validation") `
+        "Active issue title is not canonical."
+    Assert-True ($activeIssue.state -eq "open") "Active issue payload must remain open."
+    Assert-True ($activeIssue.planningStatus -eq "Backlog") "Active issue payload must start in Backlog."
+    Assert-True ($activeIssue.assignees -contains "axtox") "Active issue must be assigned to the maintainer."
+    Assert-True ($activeIssue.authorLine -eq "Author: [axtox](https://github.com/axtox)") `
+        "New issue must identify the current maintainer."
+    Assert-True (-not ($activeIssue.body -match "(?m)^## RFCs\r?$")) `
+        "Issues without an architecture dependency must omit the optional RFC section."
+
+    Assert-Throws {
+        & $workflow issue-payload -RecordType "active" -IssueNumber 4 `
+            -Title "This feature name is intentionally longer than fifty characters" `
+            -AuthorName "axtox" -Summary "Summary" -UseCases @("Use case") `
+            -Specification @("One", "Two") -TestCaseIds @("CR-ONB-001") `
+            -Flavor "both" -InScope "In" -OutScope "Out"
+    }
+
+    Assert-Throws {
+        & $workflow issue-payload -RecordType "active" -IssueNumber 5 `
+            -Title "Unknown test" -AuthorName "axtox" -Summary "Summary" `
+            -UseCases @("Use case") -Specification @("One", "Two") `
+            -TestCaseIds @("CR-NOT-FOUND-999") -Flavor "both" -InScope "In" -OutScope "Out"
+    }
+
+    Assert-Throws {
+        & $workflow issue-payload -RecordType "active" -IssueNumber 8 `
+            -Title "Unknown RFC" -AuthorName "axtox" -Summary "Summary" `
+            -UseCases @("Use case") -Specification @("One", "Two") `
+            -TestCaseIds @("CR-ONB-001") -RfcIds @("RFC-999") `
+            -Flavor "both" -InScope "In" -OutScope "Out"
+    }
+
+    Assert-Throws {
+        & $workflow issue-payload -RecordType "active" -IssueNumber 9 `
+            -Title "Missing RFC" -AuthorName "axtox" -Summary "Summary" `
+            -UseCases @("Use case") -Specification @("One", "Two") `
+            -TestCaseIds @("CR-ONB-001") -ArchitectureDecision `
+            -Flavor "both" -InScope "In" -OutScope "Out"
+    }
+
+    Assert-Throws {
+        & $workflow issue-payload -RecordType "active" -IssueNumber 10 `
+            -Title "Unknown domain term" -AuthorName "axtox" -Summary "Summary" `
+            -DomainModels @("Spaceship - an undefined domain concept") `
+            -UseCases @("Use case") -Specification @("One", "Two") `
+            -TestCaseIds @("CR-ONB-001") -Flavor "both" -InScope "In" -OutScope "Out"
+    }
+
+    $missingTests = & $workflow issue-payload -RecordType "active" -IssueNumber 6 `
+        -Title "Missing tests" -AuthorName "axtox" -Summary "Summary" `
+        -UseCases @("Use case") -Specification @("One", "Two") `
+        -TestCaseIds @("MISSING") `
+        -Flavor "both" -InScope "In" -OutScope "Out" -AsJson | ConvertFrom-Json
+    Assert-True ($missingTests.planningStatus -eq "Refining") `
+        "An issue without approved test references must remain in Refining."
+    Assert-True ($missingTests.body -match "Create one scenario at a time") `
+        "Missing tests must have an explicit reviewed-creation instruction."
+
+    $nextRfc = & $workflow next-rfc-id -AsJson | ConvertFrom-Json
+    Assert-True ($nextRfc.id -eq "RFC-002") "RFC numbering must advance from the repository index."
 
     New-Item -ItemType Directory -Path $testRepo -Force | Out-Null
     & git -C $testRepo init --quiet

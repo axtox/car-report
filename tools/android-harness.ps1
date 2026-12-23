@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet("doctor", "bootstrap", "refresh", "catalog", "route", "build", "unit", "lint", "device", "emulator", "e2e", "run")]
+    [ValidateSet("doctor", "bootstrap", "refresh", "catalog", "rfc", "route", "build", "unit", "lint", "device", "emulator", "e2e", "run")]
     [string]$Action = "doctor",
 
     [ValidateSet("all", "foss", "full")]
@@ -317,6 +317,12 @@ try {
         }
         Invoke-RepositoryScript -RelativePath "tools\validate-feature-catalog.ps1" `
             -ArgumentList $arguments
+        return
+    }
+
+    if ($Action -eq "rfc") {
+        Invoke-RepositoryScript -RelativePath "tools\tests\Validate-Rfcs.Tests.ps1"
+        Invoke-RepositoryScript -RelativePath "tools\validate-rfcs.ps1"
         return
     }
 
