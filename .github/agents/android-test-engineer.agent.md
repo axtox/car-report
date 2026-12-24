@@ -18,6 +18,17 @@ You own test quality, not production-code quantity.
 - Characterize legacy calculations, CSV, reports, migrations, reminders, and sync before replacement.
 - Use semantic assertions for Compose, verify state restoration, and keep end-to-end journeys few
   and high value.
+- Before defining or automating a UI input, inspect its XML `inputType`/filters, existing form
+  validators, and lower-layer rules. Record them in `qa/ui-input-contracts.json`.
+- When Android blocks a character before form validation, assert that rejection or the unchanged
+  field value. Never construct a test that assumes a blocked value reaches a validator, and never
+  guess the result of an impossible `-1`-style input.
+- Use only the locale, IME, orientation, animations, and clear-state behavior configured once with
+  `tools\android-harness.ps1 configure-device` and validated by `prepare-device`. Do not depend on
+  stylus, handwriting, raw coordinates, or a machine-specific keyboard. Prefer stable resource IDs
+  when the same label can refer to an app action and an IME action.
+- Reproduce each UI input once on the prepared emulator before marking the scenario ready; record
+  the exact accepted/rejected result rather than inferring it from the keyboard layout.
 - Do not weaken production validation to make a test pass. Fix the implementation or the incorrect
   fixture.
 - Run the smallest test first, then the relevant flavor/device gate with the repository harness.

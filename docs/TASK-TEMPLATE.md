@@ -1,84 +1,151 @@
-# Portable Android task template
+# Unified feature issue template
 
-Use the GitHub issue form at
-[.github/ISSUE_TEMPLATE/car-report-task.yml](../.github/ISSUE_TEMPLATE/car-report-task.yml).
-The same fields map to Azure DevOps later. The agent should run the
-[delivery workflow](WORKFLOW.md), not treat this text as permission to edit production code.
+Use [the GitHub issue form](../.github/ISSUE_TEMPLATE/car-report-task.yml) for every Car Report
+feature, including historical functionality. The final issue contains one feature and no
+implementation-plan or harness ceremony.
 
-## Work item
+## Title
 
-- Work item type: idea / epic / feature / task
-- Workflow mode: legacy-characterization / feature-tdd
-- Tracking ID: `CR-123` (Car Report issue 123)
-- Parent epic/feature:
-- Board state: Backlog / Refining / Ready / Blocked / In progress / In review / Done
-- Session/worktree/branch:
-- Pull request ID/URL and merged state:
+```text
+CR-<issue-number>: <feature-name>
+```
 
-## Architecture boundary
+- The feature name is at most 50 characters.
+- Prefer a concrete user capability or behavior: `Save first car`, `Restore encrypted backup`.
+- Avoid vague names such as `miscellaneous`, `improvement`, `updates`, or `fix issues`.
+- GitHub assigns the number; normalize the title immediately after creation.
 
-- Domain rule/value/invariant:
-- Application use case and ports:
-- Feature/data/platform adapters:
-- Reuse or existing legacy behavior:
+## Summary
 
-## Outcome
+One to three sentences, at most 600 characters. State the user problem, desired outcome, and value.
+If the feature introduces or materially uses a domain concept, add one to three compact
+`Domain context` bullets:
 
-One sentence describing the user-visible or engineering result.
+```markdown
+- Car — primary tracking context. Stores name, color and initial mileage; owns refuelings, costs
+  and reminders. This scope is required for per-Car reports and behavior.
+```
 
-## Acceptance criteria
+Each domain context bullet is at most 320 characters. Explain:
 
-- [ ] Observable result 1
-- [ ] Observable result 2
-- [ ] Required failure/edge case
-- [ ] `foss` / `full` scope
+- what the concept represents,
+- what it stores,
+- what uses it,
+- why it matters or what invariant it protects.
 
-## Compatibility
+Keep implementation classes and library names out of this section; the canonical definition lives
+in [DOMAIN-GLOSSARY.md](DOMAIN-GLOSSARY.md).
 
-- Data/schema/CSV format:
-- Existing behavior that must not change:
-- Android versions/devices:
-- Offline, permission, accessibility, localization, or sync impact:
+## User use cases
 
-## Test-first evidence
+One to five bullets, each at most 180 characters:
 
-- Feature scenario IDs:
-- First focused unit/integration test and path:
-- Expected first result (`passed` for legacy characterization, `failed` for feature TDD):
-- Recorded command and expected failure/pass reason:
-- Device journey, if required:
-- Existing regression suite affected:
+```markdown
+- As a driver, I can <action>, so that <outcome>.
+```
 
-## Agent routing
+Use the product user's language. Include only materially different journeys.
 
-- Router result:
-- Preferred model tier and why:
-- Deterministic CLI or script work that must stay outside model context:
-- Review or escalation triggers:
+## Specification
+
+Two to eight observable rules, each at most 180 characters. Use `Given / When / Then` when useful:
+
+```markdown
+- Given <precondition>, when <action>, then <observable result>.
+- Given <invalid or edge input>, when <action>, then <defined error behavior>.
+```
+
+The specification must cover the success path and the important negative or boundary behavior needed
+to understand the feature.
+
+## Test cases
+
+List existing stable IDs from [qa/features](../qa/features/), for example:
+
+```markdown
+- `CR-ONB-001`
+- `CR-ONB-002`
+```
+
+Do not paste full Gherkin or test code into the issue. If no case exists:
+
+1. Keep the issue in `Refining`.
+2. Have the test sub-agent create one scenario at a time.
+3. Ask for user review before creating the next case.
+4. Add the approved `CR-AREA-NNN` ID to the issue.
+5. Mark the issue `Ready` only after the linked cases cover its acceptance behavior.
 
 ## Scope
 
-- In:
-- Out:
-- Dependencies:
-- Child tasks, if this is an epic or feature:
+```markdown
+- Flavor: `both` | `foss` | `full`
+- In: the one feature covered by this issue
+- Out: adjacent behavior intentionally excluded
+- Constraints: optional data, permission, storage, localization, accessibility, or Android limits
+```
 
-## Definition of done
+Keep each scope/constraint statement concise and at most 300/600 characters.
 
-- [ ] The selected mode recorded its first result correctly; `feature-tdd` fails then passes, while
-  `legacy-characterization` passes before replacement.
-- [ ] Every commit candidate passed focused tests, unit tests, and a build after its final edit.
-- [ ] The user reviewed the exact files and approved each commit/message.
-- [ ] Relevant unit, lint, and flavor build checks pass.
-- [ ] Instrumented tests pass when Android behavior is involved.
-- [ ] Feature catalog and traceability are updated and validated.
-- [ ] No secret, generated artifact, or unrelated file changed.
-- [ ] MCP-created PR uses `Summary:`, `What's new:`, and `Task Id and title:`.
-- [ ] User approved and the merged PR ID/URL is recorded on the task.
-- [ ] Final report includes skipped checks and remaining risk.
+## RFCs
 
-## Open decisions
+When the feature introduces or changes an architectural decision, list its `RFC-NNN` IDs:
 
-List every unresolved option that changes product behavior, user data, security, or supported
-devices. Agents must ask about these before implementation; they should not pause for ordinary
-internal implementation details.
+```markdown
+- [RFC-001](rfcs/RFC-001-car-primary-tracking-context.md)
+```
+
+Always link an RFC ID to its relative Markdown file in `docs/rfcs`; do not use a bare ID or an
+external absolute URL. Do not summarize the RFC in the issue. The issue records the dependency; the
+RFC records options, decision, consequences, evidence, and confirmation.
+
+If a decision is still open, keep its RFC in `Proposed` status and link it from the issue. The
+architecture designer asks the user to decide; it does not accept it automatically.
+If the form marks `Introduces an architecture decision: Yes`, at least one RFC is required. A
+`Proposed` RFC keeps the issue in `Refining`; `Rejected` or `Superseded` RFCs cannot drive
+implementation.
+
+## Author footer
+
+End the body with one plain line, not a heading:
+
+```markdown
+Author: [display name](https://github.com/login)
+```
+
+- New issues are assigned to `@axtox`.
+- Historical records remain unassigned and credit the original GitHub author in the footer when
+  that profile is known.
+- If a historical author is a repository collaborator, the issue may also be assigned to that
+  login; otherwise the Assignees field stays empty.
+
+## Final body
+
+The normalized issue has exactly these product sections:
+
+```markdown
+## Summary
+...
+**Domain context:**
+- ...
+
+## User use cases
+...
+
+## Specification
+...
+
+## Test cases
+...
+
+## RFCs
+...
+
+## Scope
+...
+
+Author: [...]
+```
+
+Lifecycle, planning status, branch, PR, author lookup, and model routing remain tool metadata rather
+than extra prose sections. Historical and active issues use the same body; only state, assignment,
+and the author footer differ.

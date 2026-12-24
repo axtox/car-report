@@ -15,7 +15,16 @@ compatibility, test, dependency, and PR fields.
 
 `CR` stands for Car Report. Task IDs are `CR-<issue-number>`, where the number is the linked GitHub
 issue. A future Azure DevOps import can retain this as an external ID without changing the task's
-provider-neutral content.
+provider-neutral content. Final issue titles always use:
+
+```text
+CR-<issue-number>: <issue-name>
+```
+
+Because GitHub does not know the issue number until creation, an agent creates the issue with the
+portable body, then immediately updates its title to the canonical form. The feature-name part is
+at most 50 characters. Prefer a concrete noun/verb outcome and avoid vague words such as `update`,
+`improvement`, `miscellaneous`, or `issues`.
 
 ## GitHub MCP in VS Code
 
@@ -26,13 +35,36 @@ VS Code's recommended remote server is `https://api.githubcopilot.com/mcp/` with
 it is working in **MCP: List Servers**, then open **Configure tools** and verify these tools are
 available:
 
-- `issue_read`, `issue_write`, and `sub_issue_write` for the planner,
+- `issue_read`, `issue_write`, `sub_issue_write`, `get_commit`, `list_commits`,
+  `list_repository_collaborators`, and `update_issue_status` for planning and architecture
+  reconstruction,
 - `pull_request_read` and `create_pull_request` for task delivery.
 
 The custom agent profiles allowlist only those GitHub tools. They do not request merge, delete,
 repository-administration, Actions, secret, or code-security write tools. If a required tool is
 missing, report the MCP setup/permission blocker and stop; do not silently fall back to a browser
 or `gh`.
+
+`android-planner` is the only backlog issue writer. The entry agents and architecture designer
+delegate issue changes to it; `android-task` writes only task-delivery state for an existing active
+task. For every existing issue, generate `workflow-harness.ps1 issue-payload` and pass its complete
+`githubUpdate` object: canonical `title`, `body`, `state`, `state_reason`, and explicit `assignees`.
+Keep the title populated even when it did not change. GitHub's
+[Update an issue REST endpoint](https://docs.github.com/en/rest/issues/issues#update-an-issue)
+allows an omitted title, but the MCP App form is stricter and every returned issue has a title.
+
+When a historical author is not assignable, GitHub requires an empty `assignees` array to clear
+existing assignees. Never omit the field, because omission preserves a prior value, and never fall
+back to the active-maintainer default. A historical issue can contain only its mapped original
+author when that login was verified as a repository collaborator.
+
+An interactive MCP form is one step, not task completion. After the form reports
+`Completed Successfully`, call `issue_read` immediately and verify title, body, state, status, and
+assignees. Continue the remaining status/hierarchy work after this readback. Do not reopen an
+identical form, do not use a prior form card as source data, and do not stop with a blank response.
+If the user cancels the form, report that the write was not applied and wait for a new request.
+Repository instructions cannot remove an old form card from chat history, but no agent treats it
+as current data.
 
 An environment variable named `COPILOT_MCP_GITHUB_PERSONAL_ACCESS_TOKEN` is not needed for the
 OAuth-backed VS Code server. A PAT-based variable is useful only for a separately configured MCP
@@ -69,6 +101,110 @@ commit is not required. The first approved commit normally contains the final gr
 implementation needed to satisfy it. Every commit on the branch must build and have passing fast
 tests.
 
+## Unified Specification-Driven Development body
+
+All current and future issues use the same product specification (SDD):
+
+1. `## Summary` — 1–3 sentences, at most 600 characters.
+2. **Domain context inside Summary** — 0–3 terms, at most 320 characters each, explaining what a
+   domain concept is, what it stores, what uses it, and why it matters.
+3. `## User use cases` — 1–5 persona/need/purpose bullets, at most 180 characters each.
+4. `## Specification` — 2–8 observable Given/When/Then rules, at most 180 characters each.
+5. `## Test cases` — repository `CR-AREA-NNN` IDs only; no duplicated Gherkin body.
+6. Optional `## RFCs` — relative Markdown links to `RFC-NNN` files only when the feature depends on
+   an architectural decision.
+7. `## Scope` — flavor, in, out, and optional concise constraints.
+8. One plain `Author: [display name](https://github.com/login)` footer line.
+
+Write as a product owner/business analyst would: lead with value, use the user's vocabulary, state
+observable behavior, and omit implementation details that do not constrain the feature. Prefer exact
+verbs over broad adjectives. A reviewer should be able to identify the purpose, success path, major
+negative path, and test evidence in one screen.
+
+This is the same for historical and active work. Historical records do not gain special
+`Historical record` or `Original implementation` sections.
+
+When a feature introduces or changes a domain term, update [DOMAIN-GLOSSARY.md](DOMAIN-GLOSSARY.md)
+with the canonical definition and repeat the short user-facing definition in the issue Summary. The
+glossary is the durable cross-issue reference; the issue contains the slice needed to implement and
+review that feature.
+
+## RFC process
+
+Use an RFC for architecture, technology, persistence, data migration, dependency-direction,
+synchronization, security, or flavor decisions that have durable cross-feature consequences. One
+RFC captures one decision.
+
+1. `Car Report Feature` or `Car Report Legacy` delegates the discussion to `android-architect`.
+2. The architect inspects code, migrations, tests, and git history before proposing alternatives.
+3. For a new decision, it writes `Proposed`, compares realistic options, recommends one, and waits
+   for the user's approval.
+4. For an existing decision, it marks `Accepted (historical reconstruction)`, distinguishes observed
+   facts from inferred rationale, and records evidence and confidence.
+5. Link the RFC to its `CR-<number>` issue and add a relative Markdown link to the RFC file in that
+   issue's optional `RFCs` section.
+6. Update `docs/DOMAIN-GLOSSARY.md` if the decision changes the ubiquitous language.
+7. Run `tools\android-harness.ps1 rfc`.
+8. Accepted/rejected RFCs are immutable; supersede them with a later RFC.
+
+The template and lifecycle are documented in [docs/rfcs/README.md](rfcs/README.md).
+
+Keep one feature per issue. Move adjacent capabilities to separate linked issues before the
+Definition of Ready rather than creating a long omnibus specification.
+
+## Historical records versus active tasks
+
+| Record type | State | Planning status | Assignee | Purpose |
+| --- | --- | --- | --- | --- |
+| Historical existing functionality | Closed/completed | `Done` | Original primary implementer only when that GitHub login is a repository collaborator | Preserve behavior that already exists |
+| Active delivery task | Open | `Backlog` or `Refining` until tests are linked | `@axtox` | Work that still needs testing, implementation, review, or migration |
+
+A historical record is not a promise to implement anything. It captures the feature for future
+agents and links to a child task only when characterization or replacement work begins.
+
+For a historical record:
+
+1. Use Git history to identify the earliest commit that introduced the primary behavior and the
+   files that define it.
+2. Read that commit through GitHub MCP and use the mapped GitHub author login.
+3. Check repository collaborators. GitHub rejects non-collaborator assignees.
+4. If the mapped author is assignable, assign them. Otherwise leave Assignees empty and record the
+   author's `@login`, introducing commit, and primary files in the issue body. If several people
+   materially implemented different parts, use the primary introducing author and record the other
+   contributors.
+5. If GitHub cannot map the author, leave the issue unassigned and ask one focused question rather
+   than guessing.
+6. Set planning status to `Done`, close the issue as completed, and do not assign it to the current
+   requester or automatically to Copilot.
+
+New active issues are assigned to `@axtox`, the current maintainer. The planner must not copy that
+assignment to historical issues. For a historical issue, use author attribution even when the
+original author cannot be assigned.
+
+## QA matrix
+
+For every legacy behavior area, propose a risk-based matrix using:
+
+- equivalence classes,
+- boundary checks,
+- negative cases,
+- state transitions,
+- both `foss` and `full` where the behavior is shared or may differ.
+
+Place each case at the lowest effective layer. A unit or integration test does not need an identical
+Espresso/Maestro copy unless it verifies a distinct UI, Android, or installed-app contract.
+
+For a UI input case, inspect the layout `inputType`/filters, form validators, and lower-layer rules
+before naming an input. Record them in [ui-input-contracts.json](../qa/ui-input-contracts.json).
+If Android rejects a character, the UI test asserts the rejection or unchanged field value; a
+downstream validator test uses a reachable bypass or lower-layer input, not the blocked UI action.
+Configure the emulator's input method once with `android-harness.ps1 configure-device` (or through
+`bootstrap`). Every later emulator run validates the pinned profile, locale, keyboard IME,
+orientation, animations, and clear-state behavior in
+[android-test-environment.json](../.github/android-test-environment.json). It must not depend on
+stylus, handwriting, raw coordinates, or a developer-specific keyboard. Normal test runs do not
+repeat IME discovery or disable commands.
+
 ## Board and hierarchy
 
 Use the `Car Report work item` issue form for an idea, epic, feature, or task. Keep the hierarchy:
@@ -82,7 +218,7 @@ Use a GitHub Project status with these values:
 
 | Status | Meaning |
 | --- | --- |
-| `Backlog` | Captured idea or undecomposed work |
+| `Backlog` | Captured idea or undecomposed active work |
 | `Refining` | Planner is resolving behavior, compatibility, and scope |
 | `Ready` | Definition of Ready is complete and a task ID exists |
 | `Blocked` | A dependency or unresolved external decision prevents progress |
@@ -114,7 +250,21 @@ For an idea to become an epic or feature, record:
 - flavor/data/platform/security compatibility,
 - unresolved decisions and dependencies.
 
-## 2. Decomposition and Definition of Ready
+## 2. Test discovery and Definition of Ready
+
+The issue links to stable IDs in `qa/features` and `qa/traceability.json`. Do not copy the full
+scenario into the issue. The agent:
+
+1. Searches the catalog for existing scenario IDs matching the use cases/specification.
+2. Adds only the smallest relevant IDs to `## Test cases`.
+3. If a required behavior has no scenario, keeps the issue in `Refining`.
+4. Delegates one missing scenario to the hidden test specialist, asks for user review, and waits.
+5. Creates the next scenario only after the prior scenario is approved.
+6. Moves to `Ready` after the issue has all required, reviewed test IDs.
+
+This preserves SDD without turning the issue into a duplicate test document.
+
+## 3. Decomposition and Definition of Ready
 
 Split a feature into the smallest set of tasks that are still complete and reviewable. One task
 should:
@@ -132,21 +282,19 @@ Do not combine unrelated cleanup with a feature. Google engineering guidance cal
 
 A task is ready only when the issue form contains:
 
-- task ID and parent issue,
-- workflow mode,
-- outcome and acceptance criteria,
+- the canonical `CR-<number>: <name>` title,
+- one feature with a concise summary, user use cases, and observable specification,
+- the domain context for any newly introduced or materially used concept,
 - `foss`/`full` scope,
-- data/schema/CSV/backup and Android compatibility scope,
-- domain/application responsibility, affected port, and outer adapter boundary,
-- the first focused test and expected result,
-- Gherkin IDs or an explicit reason the catalog is unaffected,
-- dependencies and open decisions,
-- model route and review/escalation triggers.
+- one or more approved `CR-AREA-NNN` test references,
+- referenced RFC IDs for relevant architecture decisions,
+- optional constraints, dependencies, and open decisions,
+- the final Author footer line.
 
 Publish ready tasks through GitHub MCP. If the MCP write operation is unavailable, stop with the
 ready issue payload and state the blocker; do not silently switch to a browser or `gh` operation.
 
-## 3. Branch and session isolation
+## 4. Branch and session isolation
 
 Use one session and one worktree per implementation task:
 
@@ -183,7 +331,7 @@ review fixes to the original task session/worktree. The mode and tracking ID are
 `start`; if the task's fundamental outcome changes, close or refine it and create the appropriate
 follow-up task instead of repurposing the branch.
 
-## 4. Test-first evidence
+## 5. Test-first evidence
 
 In a `feature-tdd` task, run the smallest acceptance test and record the expected failure:
 
@@ -213,7 +361,7 @@ powershell -ExecutionPolicy Bypass -File .\tools\workflow-harness.ps1 record-tes
 The harness rejects the wrong result and rejects any later verification that lacks the test-first
 record.
 
-## 5. Implementation and verification loop
+## 6. Implementation and verification loop
 
 After test-first evidence, work in coherent commit-sized increments. An increment can contain a
 behavior, its focused test, and its directly affected wiring; it should not mix unrelated cleanup.
@@ -289,7 +437,7 @@ turn a failed assertion into a pass. Once `device`, `e2e`, or `catalog` is decla
 workflow persists that requirement and blocks later completion even if the flag is omitted.
 `integration` follows the same persistence rule.
 
-## 6. Pull request and user approval
+## 7. Pull request and user approval
 
 Generate the complete MCP PR payload from recorded evidence:
 
@@ -321,7 +469,7 @@ it in draft while making approved commit candidates. The fast CI job runs during
 integration and device jobs wait until the PR is marked ready for review. Final review requires all
 applicable heavy checks.
 
-## 7. Completion
+## 8. Completion
 
 After the user merges:
 

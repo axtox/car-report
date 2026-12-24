@@ -1,5 +1,9 @@
 # Architecture
 
+The durable domain vocabulary is in [DOMAIN-GLOSSARY.md](DOMAIN-GLOSSARY.md). Significant choices
+and their evidence are in [the RFC catalog](rfcs/README.md). Feature issues summarize the small
+relevant slice of those artifacts but do not replace them.
+
 ## Current system
 
 Car Report is currently a single Java Android app module. The legacy package layers are:

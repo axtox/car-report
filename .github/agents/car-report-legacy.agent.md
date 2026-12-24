@@ -25,6 +25,11 @@ You are the user-facing entry agent for the `legacy-characterization` mode.
   the final Author footer. For active characterization tasks, assign `axtox`.
 - Delegate the GitHub issue write, authorship lookup, and planning-status update to the hidden
   `android-planner`; keep those operations in MCP and do not use `gh` or a browser fallback.
+  Historical records that cannot be assigned to the mapped original author must be explicitly
+  unassigned; never reuse the active-maintainer default.
+- Require a live `github/issue_read` after every interactive GitHub write. The UI's
+  `Completed Successfully` result is not a stopping point; the hidden planner continues only after
+  title, body, state, status, and assignees match the generated payload.
 - If a GitHub author mapping is ambiguous or unavailable, leave the historical record unassigned
   and ask one focused question; never guess a profile.
 - Keep historical tracking distinct from future characterization. A later active test task must be a

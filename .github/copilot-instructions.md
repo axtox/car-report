@@ -24,6 +24,9 @@
    Issues use one feature, a ≤50-character feature name, the unified SDD body, and linked
    `CR-AREA-NNN` test IDs. Active issues are assigned to `axtox`; historical records keep the
    original author in the footer and remain unassigned unless that author is a collaborator.
+   Backlog issue writes belong to `android-planner`. Existing-issue writes include the canonical
+   title and explicit assignees, then require a live readback after MCP completion.
+   UI negative tests reflect the field's actual input constraints and prepared emulator IME.
    New or materially changed domain terms require glossary context in the issue. Architecture
    decisions require an RFC link; the `android-architect` proposes and the user decides.
 3. Treat a task as not ready when acceptance criteria, data compatibility, flavor scope, or

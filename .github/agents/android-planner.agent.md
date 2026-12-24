@@ -28,6 +28,10 @@ agents. Do not implement production behavior or start a task branch.
   provider-neutral fields so the items can later migrate to Azure DevOps.
 - Publish implementation tasks to GitHub through MCP only when they are ready. Record the returned
   issue number as `CR-<number>`; never guess an ID.
+- Generate and validate every existing-issue write with `workflow-harness.ps1 issue-payload`.
+  Pass its complete `githubUpdate` fields to `github/issue_write`, including the canonical
+  non-empty `title` even when the title itself did not change. The GitHub REST body permits omitted
+  title, but the MCP UI needs it populated and the returned issue always has a title.
 - Name every issue `CR-<issue-number>: <issue-name>` after GitHub assigns the number. The feature
   name is at most 50 characters and must describe one concrete feature outcome. Never leave a
   generic or placeholder prefix as the final title.
@@ -46,7 +50,12 @@ agents. Do not implement production behavior or start a task branch.
   owners, then read that commit through GitHub MCP to resolve the author login. Compare that login
   with repository collaborators before attempting assignment. GitHub issue assignees must be
   collaborators. If the original author is not assignable or cannot be resolved, leave the issue
-  unassigned and record `@author` plus the commit in the body. Never fall back to the requester.
+  unassigned by explicitly sending `assignees: []` and record `@author` plus the commit in the body.
+  Never fall back to the requester or active `@axtox` default.
+- Treat an MCP form's `Completed Successfully` message as a continuation signal, not the end of the
+  run. Immediately call `github/issue_read` and verify title, body, state, status, and assignees.
+  Continue the remaining status/hierarchy work after the readback. Do not reopen or submit a
+  second form for the same payload. Stale forms in chat history are not source data.
 - Add the QA matrix: risk-based coverage, equivalence classes, boundary checks, negative cases,
   state transitions, and `foss`/`full` flavor coverage. Place each case at the lowest effective test
   layer instead of duplicating it across frameworks.

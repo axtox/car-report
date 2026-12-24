@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "rfcs": [
+    {
+      "id": "RFC-001",
+      "title": "Car as the primary tracking context",
+      "status": "accepted",
+      "historicalReconstruction": true,
+      "file": "RFC-001-car-primary-tracking-context.md",
+      "issues": [
+        "CR-1"
+      ],
+      "domainTerms": [
+        "Car",
+        "Refueling",
+        "OtherCost",
+        "Reminder",
+        "Report"
+      ],
+      "evidenceCommits": [
+        "80d172a0205fbbe3065eff3a0ddc990c29724be11a5cf5852683737bb1bda87b",
+        "838a7be2538d1a65a1bb7ff0afb271550d4ce684cbc5d69e3051d1c4631fe49f",
+        "f9b78c4c81cc392732b91b937f77f03074f9688064b288386f7c818ba84c123e"
+      ],
+      "supersedes": null
+    }
+  ]
+}

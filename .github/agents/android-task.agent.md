@@ -2,7 +2,7 @@
 name: Android Task
 description: Delivers one ready Car Report Scrum task end to end with test-first behavior-preserving Android implementation.
 model: mai-code-2-flash
-tools: ["read", "search", "edit", "execute", "todo", "agent", "github/issue_read", "github/issue_write", "github/pull_request_read", "github/create_pull_request"]
+tools: ["read", "search", "edit", "execute", "todo", "agent", "github/issue_read", "github/pull_request_read", "github/create_pull_request"]
 strict-tools-list: true
 include-custom-instructions: true
 user-invocable: false
@@ -42,6 +42,10 @@ You deliver exactly one ready GitHub task at a time when delegated by `Car Repor
 - Generate `pr-payload` from recorded evidence, pass its `owner`, `repo`, `title`, `head`, `base`, and
   `body` to GitHub MCP, and wait for the user to review and merge. Never auto-merge. After MCP
   confirms the merge, record the PR ID/URL and mark the task complete.
+- Never use an active-task default assignee for a historical record. If a task write touches an
+  issue needs an update, delegate it to `android-planner` with the exact requested fields. The
+  planner sends the complete canonical title and assignee list, then reads the issue back. An
+  interactive MCP completion is followed by the remaining work; it is not a terminal response.
 - If the configured GitHub MCP write tool is unavailable, stop with the generated payload and report
   the repository MCP configuration blocker. Do not use a browser or `gh` as a silent fallback.
 - Report exact commands and unresolved risk. Do not hide failed checks.

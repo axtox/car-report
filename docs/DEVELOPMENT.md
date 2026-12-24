@@ -32,11 +32,14 @@ powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 build
 
 # Instrumented/device verification and launch.
 powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 emulator
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 configure-device
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 prepare-device
 powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 device
 powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 run -Flavor foss
 
 # Validate Gherkin/TestOps traceability or run the Playwright-like Android journeys.
 powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 catalog
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 rfc
 powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 e2e -Flavor foss
 
 # Select the smallest capable agent/model for a backlog task.
@@ -56,6 +59,18 @@ powershell -ExecutionPolicy Bypass -File .\tools\workflow-harness.ps1 commit-pla
 
 Use `-Flavor foss`, `-Flavor full`, or omit the default `-Flavor all` on verification commands.
 Launch accepts one flavor only.
+
+`bootstrap` and `configure-device` configure the emulator's Latin IME once. Run
+`configure-device` again only after recreating the AVD or if validation reports that the IME drifted.
+Normal test runs do not enumerate, enable, disable, or switch input methods.
+
+`prepare-device` validates and resets the remaining deterministic test environment from
+[`android-test-environment.json`](../.github/android-test-environment.json): API 36, the
+`medium_phone` profile dimensions, English-US app locale, portrait orientation, disabled
+animations, and the configured Latin keyboard IME. It clears app data when requested and records
+the observed device state in
+`build/reports/android-test-environment.json`. The `device` and `e2e` actions call it
+automatically. `run` intentionally preserves interactive user state.
 
 GitHub Issues is the task board. A planning session refines epics/features and creates ready task
 issues through MCP. Each implementation task receives a `task/CR-<number>-<short-title>` branch and
@@ -118,6 +133,8 @@ test layer. The rewrite adds:
 - Fake repositories and adapters before mocks.
 - Room migration and schema tests with real SQLite on an emulator.
 - Compose behavior tests with semantic assertions and state restoration.
+- UI input contracts in `qa/ui-input-contracts.json`; a number-only field is tested for rejected
+  input at the UI boundary rather than invented downstream validation.
 - A small set of device journeys; UI Automator only where notifications or system UI require it.
 - Lint and separate `fossDebug`/`fullDebug` builds for every shared-code change.
 
@@ -142,8 +159,10 @@ powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 refresh
 Before delegating an Android task, run or follow
 [AGENT-ROUTING.md](AGENT-ROUTING.md). The custom agents prefer an economy model for bounded work,
 a balanced model for ordinary implementation, and a deep model only for data, migration, sync,
-security, or release review. Users select only `Car Report Legacy` or `Car Report Feature`; the
-specialist model routing stays internal.
+architecture/RFC, security, or release review. Users select only `Car Report Legacy` or
+`Car Report Feature`; the specialist model routing stays internal. Architecture questions route to
+the hidden `android-architect`, which updates RFCs and the domain glossary without accepting new
+decisions automatically.
 
 Curated Google skills: `android-cli`, `agp-9-upgrade`,
 `migrate-xml-views-to-jetpack-compose`, `testing-setup`, `navigation-3`,
