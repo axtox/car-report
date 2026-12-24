@@ -83,16 +83,24 @@ body:
   - type: textarea
     id: rfcReferences
     attributes:
-      label: RFC references
-      description: Optional links to RFC-NNN Markdown files under docs/rfcs. Required only when the feature introduces or changes an architectural decision.
+      label: RFC proposal references
+      description: Add only after the feature tests are reviewed. Use one RFC-NNN file per materially different viable architecture path; leave empty when a direct ADR is sufficient.
       placeholder: |
-        - [RFC-001](docs/rfcs/RFC-001-car-primary-tracking-context.md)
+        - [RFC-002](docs/rfcs/RFC-002-proposal.md)
+
+  - type: textarea
+    id: adrReferences
+    attributes:
+      label: ADR decision references
+      description: Accepted ADR-NNN files that record the user's architecture choice. Required before implementation when an architecture decision is needed.
+      placeholder: |
+        - [ADR-002](docs/adrs/ADR-002-decision.md)
 
   - type: dropdown
     id: architectureDecision
     attributes:
       label: Introduces an architecture decision
-      description: If Yes, link at least one RFC; a Proposed RFC keeps the issue in Refining.
+      description: If Yes, keep the issue in Refining until reviewed tests are complete and an accepted ADR records the choice. RFC alternatives are optional and created only for materially different viable paths.
       options:
         - "No"
         - "Yes"

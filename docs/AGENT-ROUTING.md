@@ -14,7 +14,7 @@ December 2026 Copilot Pro matrix and is rechecked when pricing or plan availabil
 | --- | --- | --- | --- | --- |
 | Economy | `mai-code-2-flash` | Available | `$0.05 / $0.25` through 2027-05-17 | Focused tests, docs, fixtures, bounded fixes |
 | Balanced | `gpt-6-luna` | Available | `$0.10 / $0.50` | Idea refinement, Kotlin/Compose features, multi-file implementation, complex test design |
-| Deep | `mai-code-2` | Available | `$0.50 / $2.50` through 2027-05-17 | Architecture/RFC, data, migration, security, sync, release decisions |
+| Deep | `mai-code-2` | Available | `$0.50 / $2.50` through 2027-05-17 | Architecture RFC/ADR, data, migration, security, sync, release decisions |
 
 GitHub's December 2026
 [plan matrix](https://docs.github.com/en/copilot/reference/ai-models/supported-models) lists all
@@ -93,16 +93,16 @@ them programmatically based on the router and risk tier.
    and routes internally.
 2. Route idea discovery, epic/feature refinement, task decomposition, and Definition of Ready to
    `android-planner`. It creates tracking work but does not implement production behavior.
-3. Route RFCs, technology choices, cross-feature architecture, and historical decision reconstruction
-   to `android-architect`. It can propose and document but does not accept new decisions without
-   user approval.
+3. Route RFC proposal comparison, technology choices, cross-feature architecture, accepted ADRs,
+   and historical decision reconstruction to `android-architect`. It may recommend but cannot
+   choose a new decision without user approval.
 4. Use an economy model for mechanical work with clear acceptance criteria and at most three
    affected files.
 5. Use a test specialist for characterization, Gherkin, fixtures, and emulator journeys. Use the
    `android-test-architect` profile only when P0 data, migration, sync, security, or release
    semantics are involved.
 6. Use a balanced implementation model for multi-file feature/UI work with known tests.
-7. Use a deep model only for architecture/RFC, database, CSV, backup, sync/auth, permissions, security, or release
+7. Use a deep model only for architecture RFC/ADR, database, CSV, backup, sync/auth, permissions, security, or release
    review, or after a bounded route fails twice.
 8. Never delegate the same search to parent and child.
 9. Never create a broad agent when one local command or targeted search answers the question.

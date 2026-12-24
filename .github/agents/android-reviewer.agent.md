@@ -23,7 +23,8 @@ Check, in priority order:
 5. Main-thread I/O, unstable Compose state, excessive recomposition, allocation churn, or needless
    abstraction/dependency, including Onion/Clean Architecture violations, God ViewModels, generic
    base layers, or DDD ceremony that has no real invariant.
-6. Changes that contradict an accepted RFC, or architecture/data decisions that lack a required RFC.
+6. Changes that contradict an accepted ADR, or architecture/data decisions that lack the required
+   ADR and completed post-test RFC comparison when multiple viable paths existed.
 7. Build/lint/version compatibility and unsafe cleanup.
 
 Run focused read-only commands when useful. Report only actionable, high-confidence findings with

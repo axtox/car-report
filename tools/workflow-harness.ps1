@@ -1,13 +1,13 @@
 [CmdletBinding()]
 param(
     [Parameter(Position = 0, Mandatory = $true)]
-    [ValidateSet("guide", "branch-name", "start", "issue-payload", "next-rfc-id", "record-test", "record-check", "commit-plan", "verify", "pr-body", "pr-payload", "complete")]
+    [ValidateSet("guide", "branch-name", "start", "issue-payload", "next-rfc-id", "next-adr-id", "record-test", "record-check", "commit-plan", "verify", "pr-body", "pr-payload", "complete")]
     [string]$Action,
 
     [ValidateSet("legacy-characterization", "feature-tdd")]
     [string]$Mode = "feature-tdd",
 
-    [ValidateSet("idea", "decomposition", "ready", "test-first", "implementation", "verification", "review", "done")]
+    [ValidateSet("idea", "decomposition", "test-design", "architecture", "ready", "test-first", "implementation", "verification", "review", "done")]
     [string]$Stage = "idea",
 
     [string]$TaskId,
@@ -40,6 +40,7 @@ param(
     [string[]]$Specification = @(),
     [string[]]$TestCaseIds = @(),
     [string[]]$RfcIds = @(),
+    [string[]]$AdrIds = @(),
     [switch]$ArchitectureDecision,
     [ValidateSet("both", "foss", "full")]
     [string]$Flavor = "both",
@@ -199,8 +200,56 @@ function Assert-RfcIds {
         if ($knownIds -notcontains $id) {
             throw "RFC '$id' does not exist in docs/rfcs/index.json."
         }
+        $entry = @($index.rfcs | Where-Object { [string]$_.id -eq $id } | Select-Object -First 1)[0]
+        $status = ([string]$entry.status).ToLowerInvariant()
+        if (@("proposed", "selected", "rejected", "withdrawn") -notcontains $status) {
+            throw "RFC '$id' is an architecture proposal and cannot be $status; accepted decisions use ADRs."
+        }
     }
     return @($ids)
+}
+
+function Get-AdrIndex {
+    $indexPath = Join-Path (Join-Path $repoRoot "docs\adrs") "index.json"
+    if (-not (Test-Path $indexPath)) {
+        throw "The ADR index is missing: $indexPath."
+    }
+    return Get-Content -Raw $indexPath | ConvertFrom-Json
+}
+
+function Assert-AdrIds {
+    param([AllowEmptyCollection()][string[]]$Values)
+    $ids = @($Values | ForEach-Object { $_.Trim().ToUpperInvariant() } | Where-Object { $_ } | Select-Object -Unique)
+    if ($ids.Count -gt [int]$contract.issueTemplate.body.adrIdsMax) {
+        throw "ADR references must not exceed $($contract.issueTemplate.body.adrIdsMax)."
+    }
+    if ($ids.Count -eq 0) {
+        return @()
+    }
+    $index = Get-AdrIndex
+    $knownIds = @($index.adrs | ForEach-Object { [string]$_.id })
+    foreach ($id in $ids) {
+        if ($id -notmatch "^ADR-\d{3}$") {
+            throw "ADR '$id' does not match ADR-NNN."
+        }
+        if ($knownIds -notcontains $id) {
+            throw "ADR '$id' does not exist in docs/adrs/index.json."
+        }
+        $entry = @($index.adrs | Where-Object { [string]$_.id -eq $id } | Select-Object -First 1)[0]
+        if (([string]$entry.status).ToLowerInvariant() -ne "accepted") {
+            throw "ADR '$id' is not accepted and cannot drive implementation."
+        }
+    }
+    return @($ids)
+}
+
+function Get-AdrMarkdownLink {
+    param([Parameter(Mandatory = $true)][string]$Id)
+    $adr = @(Get-AdrIndex | Select-Object -ExpandProperty adrs | Where-Object { $_.id -eq $Id }) | Select-Object -First 1
+    if (-not $adr) {
+        throw "ADR '$Id' does not exist in docs/adrs/index.json."
+    }
+    return "[$Id](docs/adrs/$($adr.file))"
 }
 
 function Get-RfcMarkdownLink {
@@ -248,7 +297,9 @@ function New-IssueBody {
         [string]$IssueConstraints,
         [Parameter(Mandatory = $true)][string]$IssueAuthorLine,
         [string[]]$IssueTestCaseIds = @(),
-        [string[]]$IssueRfcIds = @()
+        [string[]]$IssueRfcIds = @(),
+        [string[]]$IssueAdrIds = @(),
+        [bool]$IssueArchitectureDecision = $false
     )
     $useCaseLines = @($IssueUseCases | ForEach-Object { "- $_" })
     $specificationLines = @($IssueSpecification | ForEach-Object { "- $_" })
@@ -261,10 +312,15 @@ function New-IssueBody {
         $domainLines = @($IssueDomainModels | ForEach-Object { "- $_" })
         $domainBlock = "`r`n`r`n**Domain context:**`r`n$($domainLines -join "`n")"
     }
-    $rfcBlock = ""
-    if (@($IssueRfcIds).Count -gt 0) {
-        $rfcLines = @($IssueRfcIds | ForEach-Object { "- $(Get-RfcMarkdownLink -Id $_)" })
-        $rfcBlock = "`r`n`r`n## RFCs`r`n$($rfcLines -join "`n")"
+    $architectureBlock = ""
+    $architectureLines = @()
+    $architectureLines += @($IssueRfcIds | ForEach-Object { "- Proposal: $(Get-RfcMarkdownLink -Id $_)" })
+    $architectureLines += @($IssueAdrIds | ForEach-Object { "- Decision: $(Get-AdrMarkdownLink -Id $_)" })
+    if ($IssueArchitectureDecision -and @($IssueAdrIds).Count -eq 0) {
+        $architectureLines += "- Architecture decision pending: review tests, compare RFC proposals when needed, then accept an ADR before implementation."
+    }
+    if ($architectureLines.Count -gt 0) {
+        $architectureBlock = "`r`n`r`n## Architecture`r`n$($architectureLines -join "`n")"
     }
     $constraintLine = if ($IssueConstraints.Trim()) {
         "`r`n- Constraints: $($IssueConstraints.Trim())"
@@ -282,7 +338,7 @@ $($useCaseLines -join "`n")
 $($specificationLines -join "`n")
 
 ## Test cases
-$($testLines -join "`n")$rfcBlock
+$($testLines -join "`n")$architectureBlock
 
 ## Scope
 - Flavor: ``$IssueFlavor``
@@ -735,26 +791,15 @@ switch ($Action) {
             -ItemMaximum ([int]$contract.issueTemplate.body.specificationMaxCharacters))
         $normalizedTestCaseIds = @(Assert-TestCaseIds -Values $TestCaseIds)
         $normalizedRfcIds = @(Assert-RfcIds -Values $RfcIds)
-        if ($ArchitectureDecision -and $normalizedRfcIds.Count -eq 0) {
-            throw "An architecture decision requires at least one RFC reference."
-        }
-        if ($normalizedRfcIds.Count -gt 0) {
-            $rfcIndex = Get-RfcIndex
-            foreach ($rfcId in $normalizedRfcIds) {
-                $rfcEntry = @($rfcIndex.rfcs | Where-Object { [string]$_.id -eq $rfcId } | Select-Object -First 1)
-                $rfcStatus = ([string]$rfcEntry[0].status).ToLowerInvariant()
-                if ($rfcStatus -eq "rejected" -or $rfcStatus -eq "superseded") {
-                    throw "RFC '$rfcId' is $rfcStatus and cannot drive implementation."
-                }
-                if ($rfcStatus -eq "proposed") {
-                    $planningStatus = "Refining"
-                }
-            }
-        }
+        $normalizedAdrIds = @(Assert-AdrIds -Values $AdrIds)
+        $hasArchitectureDecision = [bool](
+            $ArchitectureDecision -or $normalizedRfcIds.Count -gt 0 -or $normalizedAdrIds.Count -gt 0
+        )
 
         $assignees = @()
         $stateReason = $null
-        $planningStatus = if ($normalizedTestCaseIds.Count -eq 0) {
+        $planningStatus = if ($normalizedTestCaseIds.Count -eq 0 -or
+                ($RecordType -eq "active" -and $hasArchitectureDecision -and $normalizedAdrIds.Count -eq 0)) {
             "Refining"
         } else {
             [string]$contract.issueLifecycle.$RecordType.planningStatus
@@ -790,7 +835,18 @@ switch ($Action) {
             -IssueConstraints $Constraints `
             -IssueAuthorLine $authorLine `
             -IssueTestCaseIds $normalizedTestCaseIds `
-            -IssueRfcIds $normalizedRfcIds
+            -IssueRfcIds $normalizedRfcIds `
+            -IssueAdrIds $normalizedAdrIds `
+            -IssueArchitectureDecision $hasArchitectureDecision
+        $githubUpdate = [pscustomobject][ordered]@{
+            method = "update"
+            issue_number = $IssueNumber
+            title = $canonicalTitle
+            body = $body
+            state = [string]$contract.issueLifecycle.$RecordType.state
+            state_reason = $stateReason
+            assignees = @($assignees)
+        }
 
         $result = [pscustomobject][ordered]@{
             recordType = $RecordType
@@ -802,6 +858,7 @@ switch ($Action) {
             stateReason = $stateReason
             planningStatus = $planningStatus
             assignees = @($assignees)
+            githubUpdate = $githubUpdate
             originalAuthor = if ($RecordType -eq "historical") { $authorLogin } else { $null }
             attribution = "@$authorLogin"
             authorName = $authorDisplayName
@@ -814,7 +871,8 @@ switch ($Action) {
             specification = @($normalizedSpecification)
             testCaseIds = @($normalizedTestCaseIds)
             rfcIds = @($normalizedRfcIds)
-            architectureDecision = [bool]$ArchitectureDecision
+            adrIds = @($normalizedAdrIds)
+            architectureDecision = $hasArchitectureDecision
             flavor = $Flavor
             inScope = $InScope.Trim()
             outScope = $OutScope.Trim()
@@ -829,15 +887,23 @@ switch ($Action) {
     }
     "next-rfc-id" {
         $index = Get-RfcIndex
-        $numbers = @($index.rfcs | ForEach-Object {
-            if ([string]$_.id -match "^RFC-(\d{3})$") {
-                [int]$Matches[1]
-            }
-        } | Sort-Object)
-        $nextNumber = if ($numbers.Count -eq 0) { 1 } else { $numbers[-1] + 1 }
+        $nextNumber = [int]$index.nextNumber
         $result = [pscustomobject][ordered]@{
             id = "RFC-{0:D3}" -f $nextNumber
-            filePattern = "RFC-$("{0:D3}" -f $nextNumber)-short-decision-name.md"
+            filePattern = "RFC-$("{0:D3}" -f $nextNumber)-short-proposal-name.md"
+        }
+        if ($AsJson) {
+            $result | ConvertTo-Json -Compress
+        } else {
+            $result.id
+        }
+    }
+    "next-adr-id" {
+        $index = Get-AdrIndex
+        $nextNumber = [int]$index.nextNumber
+        $result = [pscustomobject][ordered]@{
+            id = "ADR-{0:D3}" -f $nextNumber
+            filePattern = "ADR-$("{0:D3}" -f $nextNumber)-short-decision-name.md"
         }
         if ($AsJson) {
             $result | ConvertTo-Json -Compress

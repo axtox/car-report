@@ -1,55 +1,49 @@
-# RFC-___: Short decision title
+# RFC-___: Short proposal title
 
 - Status: Proposed
 - Type: Domain / architecture / technology / process
 - Date:
-- Decision owner:
+- Proposal owner:
 - Related issues:
 - Affected glossary terms:
-- Supersedes:
+- Reviewed test cases:
+- Resulting ADR: Pending
 
 ## Context and problem statement
 
-Describe the significant requirement or trade-off in two to five sentences. Link the issue and
-relevant code/history.
+Describe the significant requirement or trade-off in two to five sentences. Link the feature issue,
+reviewed test IDs, and relevant code/history.
 
 ## Decision drivers
 
-- 
+-
 
-## Considered options
+## Proposal
 
-### Option 1
+Describe one architecture path. Do not write a final repository decision.
 
-- Benefit:
-- Cost/risk:
+## Benefits
 
-### Option 2
+-
 
-- Benefit:
-- Cost/risk:
+## Costs and risks
 
-## Decision outcome
+-
 
-State the chosen option and why. Include rejected options when the comparison matters.
+## Compatibility and migration
 
-## Consequences
+Describe data, flavor, API, Android, performance, rollback, and operational effects.
 
-- Good:
-- Bad:
-- Unknowns:
-- Revisit triggers:
+## Evaluation
 
-## Confirmation
+List spikes, measurements, tests, or review questions needed to compare this proposal.
 
-List tests, architecture checks, migration evidence, or review questions that confirm compliance.
-
-## Evidence and confidence
+## Evidence and open questions
 
 - Code/config:
 - Commits/history:
-- Inference:
+- Open question:
 - Confidence: High / Medium / Low
 
-For a historical reconstruction, distinguish observed facts from inferred rationale. Do not present
-an inference as an original statement by the author.
+After the user chooses, change this RFC to `Selected` or `Rejected`, link the resulting ADR, and
+preserve the proposal unchanged except for that lifecycle metadata.

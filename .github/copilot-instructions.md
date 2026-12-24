@@ -28,7 +28,10 @@
    title and explicit assignees, then require a live readback after MCP completion.
    UI negative tests reflect the field's actual input constraints and prepared emulator IME.
    New or materially changed domain terms require glossary context in the issue. Architecture
-   decisions require an RFC link; the `android-architect` proposes and the user decides.
+   decisions require an accepted ADR link before implementation; the `android-architect` compares
+   RFC proposal alternatives after tests and the user chooses.
+   The required feature flow is: idea discussion, feature issue, reviewed test cases, architecture
+   RFC/ADR selection when needed, then implementation.
 3. Treat a task as not ready when acceptance criteria, data compatibility, flavor scope, or
    platform behavior is ambiguous. Ask one focused question before editing.
 4. If more than one materially different implementation affects user data, public behavior,

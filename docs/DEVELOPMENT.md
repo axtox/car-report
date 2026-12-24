@@ -39,7 +39,7 @@ powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 run -Flavor
 
 # Validate Gherkin/TestOps traceability or run the Playwright-like Android journeys.
 powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 catalog
-powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 rfc
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 architecture
 powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 e2e -Flavor foss
 
 # Select the smallest capable agent/model for a backlog task.
@@ -159,10 +159,10 @@ powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 refresh
 Before delegating an Android task, run or follow
 [AGENT-ROUTING.md](AGENT-ROUTING.md). The custom agents prefer an economy model for bounded work,
 a balanced model for ordinary implementation, and a deep model only for data, migration, sync,
-architecture/RFC, security, or release review. Users select only `Car Report Legacy` or
+architecture RFC/ADR, security, or release review. Users select only `Car Report Legacy` or
 `Car Report Feature`; the specialist model routing stays internal. Architecture questions route to
-the hidden `android-architect`, which updates RFCs and the domain glossary without accepting new
-decisions automatically.
+the hidden `android-architect`, which compares RFC proposals, creates the user's accepted ADR, and
+updates the domain glossary without accepting decisions automatically.
 
 Curated Google skills: `android-cli`, `agp-9-upgrade`,
 `migrate-xml-views-to-jetpack-compose`, `testing-setup`, `navigation-3`,

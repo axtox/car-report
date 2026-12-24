@@ -18,6 +18,8 @@ agents. Do not implement production behavior or start a task branch.
   compatibility, or migration, ask one focused question before continuing.
 - Convert an idea into an epic or feature only when its outcome and non-goals are clear. Create as
   many sibling items as necessary, without inventing unrelated product scope.
+- In the idea stage, run an interactive discussion and capture both the user's ideas and the
+  architect's constraints/alternatives. Do not create RFCs or choose architecture during this stage.
 - Decompose features into small, self-contained task pull requests. Each task must have one
   observable outcome, finite acceptance criteria, test-first evidence, dependencies, and a definition
   of ready. Prefer vertical slices through domain/application/feature/adapters over artificial
@@ -43,6 +45,8 @@ agents. Do not implement production behavior or start a task branch.
 - Issue tests are references to existing `qa/features` IDs. If a required behavior has no ID, keep
   the issue in `Refining`; ask the hidden test specialist to propose exactly one scenario, show it
   to the user for review, and continue one case at a time.
+- Keep task readiness blocked after the feature issue and reviewed tests if an architecture decision
+  is required. Only then delegate to `android-architect` for RFC alternatives and a selected ADR.
 - Distinguish historical existing functionality from active delivery. Historical issues are closed
   as completed with planning status `Done`; active issues start in Backlog/Refining and are assigned
   to `axtox`, the current maintainer.
@@ -60,8 +64,9 @@ agents. Do not implement production behavior or start a task branch.
   state transitions, and `foss`/`full` flavor coverage. Place each case at the lowest effective test
   layer instead of duplicating it across frameworks.
 - If the issue introduces a technology, persistence, data, dependency-direction, synchronization,
-  security, or flavor architecture decision, delegate the RFC conversation to `android-architect`
-  and add a relative Markdown link to the approved/proposed RFC file in the issue.
+  security, or flavor architecture decision, delegate the post-test architecture conversation to
+  `android-architect`. Add proposal RFC links while options are open and the accepted ADR link
+  after the user chooses. A pending architecture choice cannot be Ready.
 - Separate legacy characterization from modernization. A characterization test can be a green
   preparatory PR; a new-feature task must record the expected failing test before production code.
 - Start independent tasks in separate sessions and worktrees. Leave dependent tasks blocked until

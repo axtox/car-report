@@ -69,7 +69,8 @@ TestOps traceability, Maestro journeys, GitHub Actions jobs, and TDD rules are d
 [docs/TEST-STRATEGY.md](docs/TEST-STRATEGY.md). Model and token-efficient agent routing is defined in
 [docs/AGENT-ROUTING.md](docs/AGENT-ROUTING.md).
 Domain terminology is maintained in [docs/DOMAIN-GLOSSARY.md](docs/DOMAIN-GLOSSARY.md), and
-architecture decisions are stored as RFCs under [docs/rfcs](docs/rfcs/README.md).
+accepted architecture decisions are stored as ADRs under [docs/adrs](docs/adrs/README.md);
+competing proposal paths are RFCs under [docs/rfcs](docs/rfcs/README.md).
 
 **Note:** It seems gradle will try to download the Google Play Services libraries in a FOSS build,
 although they are not used for compiling. If you don't have these libraries available, you need

@@ -1,6 +1,6 @@
 # Domain glossary
 
-This glossary is the shared language for product issues, RFCs, domain code, tests, and reviews.
+This glossary is the shared language for product issues, RFCs, ADRs, domain code, tests, and reviews.
 Definitions describe Car Report's behavior, not Room/Android implementation details. A term marked
 as a candidate DDD role must still be confirmed by invariants and migration evidence before it is
 used as an architectural boundary.
@@ -17,8 +17,8 @@ used as an architectural boundary.
   refuelings, other costs, and reminders through persistence constraints.
 - **Origin:** present in the initial 2012 commit; first-start onboarding was added in commit
   `838a7be`.
-- **Issue/RFC:** [CR-1](https://github.com/axtox/car-report/issues/1),
-  [RFC-001](rfcs/RFC-001-car-primary-tracking-context.md).
+- **Issue/ADR:** [CR-1](https://github.com/axtox/car-report/issues/1),
+  [ADR-001](adrs/ADR-001-car-primary-tracking-context.md).
 
 ## FuelType
 

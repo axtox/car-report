@@ -17,12 +17,14 @@ description: Use for every Car Report backlog task. Enforces definition of ready
    option is already clear.
 7. Implement only a ready GitHub issue in a dedicated `task/CR-<number>-<short-title>`
    session/worktree.
-8. A ready feature includes the relevant domain summary and relative Markdown links to accepted
-   or proposed RFC files when the domain or architecture changes.
-9. UI-negative cases must reflect the actual `inputType`, filters, validators, and lower-layer
+8. Follow the sequence: idea discussion, feature issue, reviewed test cases, RFC proposal
+   comparison and accepted ADR when architecture is needed, then implementation.
+9. A ready feature includes the relevant domain summary and relative Markdown links to its accepted
+   ADR. RFC proposal links are comparison context, not an implementation decision.
+10. UI-negative cases must reflect the actual `inputType`, filters, validators, and lower-layer
    boundary. A character blocked by Android is tested as rejection, not as impossible validator
    input.
-10. For a GitHub issue update, include the canonical title and complete assignee list, then read the
+11. For a GitHub issue update, include the canonical title and complete assignee list, then read the
     issue back after the interactive MCP result. Continue the workflow after the readback.
 
 ## TDD loop

@@ -86,23 +86,25 @@ Do not paste full Gherkin or test code into the issue. If no case exists:
 
 Keep each scope/constraint statement concise and at most 300/600 characters.
 
-## RFCs
+## Architecture
 
-When the feature introduces or changes an architectural decision, list its `RFC-NNN` IDs:
+When the feature introduces or changes an architectural decision, show proposal RFCs and the
+accepted ADR separately:
 
 ```markdown
-- [RFC-001](rfcs/RFC-001-car-primary-tracking-context.md)
+- Proposal: [RFC-002](rfcs/RFC-002-proposal.md)
+- Proposal: [RFC-003](rfcs/RFC-003-proposal.md)
+- Decision: [ADR-002](adrs/ADR-002-decision.md)
 ```
 
-Always link an RFC ID to its relative Markdown file in `docs/rfcs`; do not use a bare ID or an
-external absolute URL. Do not summarize the RFC in the issue. The issue records the dependency; the
-RFC records options, decision, consequences, evidence, and confirmation.
+Create RFCs after the issue's test cases are reviewed. Use one RFC per materially different viable
+path; do not manufacture alternatives when only one path is viable. The user chooses, the selected
+proposal becomes `Selected`, alternatives become `Rejected`, and an accepted ADR records why.
 
-If a decision is still open, keep its RFC in `Proposed` status and link it from the issue. The
-architecture designer asks the user to decide; it does not accept it automatically.
-If the form marks `Introduces an architecture decision: Yes`, at least one RFC is required. A
-`Proposed` RFC keeps the issue in `Refining`; `Rejected` or `Superseded` RFCs cannot drive
-implementation.
+Always use relative Markdown links. A `Proposed` RFC is not an implementation decision and keeps the
+issue in `Refining`. The issue is not ready for code until an accepted ADR link exists. Existing
+governing ADRs may be referenced directly without new RFCs. Historical reconstructions are ADRs,
+not RFC proposals.
 
 ## Author footer
 
@@ -137,8 +139,9 @@ The normalized issue has exactly these product sections:
 ## Test cases
 ...
 
-## RFCs
-...
+## Architecture
+- Proposal: [RFC-___](...)
+- Decision: [ADR-___](...)
 
 ## Scope
 ...

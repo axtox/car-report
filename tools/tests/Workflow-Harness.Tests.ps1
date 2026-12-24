@@ -70,12 +70,22 @@ try {
         "Each issue must contain one feature."
     Assert-True ($contract.issueTemplate.body.sections -contains "Domain context") `
         "The unified issue contract must include domain context."
-    Assert-True ($contract.issueTemplate.body.sections -contains "RFCs") `
-        "The unified issue contract must include optional RFC references."
+    Assert-True ($contract.issueTemplate.body.sections -contains "Architecture") `
+        "The unified issue contract must include optional RFC proposals and an accepted ADR."
     Assert-True ([int]$contract.issueTemplate.body.domainModelsMax -eq 3) `
         "Issue domain context must stay concise."
     Assert-True ([int]$contract.issueTemplate.body.rfcIdsMax -eq 5) `
-        "Issue RFC references must stay bounded."
+        "Issue RFC proposal references must stay bounded."
+    Assert-True ([int]$contract.issueTemplate.body.adrIdsMax -eq 5) `
+        "Issue ADR decision references must stay bounded."
+    Assert-True ([string]$contract.stages.idea.next -eq "decomposition") `
+        "Idea discussion must precede feature issue specification."
+    Assert-True ([string]$contract.stages.decomposition.next -eq "test-design") `
+        "Feature issue specification must precede test design."
+    Assert-True ([string]$contract.stages."test-design".next -eq "architecture") `
+        "Reviewed test cases must precede architecture selection."
+    Assert-True ([string]$contract.stages.architecture.next -eq "ready") `
+        "Architecture selection must precede Definition of Ready and production code."
     Assert-True ([string]$contract.issueLifecycle.historical.planningStatus -eq "Done") `
         "Historical records must be completed."
     Assert-True ([string]$contract.issueLifecycle.historical.state -eq "closed") `
@@ -86,6 +96,13 @@ try {
         "New active issues must be assigned to the current maintainer."
     Assert-True ($contract.issueLifecycle.active.defaultAssignees -contains "axtox") `
         "New active issues must be assigned to axtox."
+    Assert-True ([bool]$contract.github.issueWrite.alwaysIncludeTitle -eq $true) `
+        "GitHub MCP issue updates must always include the canonical title."
+    Assert-True ([bool]$contract.github.issueWrite.verifyAfterWrite -eq $true) `
+        "GitHub MCP issue writes must be verified by a read after the write."
+    Assert-True (
+        [bool]$contract.github.issueWrite.clearAssigneesForUnassignableHistorical -eq $true
+    ) "Historical GitHub issues with an unassignable author must explicitly clear assignees."
     Assert-True ($contract.testing.qaMatrix -contains "equivalence classes") `
         "The proposed QA matrix must be part of the workflow contract."
     Assert-True ($contract.testing.qaMatrix -contains "foss/full flavor matrix") `
@@ -101,7 +118,8 @@ try {
         "User use cases",
         "Specification",
         "Test case references",
-        "RFC references",
+        "RFC proposal references",
+        "ADR decision references",
         "Introduces an architecture decision",
         "Scope",
         "Constraints",
@@ -130,6 +148,11 @@ try {
     Assert-True ($architecture -match "Ponytail") "Architecture guide must prevent unnecessary abstractions."
     Assert-True (-not (Test-Path (Join-Path $repoRoot ".github\mcp\github-workflow.json"))) `
         "VS Code must reuse its existing GitHub MCP connection, not a tracked repository copy."
+    $gradleWrapper = Get-Content -Raw (Join-Path $repoRoot "gradle\wrapper\gradle-wrapper.properties")
+    Assert-True ($gradleWrapper -match "gradle-4\.10\.1-all\.zip") `
+        "The legacy AGP 3.3.1 app must keep the Gradle 4.10.1 characterization baseline."
+    Assert-True ((Get-Content -Raw (Join-Path $repoRoot "tools\android-harness.ps1")) -match
+        "candidateMajor -eq [`$]major") "Harness must ignore an incompatible ambient JAVA_HOME."
     $plannerTools = Get-Content -Raw (Join-Path $repoRoot ".github\agents\android-planner.agent.md")
     $taskTools = Get-Content -Raw (Join-Path $repoRoot ".github\agents\android-task.agent.md")
     Assert-True ($plannerTools -match [regex]::Escape("github/issue_write")) `
@@ -138,18 +161,36 @@ try {
         "Planner must use the existing GitHub MCP hierarchy tool."
     Assert-True ($taskTools -match [regex]::Escape("github/create_pull_request")) `
         "Task agent must use the existing GitHub MCP PR tool."
+    Assert-True (-not ($taskTools -match [regex]::Escape("github/issue_write"))) `
+        "Task agent must delegate issue writes to the planner."
     Assert-True (-not ($taskTools -match [regex]::Escape("github/merge_pull_request"))) `
         "Task agent must not be allowed to auto-merge."
     Assert-True ($plannerTools -match [regex]::Escape("github/get_commit")) `
         "Planner must map git authorship through GitHub commit metadata."
     Assert-True ($plannerTools -match [regex]::Escape("github/update_issue_status")) `
         "Planner must set historical records to Done."
+    Assert-True ($plannerTools -match "Completed Successfully") `
+        "Planner must continue after interactive MCP completion."
+    Assert-True ($plannerTools -match "assignees: \[\]") `
+        "Planner must explicitly clear historical assignees."
     $legacyAgent = Get-Content -Raw (Join-Path $repoRoot ".github\agents\car-report-legacy.agent.md")
     Assert-True ($legacyAgent -match "historical") "Legacy entry agent must handle historical records."
     Assert-True ($legacyAgent -match "risk-based coverage") "Legacy entry agent must preserve the QA matrix."
-    Assert-True ($legacyAgent -match "android-architect") "Legacy entry agent must delegate RFC reconstruction."
+    Assert-True ($legacyAgent -match "android-architect") "Legacy entry agent must delegate ADR reconstruction."
     $featureAgent = Get-Content -Raw (Join-Path $repoRoot ".github\agents\car-report-feature.agent.md")
-    Assert-True ($featureAgent -match "android-architect") "Feature entry agent must delegate architecture/RFC work."
+    Assert-True ($featureAgent -match "android-architect") "Feature entry agent must delegate RFC and ADR work."
+    Assert-True (-not ($featureAgent -match [regex]::Escape("github/issue_write"))) `
+        "Feature entry agent must delegate issue writes to the planner."
+    $architectAgent = Get-Content -Raw (Join-Path $repoRoot ".github\agents\android-architect.agent.md")
+    Assert-True (-not ($architectAgent -match [regex]::Escape("github/issue_write"))) `
+        "Architecture designer must delegate issue writes to the planner."
+    $testAgent = Get-Content -Raw (Join-Path $repoRoot ".github\agents\android-test-engineer.agent.md")
+    Assert-True ($testAgent -match "blocked value") "Test agent must not invent impossible UI input."
+    Assert-True ($testAgent -match "stylus") "Test agent must avoid machine-specific stylus input."
+    Assert-True (Test-Path (Join-Path $repoRoot ".agents\skills\architecture-design\SKILL.md")) `
+        "The architecture skill must describe RFC proposals followed by an ADR."
+    Assert-True (-not (Test-Path (Join-Path $repoRoot ".agents\skills\architecture-rfc\SKILL.md"))) `
+        "The old decision-as-RFC skill must not remain."
 
     $historicalIssue = & $workflow issue-payload -RecordType "historical" `
         -IssueNumber 1 -Title "Onboarding" -OriginalAuthor "frigus02" `
@@ -168,16 +209,26 @@ try {
             "Car - primary tracking context for one vehicle. Stores name, color, initial mileage and suspension date; refuelings, costs and reminders belong to it."
         ) `
         -TestCaseIds @("CR-ONB-001", "CR-ONB-002") `
-        -RfcIds @("RFC-001") `
+        -AdrIds @("ADR-001") `
         -Flavor "both" -InScope "First-car onboarding" -OutScope "Later car management" `
         -EvidenceCommit "838a7be2538d1a65a1bb7ff0afb271550d4ce684cbc5d69e3051d1c4631fe49f" `
         -AsJson | ConvertFrom-Json
     Assert-True ($historicalIssue.title -eq "CR-1: Onboarding") "Historical issue title is not canonical."
+    Assert-True ($historicalIssue.githubUpdate.method -eq "update") `
+        "Issue payload must include a complete GitHub update operation."
+    Assert-True ($historicalIssue.githubUpdate.issue_number -eq 1) `
+        "GitHub update operation must retain the existing issue number."
+    Assert-True ($historicalIssue.githubUpdate.title -eq "CR-1: Onboarding") `
+        "GitHub update operation must always include the canonical title."
     Assert-True ($historicalIssue.state -eq "closed") "Historical issue payload must close the issue."
     Assert-True ($historicalIssue.stateReason -eq "completed") "Historical issue must close as completed."
     Assert-True ($historicalIssue.planningStatus -eq "Done") "Historical issue planning status must be Done."
     Assert-True (@($historicalIssue.assignees).Count -eq 0) `
         "Unconfirmed or external original authors must be left unassigned."
+    Assert-True (-not ($historicalIssue.assignees -contains "axtox")) `
+        "Historical records must not fall back to the active maintainer."
+    Assert-True (@($historicalIssue.githubUpdate.assignees).Count -eq 0) `
+        "The GitHub update operation must explicitly clear historical assignees."
     Assert-True ($historicalIssue.originalAuthor -eq "frigus02") "Historical evidence must record original author."
     Assert-True ($historicalIssue.attribution -eq "@frigus02") `
         "Original author must remain visible as issue attribution."
@@ -187,9 +238,9 @@ try {
     Assert-True ($issueBodyLines -contains "## Summary") "Issue body is missing Summary."
     Assert-True ($historicalIssue.body -match "Car - primary tracking context") `
         "Issue Summary must explain the relevant domain model."
-    Assert-True ($issueBodyLines -contains "## RFCs") "Issue body is missing linked RFC decisions."
-    Assert-True ($historicalIssue.body -match "\[RFC-001\]\(docs/rfcs/RFC-001-car-primary-tracking-context\.md\)") `
-        "Issue must link RFC-001 to its relative repository file."
+    Assert-True ($issueBodyLines -contains "## Architecture") "Issue body is missing linked architecture records."
+    Assert-True ($historicalIssue.body -match "\[ADR-001\]\(docs/adrs/ADR-001-car-primary-tracking-context\.md\)") `
+        "Issue must link ADR-001 to its relative repository file."
     Assert-True ($issueBodyLines -contains "## User use cases") "Issue body is missing user use cases."
     Assert-True ($issueBodyLines -contains "## Specification") "Issue body is missing specification."
     Assert-True ($issueBodyLines -contains "## Test cases") "Issue body is missing test references."
@@ -206,17 +257,19 @@ try {
         "Issue must reference repository test case IDs."
 
     $assignableHistoricalIssue = & $workflow issue-payload -RecordType "historical" `
-        -IssueNumber 3 -Title "Assignable original author" -OriginalAuthor "axtox" `
-        -AuthorName "axtox" `
+        -IssueNumber 3 -Title "Assignable original author" -OriginalAuthor "legacy-contributor" `
+        -AuthorName "Legacy Contributor" `
         -Summary "A historical feature exists." `
         -UseCases @("As a user, I can use the existing feature.") `
         -Specification @("The existing feature remains available.", "Its result stays compatible.") `
         -TestCaseIds @("CR-ONB-001") `
-        -RfcIds @("RFC-001") `
+        -AdrIds @("ADR-001") `
         -Flavor "both" -InScope "Existing behavior" -OutScope "New behavior" `
         -EvidenceCommit "681ca05" -OriginalAuthorAssignable -AsJson | ConvertFrom-Json
-    Assert-True ($assignableHistoricalIssue.assignees -contains "axtox") `
+    Assert-True ($assignableHistoricalIssue.assignees -contains "legacy-contributor") `
         "Confirmed repository collaborator should be assignable."
+    Assert-True (-not ($assignableHistoricalIssue.assignees -contains "axtox")) `
+        "Historical assignment must come only from the mapped original author."
 
     $activeIssue = & $workflow issue-payload -RecordType "active" `
         -IssueNumber 2 -Title "Onboarding validation" `
@@ -238,8 +291,8 @@ try {
     Assert-True ($activeIssue.assignees -contains "axtox") "Active issue must be assigned to the maintainer."
     Assert-True ($activeIssue.authorLine -eq "Author: [axtox](https://github.com/axtox)") `
         "New issue must identify the current maintainer."
-    Assert-True (-not ($activeIssue.body -match "(?m)^## RFCs\r?$")) `
-        "Issues without an architecture dependency must omit the optional RFC section."
+    Assert-True (-not ($activeIssue.body -match "(?m)^## Architecture\r?$")) `
+        "Issues without an architecture dependency must omit the optional Architecture section."
 
     Assert-Throws {
         & $workflow issue-payload -RecordType "active" -IssueNumber 4 `
@@ -266,11 +319,21 @@ try {
 
     Assert-Throws {
         & $workflow issue-payload -RecordType "active" -IssueNumber 9 `
-            -Title "Missing RFC" -AuthorName "axtox" -Summary "Summary" `
+            -Title "Unknown ADR" -AuthorName "axtox" -Summary "Summary" `
             -UseCases @("Use case") -Specification @("One", "Two") `
-            -TestCaseIds @("CR-ONB-001") -ArchitectureDecision `
+            -TestCaseIds @("CR-ONB-001") -AdrIds @("ADR-999") -ArchitectureDecision `
             -Flavor "both" -InScope "In" -OutScope "Out"
     }
+
+    $pendingArchitecture = & $workflow issue-payload -RecordType "active" -IssueNumber 11 `
+        -Title "Pending architecture" -AuthorName "axtox" -Summary "Summary" `
+        -UseCases @("Use case") -Specification @("One", "Two") `
+        -TestCaseIds @("CR-ONB-001") -ArchitectureDecision `
+        -Flavor "both" -InScope "In" -OutScope "Out" -AsJson | ConvertFrom-Json
+    Assert-True ($pendingArchitecture.planningStatus -eq "Refining") `
+        "An issue requiring architecture must remain Refining before an ADR is accepted."
+    Assert-True ($pendingArchitecture.body -match "Architecture decision pending") `
+        "Pending architecture must be visible in the issue."
 
     Assert-Throws {
         & $workflow issue-payload -RecordType "active" -IssueNumber 10 `
@@ -290,8 +353,51 @@ try {
     Assert-True ($missingTests.body -match "Create one scenario at a time") `
         "Missing tests must have an explicit reviewed-creation instruction."
 
+    $testEnvironmentPath = Join-Path $repoRoot ".github\android-test-environment.json"
+    Assert-True (Test-Path $testEnvironmentPath) "The deterministic Android test environment is missing."
+    $testEnvironment = Get-Content -Raw $testEnvironmentPath | ConvertFrom-Json
+    Assert-True ([int]$testEnvironment.emulator.apiLevel -eq 36) `
+        "Local and CI Android tests must pin the emulator API."
+    Assert-True ([string]$testEnvironment.emulator.profile -eq "medium_phone") `
+        "Android tests must pin the emulator profile."
+    Assert-True ([string]$testEnvironment.inputMethod.defaultIme -eq
+        "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME") `
+        "Android tests must pin a keyboard IME and avoid stylus input."
+    Assert-True ([string]$testEnvironment.inputMethod.configurationFrequency -eq "once per emulator") `
+        "Input-method configuration must not repeat for every test run."
+    Assert-True ([string]$testEnvironment.host.timeZone -eq "UTC") `
+        "Local JVM tests must pin the host-independent timezone."
+    $androidHarness = Get-Content -Raw (Join-Path $repoRoot "tools\android-harness.ps1")
+    Assert-True ($androidHarness -match "prepare-device") `
+        "Android harness must expose deterministic device preparation."
+    Assert-True ($androidHarness -match "configure-device") `
+        "Android harness must expose one-time device configuration."
+    $prepareDeviceScript = Get-Content -Raw (Join-Path $repoRoot "tools\prepare-android-test-device.ps1")
+    Assert-True ($prepareDeviceScript -match "cmd.*locale.*set-app-locales") `
+        "Android harness must pin the app locale."
+    Assert-True ($prepareDeviceScript -match "ime.*set") `
+        "Android harness must pin the interaction IME."
+    Assert-True ($prepareDeviceScript -match 'if \(\$ConfigureInputMethod\)') `
+        "IME discovery and disablement must run only during explicit one-time configuration."
+    Assert-True ($androidHarness.Contains(".maestro\flows\smoke")) `
+        "Maestro must target the top-level smoke flow directory."
+
+    $inputContractsPath = Join-Path $repoRoot "qa\ui-input-contracts.json"
+    Assert-True (Test-Path $inputContractsPath) "UI input contracts are missing."
+    $inputContracts = Get-Content -Raw $inputContractsPath | ConvertFrom-Json
+    $mileageContract = $inputContracts | Where-Object {
+        [string]$_.id -eq "UI-CAR-INITIAL-MILEAGE"
+    } | Select-Object -First 1
+    Assert-True ($null -ne $mileageContract) "The initial-mileage UI contract is missing."
+    Assert-True ([string]$mileageContract.inputType -eq "number") `
+        "The initial-mileage contract must reflect its number inputType."
+    Assert-True ($mileageContract.rejectedInput -contains "-") `
+        "The negative-mileage test must exercise a blocked minus sign, not an impossible validator input."
+
     $nextRfc = & $workflow next-rfc-id -AsJson | ConvertFrom-Json
     Assert-True ($nextRfc.id -eq "RFC-002") "RFC numbering must advance from the repository index."
+    $nextAdr = & $workflow next-adr-id -AsJson | ConvertFrom-Json
+    Assert-True ($nextAdr.id -eq "ADR-002") "ADR numbering must advance from the repository index."
 
     New-Item -ItemType Directory -Path $testRepo -Force | Out-Null
     & git -C $testRepo init --quiet

@@ -13,6 +13,7 @@
       "specification",
       "testCaseIds",
       "rfcIds",
+      "adrIds",
       "scope",
       "author",
       "branch",
@@ -29,6 +30,28 @@
         "hierarchy": "parent-child",
         "completionKeyword": "external integration mapping"
       }
+    }
+  },
+  "github": {
+    "issueWrite": {
+      "alwaysIncludeTitle": true,
+      "verifyAfterWrite": true,
+      "clearAssigneesForUnassignableHistorical": true,
+      "continueAfterInteractiveCompletion": true,
+      "verificationFields": [
+        "title",
+        "body",
+        "state",
+        "status",
+        "assignees"
+      ],
+      "updateFields": [
+        "title",
+        "body",
+        "state",
+        "stateReason",
+        "assignees"
+      ]
     }
   },
   "issueLifecycle": {
@@ -65,7 +88,7 @@
         "User use cases",
         "Specification",
         "Test cases",
-        "RFCs",
+        "Architecture",
         "Scope"
       ],
       "summaryMaxCharacters": 600,
@@ -81,12 +104,13 @@
       "constraintsMaxCharacters": 600,
       "testCasesMax": 20,
       "rfcIdsMax": 5,
+      "adrIdsMax": 5,
       "totalMaxCharacters": 4000,
       "testCasePattern": "^CR-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]{3}$",
       "authorFooter": "Author: [<display-name>](https://github.com/<login>)"
     },
     "readyRule": "A ready issue has at least one existing CR scenario ID. Missing scenarios keep the issue in Refining until each is created and reviewed.",
-    "architectureDecisionRule": "An architecture decision requires at least one RFC ID. Proposed decisions keep the issue in Refining; rejected or superseded RFCs cannot drive implementation."
+    "architectureDecisionRule": "After tests are reviewed, create multiple RFC proposals only when materially different viable paths exist. The issue stays in Refining until an accepted ADR records the user's choice; direct ADRs are allowed when no proposal comparison is needed."
   },
   "testing": {
     "qaMatrix": [
@@ -97,6 +121,13 @@
       "state transitions",
       "foss/full flavor matrix",
       "test each case at the lowest effective layer"
+    ],
+    "uiInputDiscovery": [
+      "inspect layout inputType and input filters",
+      "inspect form and domain validation",
+      "record the accepted and blocked input contract",
+      "assert platform-blocked input at the UI boundary",
+      "test bypassed value rules at the lowest non-UI layer"
     ],
     "deduplication": "Do not duplicate every case in unit, integration, UI, device, and E2E tests when one lower layer proves the behavior."
   },
@@ -132,13 +163,23 @@
       "next": "decomposition"
     },
     "decomposition": {
-      "purpose": "Create one epic or feature and the smallest set of self-contained task PRs.",
-      "exit": "Each task has one outcome, finite acceptance criteria, dependencies, and no unresolved product decision.",
+      "purpose": "Create one feature issue and the smallest set of self-contained task PRs from the discussed idea.",
+      "exit": "Each feature has one outcome, finite acceptance criteria, dependencies, and a portable issue definition.",
+      "next": "test-design"
+    },
+    "test-design": {
+      "purpose": "Create and review the Gherkin and test IDs that cover the feature before architecture is selected.",
+      "exit": "All required CR-AREA-NNN cases exist, are reviewed, and are linked from the issue.",
+      "next": "architecture"
+    },
+    "architecture": {
+      "purpose": "Compare RFC proposals when needed, let the user choose, and record the accepted ADR.",
+      "exit": "The feature has no unresolved architecture choice; consequential choices have an accepted ADR and linked RFC context.",
       "next": "ready"
     },
     "ready": {
       "purpose": "Confirm Definition of Ready and publish the task in the tracking system.",
-      "exit": "The task has a stable tracking ID, mode, flavor/data/security scope, test plan, and route.",
+      "exit": "The task has a stable tracking ID, mode, flavor/data/security scope, reviewed tests, accepted ADR when required, and route.",
       "next": "test-first"
     },
     "test-first": {

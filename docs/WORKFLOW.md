@@ -111,8 +111,8 @@ All current and future issues use the same product specification (SDD):
 3. `## User use cases` — 1–5 persona/need/purpose bullets, at most 180 characters each.
 4. `## Specification` — 2–8 observable Given/When/Then rules, at most 180 characters each.
 5. `## Test cases` — repository `CR-AREA-NNN` IDs only; no duplicated Gherkin body.
-6. Optional `## RFCs` — relative Markdown links to `RFC-NNN` files only when the feature depends on
-   an architectural decision.
+6. Optional `## Architecture` — relative links to RFC proposal alternatives and the accepted
+   `ADR-NNN` decision when the feature depends on architecture.
 7. `## Scope` — flavor, in, out, and optional concise constraints.
 8. One plain `Author: [display name](https://github.com/login)` footer line.
 
@@ -129,25 +129,31 @@ with the canonical definition and repeat the short user-facing definition in the
 glossary is the durable cross-issue reference; the issue contains the slice needed to implement and
 review that feature.
 
-## RFC process
+## RFC proposal and ADR process
 
-Use an RFC for architecture, technology, persistence, data migration, dependency-direction,
-synchronization, security, or flavor decisions that have durable cross-feature consequences. One
-RFC captures one decision.
+An RFC is a request for comments on one architecture path. An ADR records the accepted decision.
+Use this process only for architecture, technology, persistence, migration, dependency-direction,
+synchronization, security, or flavor choices with durable cross-feature consequences.
 
-1. `Car Report Feature` or `Car Report Legacy` delegates the discussion to `android-architect`.
-2. The architect inspects code, migrations, tests, and git history before proposing alternatives.
-3. For a new decision, it writes `Proposed`, compares realistic options, recommends one, and waits
-   for the user's approval.
-4. For an existing decision, it marks `Accepted (historical reconstruction)`, distinguishes observed
-   facts from inferred rationale, and records evidence and confidence.
-5. Link the RFC to its `CR-<number>` issue and add a relative Markdown link to the RFC file in that
-   issue's optional `RFCs` section.
-6. Update `docs/DOMAIN-GLOSSARY.md` if the decision changes the ubiquitous language.
-7. Run `tools\android-harness.ps1 rfc`.
-8. Accepted/rejected RFCs are immutable; supersede them with a later RFC.
+1. Complete the idea discussion and create the feature issue.
+2. Create and review the required `CR-AREA-NNN` cases before selecting architecture.
+3. Delegate the constrained architecture question to `android-architect`.
+4. If at least two materially different viable paths exist, write one `Proposed` RFC per path.
+5. Discuss the RFCs with the user, including their own ideas and the pros/cons, risks, migration,
+   flavor, performance, security, reversibility, and confirmation plan.
+6. The user chooses. Mark the selected RFC `Selected`, the others `Rejected`.
+7. Create one accepted ADR explaining why the selected path won and why the others did not.
+8. Link the RFC proposals and ADR in the issue's `## Architecture` section, then update the glossary
+   if the decision changes ubiquitous language.
+9. Run `tools\android-harness.ps1 architecture`.
 
-The template and lifecycle are documented in [docs/rfcs/README.md](rfcs/README.md).
+If only one path is viable, or an existing ADR already governs the work, do not manufacture RFCs.
+Create or reference the ADR directly. For legacy reconstruction, record an
+`Accepted (historical reconstruction)` ADR and distinguish evidence from inferred rationale; do not
+invent historical RFC proposals.
+
+RFC lifecycle and template: [docs/rfcs/README.md](rfcs/README.md).
+ADR lifecycle and template: [docs/adrs/README.md](adrs/README.md).
 
 Keep one feature per issue. Move adjacent capabilities to separate linked issues before the
 Definition of Ready rather than creating a long omnibus specification.
@@ -250,21 +256,7 @@ For an idea to become an epic or feature, record:
 - flavor/data/platform/security compatibility,
 - unresolved decisions and dependencies.
 
-## 2. Test discovery and Definition of Ready
-
-The issue links to stable IDs in `qa/features` and `qa/traceability.json`. Do not copy the full
-scenario into the issue. The agent:
-
-1. Searches the catalog for existing scenario IDs matching the use cases/specification.
-2. Adds only the smallest relevant IDs to `## Test cases`.
-3. If a required behavior has no scenario, keeps the issue in `Refining`.
-4. Delegates one missing scenario to the hidden test specialist, asks for user review, and waits.
-5. Creates the next scenario only after the prior scenario is approved.
-6. Moves to `Ready` after the issue has all required, reviewed test IDs.
-
-This preserves SDD without turning the issue into a duplicate test document.
-
-## 3. Decomposition and Definition of Ready
+## 2. Feature issue and decomposition
 
 Split a feature into the smallest set of tasks that are still complete and reviewable. One task
 should:
@@ -280,21 +272,50 @@ Do not split an API from its only usage, a UI from its behavior, or a test into 
 Do not combine unrelated cleanup with a feature. Google engineering guidance calls this a
 [small, self-contained change](https://google.github.io/eng-practices/review/developer/small-cls.html).
 
-A task is ready only when the issue form contains:
+Publish the initial feature/task issue through GitHub MCP with:
 
 - the canonical `CR-<number>: <name>` title,
 - one feature with a concise summary, user use cases, and observable specification,
 - the domain context for any newly introduced or materially used concept,
 - `foss`/`full` scope,
-- one or more approved `CR-AREA-NNN` test references,
-- referenced RFC IDs for relevant architecture decisions,
+- an architecture-decision flag when the feature may need a durable choice,
 - optional constraints, dependencies, and open decisions,
 - the final Author footer line.
 
-Publish ready tasks through GitHub MCP. If the MCP write operation is unavailable, stop with the
-ready issue payload and state the blocker; do not silently switch to a browser or `gh` operation.
+The issue remains `Refining` until tests and any required architecture are resolved. If the MCP
+write operation is unavailable, stop with the issue payload and state the blocker.
 
-## 4. Branch and session isolation
+## 3. Test discovery and review
+
+The issue links to stable IDs in `qa/features` and `qa/traceability.json`. Do not copy the full
+scenario into the issue. The agent:
+
+1. Searches the catalog for existing scenario IDs matching the use cases/specification.
+2. Adds only the smallest relevant IDs to `## Test cases`.
+3. If a required behavior has no scenario, keeps the issue in `Refining`.
+4. Delegates one missing scenario to the hidden test specialist, asks for user review, and waits.
+5. Creates the next scenario only after the prior scenario is approved.
+6. Advances to architecture only after all required cases are reviewed and linked.
+
+This preserves SDD without turning the issue into a duplicate test document.
+
+## 4. Architecture proposals and decision
+
+After the tests are reviewed:
+
+1. Decide whether the feature actually needs a new architecture decision.
+2. If multiple viable paths have material trade-offs, create one RFC for each path.
+3. Discuss the RFCs and the user's own ideas; recommend but do not choose for the user.
+4. Record the selection in an accepted ADR, marking RFCs selected/rejected.
+5. If only one path is viable or an existing ADR governs it, record/reference the ADR directly.
+6. Keep the issue in `Refining` until the accepted ADR link exists.
+
+No production code starts from a `Proposed` RFC.
+
+## 5. Definition of Ready and branch isolation
+
+A task becomes `Ready` only when it has reviewed tests and, when architecture is required, an
+accepted ADR. Proposal RFCs are comparison context and do not replace the ADR.
 
 Use one session and one worktree per implementation task:
 
@@ -331,7 +352,7 @@ review fixes to the original task session/worktree. The mode and tracking ID are
 `start`; if the task's fundamental outcome changes, close or refine it and create the appropriate
 follow-up task instead of repurposing the branch.
 
-## 5. Test-first evidence
+## 6. Test-first evidence
 
 In a `feature-tdd` task, run the smallest acceptance test and record the expected failure:
 
@@ -361,7 +382,7 @@ powershell -ExecutionPolicy Bypass -File .\tools\workflow-harness.ps1 record-tes
 The harness rejects the wrong result and rejects any later verification that lacks the test-first
 record.
 
-## 6. Implementation and verification loop
+## 7. Implementation and verification loop
 
 After test-first evidence, work in coherent commit-sized increments. An increment can contain a
 behavior, its focused test, and its directly affected wiring; it should not mix unrelated cleanup.
@@ -437,7 +458,7 @@ turn a failed assertion into a pass. Once `device`, `e2e`, or `catalog` is decla
 workflow persists that requirement and blocks later completion even if the flag is omitted.
 `integration` follows the same persistence rule.
 
-## 7. Pull request and user approval
+## 8. Pull request and user approval
 
 Generate the complete MCP PR payload from recorded evidence:
 
@@ -469,7 +490,7 @@ it in draft while making approved commit candidates. The fast CI job runs during
 integration and device jobs wait until the PR is marked ready for review. Final review requires all
 applicable heavy checks.
 
-## 8. Completion
+## 9. Completion
 
 After the user merges:
 

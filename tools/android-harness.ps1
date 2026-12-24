@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet("doctor", "bootstrap", "refresh", "catalog", "rfc", "route", "build", "unit", "lint", "device", "emulator", "e2e", "run")]
+    [ValidateSet("doctor", "bootstrap", "refresh", "catalog", "architecture", "rfc", "adr", "route", "build", "unit", "lint", "device", "emulator", "configure-device", "prepare-device", "e2e", "run")]
     [string]$Action = "doctor",
 
     [ValidateSet("all", "foss", "full")]
@@ -113,11 +113,25 @@ function Get-WrapperJavaMajor {
 }
 
 function Get-JavaHome {
+    $major = Get-WrapperJavaMajor
     if ($env:JAVA_HOME -and (Test-Path (Join-Path $env:JAVA_HOME "bin\java.exe"))) {
-        return $env:JAVA_HOME
+        $previousErrorAction = $ErrorActionPreference
+        $ErrorActionPreference = "Continue"
+        try {
+            $candidateVersion = & (Join-Path $env:JAVA_HOME "bin\java.exe") -version 2>&1
+        }
+        finally {
+            $ErrorActionPreference = $previousErrorAction
+        }
+        $versionLine = $candidateVersion | Select-Object -First 1
+        if ($versionLine -match 'version "(1\.)?(\d+)') {
+            $candidateMajor = [int]$Matches[2]
+            if ($candidateMajor -eq $major) {
+                return $env:JAVA_HOME
+            }
+        }
     }
 
-    $major = Get-WrapperJavaMajor
     $adoptiumRoot = "C:\Program Files\Eclipse Adoptium"
     if (Test-Path $adoptiumRoot) {
         $match = Get-ChildItem $adoptiumRoot -Directory |
@@ -189,7 +203,22 @@ function Get-CapitalizedFlavor {
 
 function Invoke-Gradle {
     param([Parameter(Mandatory = $true)][string[]]$Tasks)
-    Invoke-Native -FilePath $gradleWrapper -ArgumentList ($Tasks + "--no-daemon") -Description "Gradle $($Tasks -join ' ')"
+    $testEnvironment = Get-Content -Raw (Join-Path (Join-Path $repoRoot ".github") "android-test-environment.json") |
+        ConvertFrom-Json
+    $arguments = @("-Duser.timezone=$($testEnvironment.host.timeZone)") + $Tasks + @("--no-daemon")
+    $previousJavaToolOptions = $env:JAVA_TOOL_OPTIONS
+    try {
+        $javaToolOptions = @(
+            $previousJavaToolOptions,
+            "-Duser.timezone=$($testEnvironment.host.timeZone)"
+        ) | Where-Object { $_ } | ForEach-Object { $_ } | Select-Object -Unique
+        $env:JAVA_TOOL_OPTIONS = $javaToolOptions -join " "
+        Invoke-Native -FilePath $gradleWrapper -ArgumentList $arguments `
+            -Description "Gradle $($Tasks -join ' ')"
+    }
+    finally {
+        $env:JAVA_TOOL_OPTIONS = $previousJavaToolOptions
+    }
 }
 
 function Get-OnlineEmulator {
@@ -227,18 +256,55 @@ function Start-Emulator {
         return
     }
 
-    $arguments = @("emulator", "start", $AvdName)
+    $testEnvironment = Get-Content -Raw (Join-Path (Join-Path $repoRoot ".github") "android-test-environment.json") |
+        ConvertFrom-Json
+    $emulatorExecutable = Join-Path $script:androidSdk "emulator\emulator.exe"
+    $arguments = @(
+        "-avd", $AvdName,
+        "-timezone", [string]$testEnvironment.emulator.timeZone,
+        "-no-snapshot-load",
+        "-no-snapshot-save"
+    )
     if ($Headless) {
-        $arguments += "--headless"
+        $arguments += "-no-window"
     }
 
     Write-Host ""
     Write-Host "==> Starting emulator $AvdName"
-    & $script:androidCli @arguments
-    if ($LASTEXITCODE -ne 0) {
-        Write-Warning "Android CLI readiness detection ended before boot completion; checking the adb boot signal."
+    if ($Headless) {
+        $process = Start-Process -FilePath $emulatorExecutable -ArgumentList $arguments `
+            -WindowStyle Hidden -PassThru
+    } else {
+        $process = Start-Process -FilePath $emulatorExecutable -ArgumentList $arguments -PassThru
+    }
+    Start-Sleep -Seconds 2
+    if ($process.HasExited) {
+        throw "Unable to start emulator $AvdName."
     }
     Wait-ForEmulatorBoot
+}
+
+function Prepare-TestDevice {
+    param(
+        [switch]$ClearData,
+        [switch]$ConfigureInputMethod
+    )
+    $serial = Get-OnlineEmulator
+    if (-not $serial) {
+        throw "No online emulator is available for test preparation."
+    }
+    $arguments = @(
+        "-AdbPath", $script:adb,
+        "-Serial", $serial
+    )
+    if ($ClearData) {
+        $arguments += "-ClearData"
+    }
+    if ($ConfigureInputMethod) {
+        $arguments += "-ConfigureInputMethod"
+    }
+    Invoke-RepositoryScript -RelativePath "tools\prepare-android-test-device.ps1" `
+        -ArgumentList $arguments
 }
 
 function Get-Maestro {
@@ -289,7 +355,7 @@ function Invoke-Maestro {
             "--output", (Join-Path $outputRoot "report.xml"),
             "--test-output-dir", (Join-Path $outputRoot "artifacts"),
             "--test-suite-name", "Car Report $CurrentFlavor smoke",
-            (Join-Path $repoRoot ".maestro\flows")
+            (Join-Path $repoRoot ".maestro\flows\smoke")
         ) -Description "Maestro $CurrentFlavor $MaestroTags journeys"
     }
     finally {
@@ -320,9 +386,11 @@ try {
         return
     }
 
-    if ($Action -eq "rfc") {
+    if ($Action -in @("architecture", "rfc", "adr")) {
         Invoke-RepositoryScript -RelativePath "tools\tests\Validate-Rfcs.Tests.ps1"
         Invoke-RepositoryScript -RelativePath "tools\validate-rfcs.ps1"
+        Invoke-RepositoryScript -RelativePath "tools\tests\Validate-Adrs.Tests.ps1"
+        Invoke-RepositoryScript -RelativePath "tools\validate-adrs.ps1"
         return
     }
 
@@ -354,6 +422,8 @@ try {
                 Invoke-Native -FilePath $script:androidCli -ArgumentList @("emulator", "create", $AvdName) `
                     -Description "Creating emulator profile $AvdName"
             }
+            Start-Emulator
+            Prepare-TestDevice -ConfigureInputMethod
         }
         "refresh" {
             Invoke-Native -FilePath $script:androidCli -ArgumentList @("sdk", "update") -Description "Updating Android SDK"
@@ -393,6 +463,7 @@ try {
         }
         "device" {
             Start-Emulator
+            Prepare-TestDevice -ClearData
             $tasks = foreach ($currentFlavor in Get-Flavors) {
                 "connected$(Get-CapitalizedFlavor $currentFlavor)DebugAndroidTest"
             }
@@ -401,11 +472,20 @@ try {
         "emulator" {
             Start-Emulator
         }
+        "configure-device" {
+            Start-Emulator
+            Prepare-TestDevice -ConfigureInputMethod
+        }
+        "prepare-device" {
+            Start-Emulator
+            Prepare-TestDevice -ClearData
+        }
         "e2e" {
             Start-Emulator
             foreach ($currentFlavor in Get-Flavors) {
                 $capitalizedFlavor = Get-CapitalizedFlavor $currentFlavor
                 Invoke-Gradle -Tasks @("install${capitalizedFlavor}Debug")
+                Prepare-TestDevice -ClearData
                 Invoke-Maestro -CurrentFlavor $currentFlavor
             }
         }

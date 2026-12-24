@@ -15,7 +15,7 @@ $policy = Get-Content -Raw $policyPath | ConvertFrom-Json
 $taskText = $Task.ToLowerInvariant()
 
 $reviewPattern = "\breview\b|\baudit\b|\bcode review\b|\bcheck (the )?(diff|pr)\b"
-$architecturePattern = "\brfc\b|\barchitecture (decision|design|option|options)\b|\badoption\b|\btechnology choice\b|\bchoose (a|the) (database|database engine|persistence|framework|architecture)\b|\breconstruct.*(architecture|decision)\b|\btrade[- ]?off(s)?\b"
+$architecturePattern = "\brfc\b|\badr\b|\barchitecture (decision|design|option|options|proposal)\b|\badoption\b|\btechnology choice\b|\bchoose (a|the) (database|database engine|persistence|framework|architecture)\b|\breconstruct.*(architecture|decision)\b|\btrade[- ]?off(s)?\b"
 $planningPattern = "\bidea\b|\bbacklog\b|\bepic(s)?\b|\bdecompos(e|ition)\b|\brefin(e|ement)\b|\bdefinition of ready\b|\bdiscover(y)?\b|\bplan (a|an|this|the) (new )?(feature|epic|idea|backlog)\b|\btask breakdown\b|\bnew feature\b|\bfeature request\b"
 $testPattern = "\btest(s|ing)?\b|\bcharacteriz(e|ation)\b|\btdd\b|\bgherkin\b|\bfixture\b|\bcoverage\b"
 $deepPattern = "\bmigration\b|\bmigrate\b|\bdatabase\b|\broom\b|\bschema\b|\bcsv\b|\bbackup\b|\brestore\b|\bsync(hronization)?\b|\bauth(entication)?\b|\bsecurity\b|\bpermission(s)?\b|\bintent(s)?\b|\bdata loss\b|\bdestructive\b|\bgoogle drive\b|\brelease-critical\b"
@@ -32,7 +32,7 @@ if ($taskText -match $reviewPattern) {
 } elseif ($taskText -match $architecturePattern) {
     $tier = "deep"
     $agent = "android-architect"
-    $reason = "Architecture trade-offs, RFCs, technology choices, and historical decision reconstruction use the deep design profile."
+    $reason = "RFC proposal comparison, accepted ADRs, technology choices, and historical decision reconstruction use the deep design profile."
 } elseif ($taskText -match $planningPattern) {
     $tier = "balanced"
     $agent = "android-planner"

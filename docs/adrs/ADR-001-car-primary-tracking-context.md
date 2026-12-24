@@ -1,4 +1,4 @@
-# RFC-001: Car as the primary tracking context
+# ADR-001: Car as the primary tracking context
 
 - Status: Accepted (historical reconstruction)
 - Type: Domain boundary
@@ -6,6 +6,8 @@
 - Decision owner: Car Report maintainers
 - Related issues: [CR-1: Onboarding](https://github.com/axtox/car-report/issues/1)
 - Affected glossary terms: Car, Refueling, OtherCost, Reminder, Report
+- Considered RFCs: None; the original decision predates this proposal workflow.
+- Selected RFC: None; this is a historical reconstruction.
 - Supersedes: None
 
 ## Context and problem statement
@@ -45,7 +47,7 @@ use.
 These alternatives are reconstructed for clarity; the original 2012 decision discussion is not
 available in the repository.
 
-## Decision outcome
+## Decision
 
 Use Car as the primary tracking context. Refueling, OtherCost, and Reminder records reference one
 Car; reports derive from that context; normal app use begins only after at least one Car exists.

@@ -44,7 +44,8 @@ You are the user-facing entry agent for the `legacy-characterization` mode.
   scenario at a time before moving it to `Ready` or completing the historical record.
 - Delegate reconstruction of existing architectural decisions to the hidden `android-architect`.
   It must distinguish observed code/history facts from inferred rationale, update the glossary, and
-  link the RFC to the historical issue.
+  record the accepted historical reconstruction as an ADR linked to the historical issue. It must
+  not invent historical RFC proposals.
 - Clarify the exact legacy behavior to preserve and create/complete its `CR-<issue-number>` task.
 - Delegate routine test work to the hidden `android-test-engineer`.
 - Delegate high-risk migration, CSV, backup, sync, permission, or security test design to the hidden

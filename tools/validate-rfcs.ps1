@@ -2,7 +2,9 @@
 param(
     [string]$IndexPath,
     [string]$RfcDirectory,
+    [string]$AdrIndexPath,
     [string]$GlossaryPath,
+    [string]$TraceabilityPath,
     [string]$ReportPath
 )
 
@@ -16,15 +18,21 @@ if (-not $RfcDirectory) {
 if (-not $IndexPath) {
     $IndexPath = Join-Path $RfcDirectory "index.json"
 }
+if (-not $AdrIndexPath) {
+    $AdrIndexPath = Join-Path (Join-Path (Join-Path $repoRoot "docs") "adrs") "index.json"
+}
 if (-not $GlossaryPath) {
     $GlossaryPath = Join-Path (Join-Path $repoRoot "docs") "DOMAIN-GLOSSARY.md"
+}
+if (-not $TraceabilityPath) {
+    $TraceabilityPath = Join-Path (Join-Path $repoRoot "qa") "traceability.json"
 }
 if (-not $ReportPath) {
     $ReportPath = Join-Path (Join-Path (Join-Path $repoRoot "build") "reports") "rfc-summary.json"
 }
 
 $errors = [System.Collections.Generic.List[string]]::new()
-$allowedStatuses = @("proposed", "accepted", "rejected", "superseded")
+$allowedStatuses = @("proposed", "selected", "rejected", "withdrawn")
 
 function Add-Error {
     param([Parameter(Mandatory = $true)][string]$Message)
@@ -46,11 +54,20 @@ try {
 
 $entries = @()
 $glossaryTerms = @()
+$knownTestIds = @()
 if ($index) {
     if ([int]$index.schemaVersion -ne 1) {
         Add-Error "RFC index schemaVersion must be 1."
     }
     $entries = @($index.rfcs)
+    $nextNumber = [int]$index.nextNumber
+    $maxNumber = @($entries | ForEach-Object {
+        if ([string]$_.id -match "^RFC-(\d{3})$") { [int]$Matches[1] }
+    } | Sort-Object | Select-Object -Last 1)
+    $requiredNext = if ($maxNumber) { [int]$maxNumber[0] + 1 } else { 2 }
+    if ($nextNumber -ne $requiredNext) {
+        Add-Error "RFC index nextNumber must be $requiredNext."
+    }
 }
 if (-not (Test-Path $GlossaryPath)) {
     Add-Error "Domain glossary is missing: $GlossaryPath."
@@ -58,17 +75,36 @@ if (-not (Test-Path $GlossaryPath)) {
     $glossaryContent = Get-Content -Raw $GlossaryPath
     $glossaryTerms = @([regex]::Matches($glossaryContent, "(?m)^## (.+)$") | ForEach-Object { $_.Groups[1].Value.Trim() })
 }
+if (-not (Test-Path $TraceabilityPath)) {
+    Add-Error "Test traceability is missing: $TraceabilityPath."
+} else {
+    try {
+        $traceability = Get-Content -Raw $TraceabilityPath | ConvertFrom-Json
+        $knownTestIds = @($traceability.PSObject.Properties.Name)
+    } catch {
+        Add-Error "Test traceability is invalid JSON: $($_.Exception.Message)"
+    }
+}
+$adrIndex = $null
+if (Test-Path $AdrIndexPath) {
+    try {
+        $adrIndex = Get-Content -Raw $AdrIndexPath | ConvertFrom-Json
+    } catch {
+        Add-Error "ADR index is invalid JSON: $($_.Exception.Message)"
+    }
+}
 
 $seenIds = @{}
 $indexedFiles = @{}
 $requiredSections = @(
     "## Context and problem statement",
     "## Decision drivers",
-    "## Considered options",
-    "## Decision outcome",
-    "## Consequences",
-    "## Confirmation",
-    "## Evidence and confidence"
+    "## Proposal",
+    "## Benefits",
+    "## Costs and risks",
+    "## Compatibility and migration",
+    "## Evaluation",
+    "## Evidence and open questions"
 )
 
 foreach ($entry in $entries) {
@@ -115,11 +151,37 @@ foreach ($entry in $entries) {
             Add-Error "$id glossary term '$domainTerm' is missing from DOMAIN-GLOSSARY.md."
         }
     }
-    if (@($entry.evidenceCommits).Count -eq 0) {
-        Add-Error "$id must record at least one evidence commit."
+    if (@($entry.testCaseIds).Count -eq 0) {
+        Add-Error "$id must link at least one reviewed test case."
     }
-    if ([bool]$entry.historicalReconstruction -and $status -ne "accepted") {
-        Add-Error "$id historical reconstructions must be accepted."
+    foreach ($testCaseId in @($entry.testCaseIds)) {
+        if ($knownTestIds -notcontains [string]$testCaseId) {
+            Add-Error "$id test case '$testCaseId' is missing from traceability."
+        }
+    }
+    $decisionAdrProperty = $entry.PSObject.Properties["decisionAdr"]
+    $decisionAdrId = if ($decisionAdrProperty) { [string]$decisionAdrProperty.Value } else { "" }
+    if ($status -eq "selected" -or $status -eq "rejected") {
+        if (-not $decisionAdrId) {
+            Add-Error "$id status '$status' requires a deciding ADR."
+        } elseif (-not $adrIndex) {
+            Add-Error "$id references $decisionAdrId but the ADR index is unavailable."
+        } else {
+            $decisionAdr = @($adrIndex.adrs | Where-Object {
+                [string]$_.id -eq $decisionAdrId
+            } | Select-Object -First 1)
+            if ($decisionAdr.Count -eq 0) {
+                Add-Error "$id references unknown ADR '$decisionAdrId'."
+            } elseif (@($decisionAdr[0].consideredRfcs) -notcontains $id) {
+                Add-Error "$id is not listed by ADR '$decisionAdrId'."
+            } elseif ($status -eq "selected" -and [string]$decisionAdr[0].selectedRfc -ne $id) {
+                Add-Error "$id is selected but ADR '$decisionAdrId' selects another RFC."
+            } elseif ($status -eq "rejected" -and [string]$decisionAdr[0].selectedRfc -eq $id) {
+                Add-Error "$id is rejected but ADR '$decisionAdrId' marks it selected."
+            }
+        }
+    } elseif ($decisionAdrId) {
+        Add-Error "$id status '$status' cannot link a deciding ADR yet."
     }
 
     if (-not $indexedFile -or -not (Test-Path $indexedFile)) {
@@ -144,8 +206,27 @@ foreach ($entry in $entries) {
             Add-Error "$id body does not mention linked issue '$issue'."
         }
     }
-    if ($status -eq "superseded" -and -not [string]$entry.supersedes) {
-        Add-Error "$id is superseded but has no replacement RFC."
+    if ($status -eq "selected" -or $status -eq "rejected") {
+        if ($decisionAdrId -and $content -notmatch [regex]::Escape($decisionAdrId)) {
+            Add-Error "$id body does not mention deciding ADR '$decisionAdrId'."
+        }
+    }
+}
+
+$migrationProperty = $index.PSObject.Properties["migrations"]
+$migrations = if ($migrationProperty) { @($migrationProperty.Value) } else { @() }
+foreach ($migration in $migrations) {
+    if ([string]$migration.id -notmatch "^RFC-\d{3}$" -or
+        [string]$migration.renamedTo -notmatch "^ADR-\d{3}$") {
+        Add-Error "RFC migration '$($migration.id)' must map RFC-NNN to ADR-NNN."
+    }
+    if ($seenIds.ContainsKey([string]$migration.id)) {
+        Add-Error "Migrated RFC '$($migration.id)' cannot be reused as a proposal."
+    }
+    if ($adrIndex -and -not @($adrIndex.adrs | Where-Object {
+        [string]$_.id -eq [string]$migration.renamedTo
+    })) {
+        Add-Error "Migrated RFC '$($migration.id)' maps to missing ADR '$($migration.renamedTo)'."
     }
 }
 
@@ -178,4 +259,4 @@ if ($errors.Count -gt 0) {
     exit 1
 }
 
-Write-Output "RFC catalog valid: $($entries.Count) records."
+Write-Output "RFC proposal catalog valid: $($entries.Count) records."

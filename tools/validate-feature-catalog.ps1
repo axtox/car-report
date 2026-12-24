@@ -2,6 +2,7 @@
 param(
     [string]$CatalogPath,
     [string]$TraceabilityPath,
+    [string]$InputContractsPath,
     [string]$ReportPath,
     [switch]$Release
 )
@@ -16,6 +17,9 @@ if (-not $CatalogPath) {
 }
 if (-not $TraceabilityPath) {
     $TraceabilityPath = Join-Path (Join-Path $repoRoot "qa") "traceability.json"
+}
+if (-not $InputContractsPath) {
+    $InputContractsPath = Join-Path (Join-Path $repoRoot "qa") "ui-input-contracts.json"
 }
 if (-not $ReportPath) {
     $ReportPath = Join-Path (Join-Path (Join-Path $repoRoot "build") "reports") "test-catalog-summary.json"
@@ -51,6 +55,9 @@ if (-not (Test-Path $CatalogPath)) {
 if (-not (Test-Path $TraceabilityPath)) {
     Add-Error "Traceability file does not exist: $TraceabilityPath"
 }
+if (-not (Test-Path $InputContractsPath)) {
+    Add-Error "UI input contracts file does not exist: $InputContractsPath"
+}
 
 $featureFiles = @()
 if (Test-Path $CatalogPath) {
@@ -70,6 +77,57 @@ if (Test-Path $TraceabilityPath) {
     }
     catch {
         Add-Error "Traceability file is not valid JSON: $($_.Exception.Message)"
+    }
+}
+
+$inputContracts = @{}
+if (Test-Path $InputContractsPath) {
+    try {
+        $rawContracts = @(Get-Content -Raw $InputContractsPath | ConvertFrom-Json)
+        foreach ($contract in $rawContracts) {
+            $id = [string]$contract.id
+            $layout = [string]$contract.layout
+            $resourceId = [string]$contract.resourceId
+            $inputType = [string]$contract.inputType
+            if (-not $id -or -not $layout -or -not $resourceId -or -not $inputType) {
+                Add-Error "Every UI input contract requires id, layout, resourceId, and inputType."
+                continue
+            }
+            if ($inputContracts.ContainsKey($id)) {
+                Add-Error "UI input contract '$id' is duplicated."
+                continue
+            }
+            $layoutPath = Resolve-RepositoryPath -RelativePath $layout
+            if (-not (Test-Path $layoutPath)) {
+                Add-Error "$id references a missing layout: $layout"
+                continue
+            }
+            [xml]$layoutXml = Get-Content -Raw $layoutPath
+            $androidNamespace = "http://schemas.android.com/apk/res/android"
+            $namespaces = New-Object System.Xml.XmlNamespaceManager($layoutXml.NameTable)
+            $namespaces.AddNamespace("android", $androidNamespace)
+            $field = $layoutXml.SelectSingleNode(
+                "//*[@android:id='@+id/$resourceId']",
+                $namespaces
+            )
+            if (-not $field) {
+                Add-Error "$id cannot find @$resourceId in $layout"
+                continue
+            }
+            $actualInputType = $field.GetAttribute("inputType", $androidNamespace)
+            if ($actualInputType -ne $inputType) {
+                Add-Error "$id expects inputType '$inputType' but $layout defines '$actualInputType'."
+                continue
+            }
+            if (@($contract.rejectedInput).Count -eq 0) {
+                Add-Error "$id must record at least one rejected input."
+                continue
+            }
+            $inputContracts[$id] = $contract
+        }
+    }
+    catch {
+        Add-Error "UI input contracts file is not valid JSON/XML: $($_.Exception.Message)"
     }
 }
 
@@ -161,6 +219,14 @@ foreach ($scenario in $scenarios) {
     if (-not $entryLayer -or $scenario.Layers -notcontains $entryLayer) {
         Add-Error "$($scenario.Id) traceability layer '$entryLayer' must be present in its scenario tags."
     }
+    $inputContractProperty = $entry.PSObject.Properties["inputContracts"]
+    if ($inputContractProperty) {
+        foreach ($inputContractId in @($inputContractProperty.Value)) {
+            if (-not $inputContracts.ContainsKey([string]$inputContractId)) {
+                Add-Error "$($scenario.Id) references unknown UI input contract '$inputContractId'."
+            }
+        }
+    }
 
     $implementations = @($entry.implementation)
     if ($entryStatus -eq "automated") {
@@ -199,6 +265,7 @@ $releaseGaps = @(
 $summary = [pscustomobject][ordered]@{
     featureFiles = $featureFiles.Count
     scenarios = $scenarios.Count
+    inputContracts = $inputContracts.Count
     automated = $automated
     planned = $planned
     releaseGaps = $releaseGaps

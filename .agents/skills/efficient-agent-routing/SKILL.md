@@ -12,7 +12,7 @@ Use the result as a preferred route, not permission to skip correctness:
 
 - `economy`: docs, one-file fixes, focused fixtures, and deterministic unit tests.
 - `balanced`: multi-file feature work and ordinary Kotlin/Compose integration.
-- `deep`: architecture/RFC decisions, migrations, user data, CSV/backup, sync/auth, permissions,
+- `deep`: RFC proposal/ADR decisions, migrations, user data, CSV/backup, sync/auth, permissions,
   security, or release review.
 
 The user starts with one of two entry agents:
@@ -24,7 +24,8 @@ Keep the following specialists internal (`user-invocable: false`) and invoke the
 agent when the matching route is needed:
 
 - `android-task` for bounded general work and orchestration.
-- `android-architect` for RFCs, technology trade-offs, and historical decision reconstruction.
+- `android-architect` for RFC proposal comparison, accepted ADRs, technology trade-offs, and
+  historical decision reconstruction.
 - `android-test-engineer` for test creation and characterization.
 - `android-modernizer` for multi-file implementation or compatibility work.
 - `android-reviewer` for independent high-risk review.

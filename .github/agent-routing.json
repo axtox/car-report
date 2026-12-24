@@ -34,7 +34,7 @@
       "maxWorkingFiles": 12,
       "maxReplyBullets": 10,
       "useFor": [
-        "architecture RFCs and technology trade-offs",
+        "architecture RFC proposals and accepted ADRs",
         "historical architectural decision reconstruction",
         "database or CSV migration",
         "backup and restore semantics",

@@ -19,7 +19,8 @@ You deliver exactly one ready GitHub task at a time when delegated by `Car Repor
   `docs/ARCHITECTURE.md`.
 - Require a `CR-<issue-number>` task, selected workflow mode, and dedicated
   `task/CR-<number>-<short-title>` session/worktree before editing production code. Follow
-  `docs/WORKFLOW.md`; discovery/decomposition belongs to `android-planner`.
+  `docs/WORKFLOW.md`; discovery/decomposition belongs to `android-planner`. If architecture is
+  required, require reviewed test IDs and an accepted ADR before editing production code.
 - Use the economy route directly for bounded low-risk work. Route multi-file implementation to
   `android-modernizer`, test creation to `android-test-engineer`, and data/security/release review
   to `android-reviewer`.

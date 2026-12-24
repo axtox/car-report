@@ -26,26 +26,25 @@ function Write-ValidFixture {
     @"
 {
   "schemaVersion": 1,
+  "nextNumber": 3,
   "rfcs": [
     {
-      "id": "RFC-001",
+      "id": "RFC-002",
       "title": "Car as the primary tracking context",
-      "status": "accepted",
-      "historicalReconstruction": true,
-      "file": "RFC-001-car-primary-tracking-context.md",
+      "status": "proposed",
+      "file": "RFC-002-car-primary-tracking-context.md",
       "issues": ["CR-1"],
       "domainTerms": ["Car"],
-      "evidenceCommits": ["80d172a"],
-      "supersedes": null
+      "testCaseIds": ["CR-ONB-001"]
     }
   ]
 }
 "@ | Set-Content -Path $indexPath -Encoding UTF8
 
     @"
-# RFC-001: Car as the primary tracking context
+# RFC-002: Car as the primary tracking context
 
-- Status: Accepted (historical reconstruction)
+- Status: Proposed
 - Related issues: CR-1
 - Affected glossary terms: Car
 
@@ -55,26 +54,25 @@ Car scopes operational records.
 ## Decision drivers
 - Scope records.
 
-## Considered options
-### Car as parent
-- Benefit: explicit ownership.
-
-### Global records
-- Risk: ambiguous ownership.
-
-## Decision outcome
+## Proposal
 Use Car as the parent.
 
-## Consequences
-- Good: explicit scope.
+## Benefits
+- Explicit ownership.
 
-## Confirmation
-- Foreign keys and onboarding tests.
+## Costs and risks
+- Car deletion affects dependent records.
 
-## Evidence and confidence
-- Commit: 80d172a
-- Confidence: High for the rule.
-"@ | Set-Content -Path (Join-Path $rfcDirectory "RFC-001-car-primary-tracking-context.md") -Encoding UTF8
+## Compatibility and migration
+- Preserve foreign-key ownership and migration behavior.
+
+## Evaluation
+- Confirm foreign keys and onboarding tests.
+
+## Evidence and open questions
+- Code evidence: Car entity references.
+- Open question: confirm aggregate invariants.
+"@ | Set-Content -Path (Join-Path $rfcDirectory "RFC-002-car-primary-tracking-context.md") -Encoding UTF8
 }
 
 try {
@@ -99,7 +97,18 @@ try {
     }
 
     Write-ValidFixture
-    Remove-Item -LiteralPath (Join-Path $rfcDirectory "RFC-001-car-primary-tracking-context.md")
+    $index = Get-Content -Raw $indexPath | ConvertFrom-Json
+    $index.rfcs[0].status = "accepted"
+    $index | ConvertTo-Json -Depth 8 | Set-Content -Path $indexPath -Encoding UTF8
+    $content = Get-Content -Raw (Join-Path $rfcDirectory "RFC-002-car-primary-tracking-context.md")
+    $content = $content -replace "- Status: Proposed", "- Status: Accepted"
+    Set-Content -Path (Join-Path $rfcDirectory "RFC-002-car-primary-tracking-context.md") -Value $content -Encoding UTF8
+    if ((Invoke-Validator) -eq 0) {
+        throw "Expected accepted RFC decisions to fail; accepted decisions belong in ADRs."
+    }
+
+    Write-ValidFixture
+    Remove-Item -LiteralPath (Join-Path $rfcDirectory "RFC-002-car-primary-tracking-context.md")
     if ((Invoke-Validator) -eq 0) {
         throw "Expected a missing RFC file to fail."
     }

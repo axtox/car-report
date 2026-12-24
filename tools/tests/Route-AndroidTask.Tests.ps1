@@ -40,6 +40,7 @@ Assert-Route -Task "Correct a typo in the task template" -Agent "android-task" -
 Assert-Route -Task "Describe an idea, refine the outcome, and decompose it into an epic, feature, and backlog tasks" -Agent "android-planner" -Tier "balanced" -Model "gpt-6-luna"
 Assert-Route -Task "Plan a new feature and its task breakdown" -Agent "android-planner" -Tier "balanced" -Model "gpt-6-luna"
 Assert-Route -Task "Write an RFC to choose the Android persistence technology" -Agent "android-architect" -Tier "deep" -Model "mai-code-2"
+Assert-Route -Task "Record the chosen persistence path in an ADR after comparing options" -Agent "android-architect" -Tier "deep" -Model "mai-code-2"
 Assert-Route -Task "Reconstruct the architectural decision from git history and code" -Agent "android-architect" -Tier "deep" -Model "mai-code-2"
 Assert-Route -Task "Write characterization unit tests for calculator conversions" -Agent "android-test-engineer" -Tier "economy" -Model "mai-code-2-flash"
 Assert-Route -Task "Write a unit test plan for calculator conversions" -Agent "android-test-engineer" -Tier "economy" -Model "mai-code-2-flash"

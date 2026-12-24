@@ -45,8 +45,9 @@ seams, use DDD vocabulary/invariants without event-bus or repository-per-entity 
 `ponytail` when deciding whether an abstraction earns its code.
 
 When a feature introduces or changes a domain term, update `docs/DOMAIN-GLOSSARY.md`. When it
-changes a durable architecture or technology choice, delegate `android-architect` to create/link an
-RFC instead of hiding the decision in a pull request or issue prose.
+changes a durable architecture or technology choice, complete reviewed tests first, then delegate
+`android-architect` to compare RFC proposal paths when needed and record the user's choice in an
+accepted ADR. Implementation must not start from an RFC alone.
 
 ## Migration discipline
 

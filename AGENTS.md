@@ -23,7 +23,10 @@ its characterization and migration tests. Do not delete it early.
    underspecified.
    Every issue covers one feature and uses the unified Summary, User use cases, Specification,
    Test cases, Scope, and Author footer. Active issues are assigned to `@axtox`; historical records
-   credit the original author but assign only a valid collaborator.
+   credit the original author but assign only a valid collaborator. `android-planner` owns backlog
+   writes; each update includes the canonical title and explicit assignees, then is verified with
+   `issue_read`. The feature flow is idea discussion, issue, reviewed test cases, RFC proposal/ADR
+   architecture selection when needed, then implementation.
 2. Ask before editing when data compatibility, user-visible behavior, flavor scope, security, or
    minimum Android version is genuinely undecided.
 3. Test first. Record a passing legacy characterization test or the expected failing new-feature
@@ -50,7 +53,8 @@ powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 run -Flavor
 
 - [Architecture and reusable code](docs/ARCHITECTURE.md)
 - [Domain glossary](docs/DOMAIN-GLOSSARY.md)
-- [RFC catalog and templates](docs/rfcs/README.md)
+- [ADR decisions and templates](docs/adrs/README.md)
+- [RFC proposal catalog and templates](docs/rfcs/README.md)
 - [Toolchain and testing](docs/DEVELOPMENT.md)
 - [Regression and TDD strategy](docs/TEST-STRATEGY.md)
 - [Delivery modes, board, session, branch, and PR workflow](docs/WORKFLOW.md)
@@ -76,6 +80,6 @@ powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 run -Flavor
 - Production code follows the dependency rule and SOLID/DDD/Ponytail guidance in
   [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); no layer or abstraction exists without a real
   boundary, invariant, flavor, migration, or reuse requirement.
-- Material domain terms and architecture choices are linked from the issue to the glossary and
-  RFC catalog, with no inferred historical rationale presented as fact.
+- Material domain terms and architecture choices are linked from the issue to the glossary and ADR
+  catalog; RFCs are proposal context only, with no inferred historical rationale presented as fact.
 - The user approved and merged the PR before the task is marked done.

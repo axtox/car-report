@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "host": {
+    "locale": "en-US",
+    "timeZone": "UTC"
+  },
+  "emulator": {
+    "avdName": "medium_phone",
+    "profile": "medium_phone",
+    "apiLevel": 36,
+    "abi": "x86_64",
+    "width": 1080,
+    "height": 2400,
+    "density": 420,
+    "locale": "en-US",
+    "timeZone": "UTC",
+    "orientation": "portrait"
+  },
+  "inputMethod": {
+    "defaultIme": "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME",
+    "showImeWithHardKeyboard": false,
+    "stylusInput": false,
+    "configurationFrequency": "once per emulator",
+    "automation": "Maestro for installed-app journeys; Espresso for UI behavior; adb only for environment preparation"
+  },
+  "app": {
+    "packageId": "me.kuehle.carreport",
+    "clearStateBeforeUiFlow": true
+  }
+}
