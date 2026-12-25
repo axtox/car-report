@@ -28,6 +28,31 @@ Use the risk-based matrix from `docs/WORKFLOW.md` and place each case at the low
 layer. Equivalent, boundary, negative, state-transition, and flavor cases should not be duplicated
 across multiple frameworks unless a layer adds a distinct contract.
 
+Before proposing a UI input case, inspect the target layout's `inputType` and filters, the fragment's
+form validators, and any lower-layer domain rules. Record the accepted and blocked values in
+`ui-input-contracts.json`. If Android blocks a character, the UI test must assert that rejection or
+the unchanged field value. Do not route an impossible blocked value into downstream validation and
+guess that it was accepted. Test a bypassed value at the domain or application layer only when that
+layer has a real compatibility rule. Automated input uses the IME configured once by
+`configure-device` and validated by the Android harness; agents must not depend on stylus,
+handwriting, raw coordinates, or a developer-specific keyboard.
+Use resource IDs for actions whose visible label can also appear on an IME, and prove the resulting
+screen or persisted state rather than asserting text that was already present in the editor.
+
+## Onboarding journeys
+
+`CR-ONB-001` through `CR-ONB-009` are automated for both flavors in
+`.maestro/flows/smoke/onboarding-*.yaml`. They cover first-car creation and cancellation, required
+and whitespace-only names, negative/positive/blank initial mileage, synchronization setup return,
+system Back, and default suspension. The separate `CR-NAV-*` and `CR-UX-*` scenarios are not
+part of onboarding.
+
+Run all onboarding journeys on both flavors:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\android-harness.ps1 e2e
+```
+
 `@planned` scenarios are known compatibility contracts that do not yet have executable evidence.
 Normal pull-request validation permits them and reports the debt. The release command rejects
 every planned scenario so a deployment cannot silently omit a known feature:

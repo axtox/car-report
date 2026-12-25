@@ -9,6 +9,7 @@ function Invoke-Validator {
     param(
         [Parameter(Mandatory = $true)][string]$Catalog,
         [Parameter(Mandatory = $true)][string]$Traceability,
+        [string]$InputContracts,
         [switch]$Release
     )
 
@@ -18,6 +19,9 @@ function Invoke-Validator {
         "-CatalogPath", $Catalog,
         "-TraceabilityPath", $Traceability
     )
+    if ($InputContracts) {
+        $arguments += @("-InputContractsPath", $InputContracts)
+    }
     if ($Release) {
         $arguments += "-Release"
     }
@@ -68,6 +72,21 @@ Feature: Validation fixture
 
     $exitCode = Invoke-Validator -Catalog $featureDir -Traceability $traceability
     Assert-Equal -Actual $exitCode -Expected 0 -Message "Valid catalog should pass"
+
+    $inputContracts = Join-Path $tempRoot "input-contracts.json"
+    $layout = "app/src/main/res/layout/fragment_data_detail_car.xml"
+    $contracts = @(
+        [pscustomobject]@{ id = "UI-TEST-NAME"; layout = $layout; resourceId = "edt_name"; inputType = "text"; rejectedInput = @("empty after trimming") },
+        [pscustomobject]@{ id = "UI-TEST-MILEAGE"; layout = $layout; resourceId = "edt_initial_mileage"; inputType = "number"; rejectedInput = @("-") }
+    )
+    ConvertTo-Json -InputObject $contracts | Set-Content -Encoding UTF8 $inputContracts
+    $exitCode = Invoke-Validator -Catalog $featureDir -Traceability $traceability -InputContracts $inputContracts
+    Assert-Equal -Actual $exitCode -Expected 0 -Message "Multiple UI input contracts should each be validated"
+
+    $contracts[1].inputType = "text"
+    ConvertTo-Json -InputObject $contracts | Set-Content -Encoding UTF8 $inputContracts
+    $exitCode = Invoke-Validator -Catalog $featureDir -Traceability $traceability -InputContracts $inputContracts
+    Assert-Equal -Actual $exitCode -Expected 1 -Message "An invalid second UI input contract should fail"
 
     @"
 

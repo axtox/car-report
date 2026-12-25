@@ -83,7 +83,7 @@ if (Test-Path $TraceabilityPath) {
 $inputContracts = @{}
 if (Test-Path $InputContractsPath) {
     try {
-        $rawContracts = @(Get-Content -Raw $InputContractsPath | ConvertFrom-Json)
+        $rawContracts = @((Get-Content -Raw $InputContractsPath | ConvertFrom-Json))
         foreach ($contract in $rawContracts) {
             $id = [string]$contract.id
             $layout = [string]$contract.layout
